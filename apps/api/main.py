@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from apps.api.routers import auth, businesses, gateway, health, imports, knowledge, optimization, replan, requests, rules, scenarios, usage
+from apps.api.routers import auth, businesses, gateway, graphify, health, imports, knowledge, optimization, replan, requests, rules, scenarios, usage
 from packages.platform.config import settings
 from packages.platform.db import init_db
 
@@ -38,3 +38,4 @@ app.include_router(scenarios.router, prefix=API_PREFIX)
 app.include_router(replan.router, prefix=API_PREFIX)
 app.include_router(usage.router, prefix=API_PREFIX)
 app.include_router(gateway.router, prefix=API_PREFIX)
+app.include_router(graphify.router, prefix=API_PREFIX)
