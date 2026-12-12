@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gantt-hatch-outage {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(185, 28, 28, 0.08),
+    rgba(185, 28, 28, 0.08) 6px,
+    rgba(185, 28, 28, 0.16) 6px,
+    rgba(185, 28, 28, 0.16) 12px
+  );
+}
+
+.dark .gantt-hatch-outage {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(248, 113, 113, 0.12),
+    rgba(248, 113, 113, 0.12) 6px,
+    rgba(248, 113, 113, 0.22) 6px,
+    rgba(248, 113, 113, 0.22) 12px
+  );
+}
+
+.gantt-hatch-offshift {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.07),
+    rgba(148, 163, 184, 0.07) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.dark .gantt-hatch-offshift {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.06),
+    rgba(148, 163, 184, 0.06) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
