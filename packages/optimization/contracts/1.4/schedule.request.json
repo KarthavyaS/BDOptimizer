@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.4",
+  "task": "quality_schedule",
+  "problem": {
+    "problem_type": "scheduling",
+    "horizon": 20,
+    "objective": "weighted_tardiness",
+    "machines": [
+      {
+        "id": "M"
+      },
+      {
+        "id": "N"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "1",
+        "due": 1,
+        "operations": [
+          {
+            "id": "A",
+            "choices": [
+              {
+                "machine": "M",
+                "duration": 2
+              },
+              {
+                "machine": "N",
+                "duration": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "due": 2,
+        "operations": [
+          {
+            "id": "B",
+            "choices": [
+              {
+                "machine": "M",
+                "duration": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.3",
+  "task": "stock_network",
+  "products": [
+    {
+      "id": "rice",
+      "volume": 2
+    },
+    {
+      "id": "oil",
+      "volume": 1
+    }
+  ],
+  "nodes": [
+    {
+      "id": "DC",
+      "capacity": 8,
+      "items": [
+        {
+          "product": "rice",
+          "demand": [
+            0,
+            0,
+            0
+          ],
+          "order_limit": 3,
+          "price": 3
+        },
+        {
+          "product": "oil",
+          "demand": [
+            0,
+            0,
+            0
+          ],
+          "order_limit": 3,
+          "price": 1
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "capacity": 7,
+      "items": [
+        {
+          "product": "rice",
+          "demand": [
+            0,
+            1,
+            2
+          ],
+          "holding": 1
+        },
+        {
+          "product": "oil",
+          "demand": [
+            0,
+            1,
+            1
+          ],
+          "holding": 1
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "line",
+      "source": "DC",
+      "destination": "shop",
+      "capacity": 4,
+      "lead": 1,
+      "unit_cost": 1
+    }
+  ]
+}

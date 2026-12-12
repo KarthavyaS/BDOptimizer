@@ -1,0 +1,1812 @@
+{
+  "engine": "0.5.0",
+  "schedules": [
+    {
+      "status": "FEASIBLE",
+      "seed": 17,
+      "wall": 3.2961,
+      "seconds": 6,
+      "cost": 2071743,
+      "bound": 681232,
+      "gap": 0.6711792920260863,
+      "input": "eabf42658abcab22b804af4443c262410625fd7e30b8cd3b3ba7894a96ef76ee",
+      "algorithm": "hybrid",
+      "operation_count": 10000,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 2543198,
+          "best": 2543198
+        },
+        {
+          "move": "priority",
+          "score": 2113878,
+          "best": 2113878
+        },
+        {
+          "move": "priority",
+          "score": 2145841,
+          "best": 2113878
+        },
+        {
+          "move": "priority",
+          "score": 2125120,
+          "best": 2113878
+        },
+        {
+          "move": "priority",
+          "score": 2085385,
+          "best": 2085385
+        },
+        {
+          "move": "priority",
+          "score": 2207762,
+          "best": 2085385
+        },
+        {
+          "move": "priority",
+          "score": 2086151,
+          "best": 2085385
+        },
+        {
+          "move": "priority",
+          "score": 2171553,
+          "best": 2085385
+        },
+        {
+          "move": "crossover",
+          "score": 2188240,
+          "best": 2085385
+        },
+        {
+          "move": "crossover",
+          "score": 2099508,
+          "best": 2085385
+        },
+        {
+          "move": "crossover",
+          "score": 2072313,
+          "best": 2072313
+        },
+        {
+          "move": "crossover",
+          "score": 2074812,
+          "best": 2072313
+        },
+        {
+          "move": "crossover",
+          "score": 2079674,
+          "best": 2072313
+        },
+        {
+          "move": "reinsertion",
+          "score": 2071761,
+          "best": 2071761
+        },
+        {
+          "move": "cp_sat",
+          "score": 2071743,
+          "best": 2071743
+        }
+      ],
+      "previous_bound": 436907,
+      "price_bound": 681232,
+      "proof": {
+        "width": 107,
+        "prices": [
+          46170,
+          44449,
+          43979,
+          43963,
+          43963,
+          43863,
+          43496,
+          42969,
+          42067,
+          41091,
+          39915,
+          38575,
+          36800,
+          34841,
+          32675,
+          30380,
+          28047,
+          25508,
+          22789,
+          19843,
+          16849,
+          14103,
+          11647,
+          9548,
+          7670,
+          5916,
+          4271,
+          2721,
+          1277,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "initial_cost": 2543198,
+      "earlier_jobs": 35,
+      "max_window_operations": 18,
+      "improved_windows": 1,
+      "largest_late_costs": [
+        [
+          "782",
+          4914
+        ],
+        [
+          "1091",
+          4646
+        ],
+        [
+          "378",
+          4444
+        ],
+        [
+          "1530",
+          4412
+        ],
+        [
+          "416",
+          4329
+        ],
+        [
+          "562",
+          4204
+        ],
+        [
+          "982",
+          4196
+        ],
+        [
+          "928",
+          4137
+        ],
+        [
+          "565",
+          4128
+        ],
+        [
+          "254",
+          4118
+        ]
+      ],
+      "audit": "feasibility and objective replay",
+      "v04_input": "3e1184930ed0814a3d010cfbe7659ca04034c270f91a4694518646e056b2dc94",
+      "v04_cost": 2543144,
+      "v04_bound": 436907,
+      "v04_gap": 0.8282020208057428
+    },
+    {
+      "status": "FEASIBLE",
+      "seed": 43,
+      "wall": 3.1938,
+      "seconds": 6,
+      "cost": 2121417,
+      "bound": 707700,
+      "gap": 0.6664022207797902,
+      "input": "01731be3134c689112ecf4ad99e9c6d27b75469f6c69081eac23c81979661e5b",
+      "algorithm": "hybrid",
+      "operation_count": 10000,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 2615158,
+          "best": 2615158
+        },
+        {
+          "move": "priority",
+          "score": 2185562,
+          "best": 2185562
+        },
+        {
+          "move": "priority",
+          "score": 2243774,
+          "best": 2185562
+        },
+        {
+          "move": "priority",
+          "score": 2206480,
+          "best": 2185562
+        },
+        {
+          "move": "priority",
+          "score": 2146422,
+          "best": 2146422
+        },
+        {
+          "move": "priority",
+          "score": 2260253,
+          "best": 2146422
+        },
+        {
+          "move": "priority",
+          "score": 2121749,
+          "best": 2121749
+        },
+        {
+          "move": "priority",
+          "score": 2218254,
+          "best": 2121749
+        },
+        {
+          "move": "crossover",
+          "score": 2144606,
+          "best": 2121749
+        },
+        {
+          "move": "crossover",
+          "score": 2182736,
+          "best": 2121749
+        },
+        {
+          "move": "crossover",
+          "score": 2145372,
+          "best": 2121749
+        },
+        {
+          "move": "crossover",
+          "score": 2125611,
+          "best": 2121749
+        },
+        {
+          "move": "crossover",
+          "score": 2122751,
+          "best": 2121749
+        },
+        {
+          "move": "reinsertion",
+          "score": 2121436,
+          "best": 2121436
+        },
+        {
+          "move": "cp_sat",
+          "score": 2121417,
+          "best": 2121417
+        }
+      ],
+      "previous_bound": 471289,
+      "price_bound": 707700,
+      "proof": {
+        "width": 108,
+        "prices": [
+          46704,
+          44922,
+          44347,
+          44165,
+          44109,
+          43988,
+          43708,
+          43136,
+          42496,
+          41598,
+          40474,
+          38990,
+          37586,
+          36079,
+          34206,
+          31873,
+          29448,
+          26786,
+          23802,
+          20736,
+          17521,
+          14524,
+          11877,
+          9622,
+          7713,
+          5944,
+          4284,
+          2718,
+          1258,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "initial_cost": 2615158,
+      "earlier_jobs": 19,
+      "max_window_operations": 17,
+      "improved_windows": 1,
+      "largest_late_costs": [
+        [
+          "1864",
+          4748
+        ],
+        [
+          "1433",
+          4512
+        ],
+        [
+          "213",
+          4340
+        ],
+        [
+          "524",
+          4306
+        ],
+        [
+          "264",
+          4228
+        ],
+        [
+          "664",
+          4158
+        ],
+        [
+          "221",
+          4002
+        ],
+        [
+          "1783",
+          3966
+        ],
+        [
+          "192",
+          3952
+        ],
+        [
+          "416",
+          3951
+        ]
+      ],
+      "audit": "feasibility and objective replay",
+      "v04_input": "4db7ec20391609a625a7f0a749dee3f14d26e8183a7fc066b16f96170263988b",
+      "v04_cost": 2615081,
+      "v04_bound": 471289,
+      "v04_gap": 0.8197803433239735
+    },
+    {
+      "status": "FEASIBLE",
+      "seed": 17,
+      "wall": 4.6373,
+      "seconds": 6,
+      "cost": 1300380,
+      "bound": 150347,
+      "gap": 0.8843822574939633,
+      "input": "27bb393662634367189bba8fe4d29f092f6e59a72a12396894503db5a20100cd",
+      "algorithm": "hybrid",
+      "operation_count": 12500,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 2149090,
+          "best": 2149090
+        },
+        {
+          "move": "priority",
+          "score": 1431111,
+          "best": 1431111
+        },
+        {
+          "move": "priority",
+          "score": 1535880,
+          "best": 1431111
+        },
+        {
+          "move": "priority",
+          "score": 1397489,
+          "best": 1397489
+        },
+        {
+          "move": "priority",
+          "score": 1335994,
+          "best": 1335994
+        },
+        {
+          "move": "priority",
+          "score": 1672164,
+          "best": 1335994
+        },
+        {
+          "move": "priority",
+          "score": 1405370,
+          "best": 1335994
+        },
+        {
+          "move": "priority",
+          "score": 1515773,
+          "best": 1335994
+        },
+        {
+          "move": "crossover",
+          "score": 1342492,
+          "best": 1335994
+        },
+        {
+          "move": "crossover",
+          "score": 1346409,
+          "best": 1335994
+        },
+        {
+          "move": "crossover",
+          "score": 1375316,
+          "best": 1335994
+        },
+        {
+          "move": "crossover",
+          "score": 1306183,
+          "best": 1306183
+        },
+        {
+          "move": "crossover",
+          "score": 1327052,
+          "best": 1306183
+        },
+        {
+          "move": "reinsertion",
+          "score": 1300387,
+          "best": 1300387
+        },
+        {
+          "move": "cp_sat",
+          "score": 1300380,
+          "best": 1300380
+        }
+      ],
+      "previous_bound": 99548,
+      "price_bound": 150347,
+      "proof": {
+        "width": 116,
+        "prices": [
+          25603,
+          25603,
+          25603,
+          25599,
+          25589,
+          25568,
+          25558,
+          25556,
+          25556,
+          25546,
+          25542,
+          25542,
+          25419,
+          25100,
+          24406,
+          23169,
+          21836,
+          20077,
+          18121,
+          16111,
+          13610,
+          10888,
+          8140,
+          5405,
+          2940,
+          804,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "initial_cost": 2149090,
+      "earlier_jobs": 45,
+      "max_window_operations": 9,
+      "improved_windows": 2,
+      "largest_late_costs": [
+        [
+          "858",
+          4458
+        ],
+        [
+          "1818",
+          3566
+        ],
+        [
+          "834",
+          3334
+        ],
+        [
+          "165",
+          3088
+        ],
+        [
+          "101",
+          3072
+        ],
+        [
+          "984",
+          3063
+        ],
+        [
+          "669",
+          3057
+        ],
+        [
+          "2244",
+          2989
+        ],
+        [
+          "8",
+          2973
+        ],
+        [
+          "2051",
+          2961
+        ]
+      ],
+      "audit": "feasibility and objective replay",
+      "v04_input": "fe2f43a988b4f4d9007b18ebec2f86e259170766bbdf7b35e8526a353b114ed0",
+      "v04_cost": 2149067,
+      "v04_bound": 99548,
+      "v04_gap": 0.9536785032760728
+    },
+    {
+      "status": "FEASIBLE",
+      "seed": 43,
+      "wall": 5.2299,
+      "seconds": 6,
+      "cost": 1373925,
+      "bound": 142967,
+      "gap": 0.8959426460687446,
+      "input": "94b1f0ad7c8f8d9ff1430a4c5450942d5c49031a80edeb3e60871b776c191e0a",
+      "algorithm": "hybrid",
+      "operation_count": 12500,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 2206743,
+          "best": 2206743
+        },
+        {
+          "move": "priority",
+          "score": 1516471,
+          "best": 1516471
+        },
+        {
+          "move": "priority",
+          "score": 1632749,
+          "best": 1516471
+        },
+        {
+          "move": "priority",
+          "score": 1467734,
+          "best": 1467734
+        },
+        {
+          "move": "priority",
+          "score": 1419705,
+          "best": 1419705
+        },
+        {
+          "move": "priority",
+          "score": 1775132,
+          "best": 1419705
+        },
+        {
+          "move": "priority",
+          "score": 1458608,
+          "best": 1419705
+        },
+        {
+          "move": "priority",
+          "score": 1611534,
+          "best": 1419705
+        },
+        {
+          "move": "crossover",
+          "score": 1416864,
+          "best": 1416864
+        },
+        {
+          "move": "crossover",
+          "score": 1414955,
+          "best": 1414955
+        },
+        {
+          "move": "crossover",
+          "score": 1427849,
+          "best": 1414955
+        },
+        {
+          "move": "crossover",
+          "score": 1397703,
+          "best": 1397703
+        },
+        {
+          "move": "crossover",
+          "score": 1374771,
+          "best": 1374771
+        },
+        {
+          "move": "reinsertion",
+          "score": 1373933,
+          "best": 1373933
+        },
+        {
+          "move": "cp_sat",
+          "score": 1373925,
+          "best": 1373925
+        }
+      ],
+      "previous_bound": 92411,
+      "price_bound": 142967,
+      "proof": {
+        "width": 116,
+        "prices": [
+          25179,
+          25179,
+          25179,
+          25179,
+          25179,
+          25179,
+          25179,
+          25179,
+          25133,
+          25112,
+          25112,
+          25100,
+          25058,
+          24637,
+          23982,
+          23108,
+          21918,
+          20251,
+          18324,
+          16249,
+          14096,
+          11561,
+          8877,
+          6095,
+          3516,
+          1225,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "initial_cost": 2206743,
+      "earlier_jobs": 45,
+      "max_window_operations": 8,
+      "improved_windows": 1,
+      "largest_late_costs": [
+        [
+          "611",
+          4594
+        ],
+        [
+          "2082",
+          3952
+        ],
+        [
+          "142",
+          3790
+        ],
+        [
+          "326",
+          3674
+        ],
+        [
+          "2272",
+          3546
+        ],
+        [
+          "2251",
+          3426
+        ],
+        [
+          "1703",
+          3364
+        ],
+        [
+          "2345",
+          3336
+        ],
+        [
+          "1486",
+          3262
+        ],
+        [
+          "106",
+          3102
+        ]
+      ],
+      "audit": "feasibility and objective replay",
+      "v04_input": "a41f2ebff01fddd22a126bd3fe8132cd2d4aef79c3f91043d7c3dbe40f613979",
+      "v04_cost": 2206742,
+      "v04_bound": 92411,
+      "v04_gap": 0.9581233329496607
+    },
+    {
+      "status": "FEASIBLE",
+      "seed": 17,
+      "wall": 6.1988,
+      "seconds": 6,
+      "cost": 5097663,
+      "bound": 1566750,
+      "gap": 0.6926532805326676,
+      "input": "e236259a611fae82bc7ddb57147216a370d4a66dbc7dd2a7d792831e5e2a51c6",
+      "algorithm": "hybrid",
+      "operation_count": 20000,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 7433200,
+          "best": 7433200
+        },
+        {
+          "move": "priority",
+          "score": 5390309,
+          "best": 5390309
+        },
+        {
+          "move": "priority",
+          "score": 5607859,
+          "best": 5390309
+        },
+        {
+          "move": "priority",
+          "score": 5315614,
+          "best": 5315614
+        },
+        {
+          "move": "priority",
+          "score": 5097935,
+          "best": 5097935
+        },
+        {
+          "move": "priority",
+          "score": 6694604,
+          "best": 5097935
+        },
+        {
+          "move": "priority",
+          "score": 5248535,
+          "best": 5097935
+        },
+        {
+          "move": "priority",
+          "score": 5633451,
+          "best": 5097935
+        },
+        {
+          "move": "reinsertion",
+          "score": 5097663,
+          "best": 5097663
+        },
+        {
+          "move": "cp_sat",
+          "score": 5097663,
+          "best": 5097663
+        }
+      ],
+      "previous_bound": 1114229,
+      "price_bound": 1566750,
+      "proof": {
+        "width": 195,
+        "prices": [
+          91902,
+          87861,
+          85351,
+          83476,
+          81543,
+          79535,
+          77224,
+          74641,
+          71752,
+          68915,
+          65637,
+          62406,
+          59204,
+          55843,
+          52091,
+          48311,
+          44429,
+          40296,
+          35973,
+          31595,
+          26955,
+          22297,
+          17563,
+          13505,
+          9819,
+          6425,
+          3276,
+          411,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "initial_cost": 7433200,
+      "earlier_jobs": 18,
+      "max_window_operations": 8,
+      "improved_windows": 0,
+      "largest_late_costs": [
+        [
+          "2821",
+          7322
+        ],
+        [
+          "532",
+          6522
+        ],
+        [
+          "463",
+          6292
+        ],
+        [
+          "929",
+          6272
+        ],
+        [
+          "983",
+          5906
+        ],
+        [
+          "202",
+          5888
+        ],
+        [
+          "3394",
+          5826
+        ],
+        [
+          "1908",
+          5820
+        ],
+        [
+          "822",
+          5690
+        ],
+        [
+          "3145",
+          5584
+        ]
+      ],
+      "audit": "feasibility and objective replay",
+      "v04_input": "d14b94c4927703dc63afbf912fd2beda870cb0e8c597890e0030aa11b4010ed5",
+      "v04_cost": 7433190,
+      "v04_bound": 1114229,
+      "v04_gap": 0.8501008315406979
+    },
+    {
+      "status": "FEASIBLE",
+      "seed": 43,
+      "wall": 6.1755,
+      "seconds": 6,
+      "cost": 5375395,
+      "bound": 1654410,
+      "gap": 0.6922254085513716,
+      "input": "c1c2e52fb8be1e8cf5ce059f391a998e24c64602e190db1413a8bae662b56943",
+      "algorithm": "hybrid",
+      "operation_count": 20000,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 7798066,
+          "best": 7798066
+        },
+        {
+          "move": "priority",
+          "score": 5679266,
+          "best": 5679266
+        },
+        {
+          "move": "priority",
+          "score": 6019161,
+          "best": 5679266
+        },
+        {
+          "move": "priority",
+          "score": 5634801,
+          "best": 5634801
+        },
+        {
+          "move": "priority",
+          "score": 5452857,
+          "best": 5452857
+        },
+        {
+          "move": "priority",
+          "score": 7141402,
+          "best": 5452857
+        },
+        {
+          "move": "priority",
+          "score": 5523939,
+          "best": 5452857
+        },
+        {
+          "move": "priority",
+          "score": 5986762,
+          "best": 5452857
+        },
+        {
+          "move": "crossover",
+          "score": 5378800,
+          "best": 5378800
+        },
+        {
+          "move": "reinsertion",
+          "score": 5375395,
+          "best": 5375395
+        }
+      ],
+      "previous_bound": 1117753,
+      "price_bound": 1654410,
+      "proof": {
+        "width": 196,
+        "prices": [
+          93461,
+          89287,
+          86619,
+          84964,
+          83354,
+          81422,
+          79430,
+          77620,
+          75364,
+          72572,
+          69579,
+          66437,
+          63357,
+          59882,
+          56209,
+          52347,
+          48155,
+          43663,
+          38810,
+          33752,
+          28598,
+          23332,
+          18222,
+          13996,
+          10278,
+          6830,
+          3621,
+          695,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "initial_cost": 7798066,
+      "earlier_jobs": 45,
+      "largest_late_costs": [
+        [
+          "664",
+          8564
+        ],
+        [
+          "165",
+          7406
+        ],
+        [
+          "2087",
+          7340
+        ],
+        [
+          "3684",
+          7156
+        ],
+        [
+          "1044",
+          7000
+        ],
+        [
+          "1115",
+          6758
+        ],
+        [
+          "3458",
+          6702
+        ],
+        [
+          "1887",
+          6678
+        ],
+        [
+          "3964",
+          6572
+        ],
+        [
+          "2837",
+          6222
+        ]
+      ],
+      "audit": "feasibility and objective replay",
+      "v04_input": "88c18b073958edaf32de65d65ff0c8397b80e6b632a8f750ebf59f0d964aff4f",
+      "v04_cost": 7798061,
+      "v04_bound": 1117753,
+      "v04_gap": 0.8566627011509655
+    }
+  ],
+  "published": [
+    {
+      "name": "ft06",
+      "reference": 55,
+      "status": "OPTIMAL",
+      "seed": 0,
+      "wall": 0.0258,
+      "seconds": 15,
+      "cost": 55,
+      "bound": 55,
+      "gap": 0.0,
+      "input": "0d7eb4e5ce9c98cca4ea7949144fbb7cc51599bc81211d3146b876c8e291e4be",
+      "algorithm": "exact",
+      "operation_count": 36,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 65,
+          "best": 65
+        },
+        {
+          "move": "exact",
+          "score": 55,
+          "best": 55
+        }
+      ],
+      "initial_cost": 65,
+      "largest_late_costs": [],
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "name": "la01",
+      "reference": 666,
+      "status": "OPTIMAL",
+      "seed": 0,
+      "wall": 0.0884,
+      "seconds": 15,
+      "cost": 666,
+      "bound": 666,
+      "gap": 0.0,
+      "input": "4c65126b8445a605c99e39ce5e265b032d94630f1284e1dea1ae276e402c3552",
+      "algorithm": "exact",
+      "operation_count": 50,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 772,
+          "best": 772
+        },
+        {
+          "move": "exact",
+          "score": 666,
+          "best": 666
+        }
+      ],
+      "initial_cost": 772,
+      "largest_late_costs": [],
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "name": "la02",
+      "reference": 655,
+      "status": "OPTIMAL",
+      "seed": 0,
+      "wall": 0.1448,
+      "seconds": 15,
+      "cost": 655,
+      "bound": 655,
+      "gap": 0.0,
+      "input": "87da51c4a1a3a9847f615da99cc76db2b989305dd0e5beaf3877bf4c61e26c37",
+      "algorithm": "exact",
+      "operation_count": 50,
+      "trace": [
+        {
+          "move": "dispatch",
+          "score": 830,
+          "best": 830
+        },
+        {
+          "move": "exact",
+          "score": 655,
+          "best": 655
+        }
+      ],
+      "initial_cost": 830,
+      "largest_late_costs": [],
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "name": "cap41",
+      "reference": 83235550,
+      "method": "benders",
+      "status": "OPTIMAL",
+      "cost": 83235550,
+      "bound": 83235550.0
+    },
+    {
+      "name": "cap41",
+      "reference": 83235550,
+      "method": "milp",
+      "status": "OPTIMAL",
+      "cost": 83235550,
+      "bound": 83235550.0
+    },
+    {
+      "name": "cap61",
+      "reference": 74609260,
+      "method": "benders",
+      "status": "OPTIMAL",
+      "cost": 74609260,
+      "bound": 74609260.0
+    },
+    {
+      "name": "cap61",
+      "reference": 74609260,
+      "method": "milp",
+      "status": "OPTIMAL",
+      "cost": 74609260,
+      "bound": 74609260.0
+    },
+    {
+      "name": "cap74",
+      "reference": 82798158,
+      "method": "benders",
+      "status": "OPTIMAL",
+      "cost": 82798158,
+      "bound": 82798158.0
+    },
+    {
+      "name": "cap74",
+      "reference": 82798158,
+      "method": "milp",
+      "status": "OPTIMAL",
+      "cost": 82798158,
+      "bound": 82798158.0
+    },
+    {
+      "name": "A-n32-k5",
+      "reference": 784,
+      "status": "FEASIBLE",
+      "seed": 0,
+      "wall": 8.0041,
+      "seconds": 8,
+      "cost": 784,
+      "bound": 445,
+      "gap": 0.43239795918367346,
+      "input": "e73fb69f261dd74d941e2655b251233a644b787c9ac9152c258b5e9c278182ab",
+      "algorithm": "guided",
+      "distance_bound": 445,
+      "sweep_cost": 882,
+      "loads": [
+        98,
+        98,
+        44,
+        98,
+        72
+      ],
+      "audit": "feasibility and objective replay"
+    }
+  ],
+  "routing": [
+    {
+      "stops": 500,
+      "status": "FEASIBLE",
+      "seed": 17,
+      "wall": 0.2271,
+      "seconds": 6,
+      "cost": 60913,
+      "bound": 31528,
+      "gap": 0.4824093379081641,
+      "input": "10ac8257ea55a9690dd60f9db3f4eebfae38b2fb7fc0eefaa10b046de879307b",
+      "algorithm": "sweep",
+      "distance_bound": 31528,
+      "sweep_cost": 60913,
+      "loads": [
+        98,
+        100,
+        99,
+        100,
+        100,
+        100,
+        100,
+        99,
+        100,
+        100,
+        100,
+        100,
+        99,
+        96,
+        98,
+        97,
+        100,
+        100,
+        96,
+        96,
+        98,
+        97,
+        80
+      ],
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "stops": 500,
+      "status": "FEASIBLE",
+      "seed": 43,
+      "wall": 0.2409,
+      "seconds": 6,
+      "cost": 61044,
+      "bound": 29518,
+      "gap": 0.5164471528733373,
+      "input": "b9b262320d666b050c4452598b82211229212ed794b04e911268158f6783a458",
+      "algorithm": "sweep",
+      "distance_bound": 29518,
+      "sweep_cost": 61044,
+      "loads": [
+        100,
+        97,
+        98,
+        99,
+        94,
+        99,
+        100,
+        99,
+        100,
+        100,
+        99,
+        100,
+        96,
+        96,
+        99,
+        97,
+        98,
+        98,
+        95,
+        99,
+        96,
+        97,
+        61
+      ],
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "stops": 1000,
+      "status": "FEASIBLE",
+      "seed": 17,
+      "wall": 0.3983,
+      "seconds": 6,
+      "cost": 110114,
+      "bound": 41961,
+      "gap": 0.6189312893909947,
+      "input": "5c1eaab4f4fbfcefb3411bbf38c3340f4bfdf20b8a2572a4c427116fb2b5fda0",
+      "algorithm": "sweep",
+      "distance_bound": 41961,
+      "sweep_cost": 110114,
+      "loads": [
+        99,
+        94,
+        99,
+        96,
+        96,
+        99,
+        98,
+        96,
+        97,
+        98,
+        96,
+        96,
+        97,
+        99,
+        97,
+        99,
+        95,
+        98,
+        100,
+        99,
+        97,
+        93,
+        97,
+        98,
+        95,
+        98,
+        97,
+        97,
+        99,
+        94,
+        99,
+        97,
+        97,
+        98,
+        95,
+        96,
+        98,
+        93,
+        97,
+        100,
+        99,
+        96,
+        99,
+        98,
+        97,
+        70
+      ],
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "stops": 1000,
+      "status": "FEASIBLE",
+      "seed": 43,
+      "wall": 0.3778,
+      "seconds": 6,
+      "cost": 111862,
+      "bound": 41816,
+      "gap": 0.626182260284994,
+      "input": "f452f6d6652323fa4119022eb5a3b12245f3750cf2c6442702e71a582822d1f1",
+      "algorithm": "sweep",
+      "distance_bound": 41816,
+      "sweep_cost": 111862,
+      "loads": [
+        96,
+        96,
+        97,
+        97,
+        97,
+        100,
+        100,
+        97,
+        100,
+        98,
+        96,
+        95,
+        93,
+        99,
+        98,
+        99,
+        97,
+        98,
+        99,
+        100,
+        100,
+        100,
+        97,
+        99,
+        93,
+        95,
+        99,
+        99,
+        99,
+        94,
+        100,
+        98,
+        99,
+        96,
+        99,
+        100,
+        98,
+        99,
+        95,
+        99,
+        99,
+        99,
+        100,
+        96,
+        96,
+        98,
+        73
+      ],
+      "audit": "feasibility and objective replay"
+    }
+  ],
+  "historical": [
+    {
+      "month": 1,
+      "guesses": [
+        363,
+        390,
+        386,
+        385,
+        368,
+        398,
+        402,
+        391,
+        385,
+        380
+      ],
+      "actual": 417,
+      "orders": {
+        "seasonal_naive": 360,
+        "expected": 385,
+        "worst_case": 397
+      },
+      "realized": {
+        "seasonal_naive": 1479,
+        "expected": 1379,
+        "worst_case": 1331
+      }
+    },
+    {
+      "month": 2,
+      "guesses": [
+        350,
+        366,
+        372,
+        358,
+        334,
+        387,
+        386,
+        366,
+        359,
+        366
+      ],
+      "actual": 391,
+      "orders": {
+        "seasonal_naive": 342,
+        "expected": 366,
+        "worst_case": 380
+      },
+      "realized": {
+        "seasonal_naive": 1369,
+        "expected": 1273,
+        "worst_case": 1217
+      }
+    },
+    {
+      "month": 3,
+      "guesses": [
+        415,
+        443,
+        421,
+        449,
+        405,
+        438,
+        456,
+        445,
+        412,
+        450
+      ],
+      "actual": 419,
+      "orders": {
+        "seasonal_naive": 406,
+        "expected": 443,
+        "worst_case": 450
+      },
+      "realized": {
+        "seasonal_naive": 1309,
+        "expected": 1353,
+        "worst_case": 1381
+      }
+    },
+    {
+      "month": 4,
+      "guesses": [
+        402,
+        424,
+        414,
+        450,
+        388,
+        438,
+        440,
+        431,
+        396,
+        444
+      ],
+      "actual": 461,
+      "orders": {
+        "seasonal_naive": 396,
+        "expected": 431,
+        "worst_case": 442
+      },
+      "realized": {
+        "seasonal_naive": 1643,
+        "expected": 1503,
+        "worst_case": 1459
+      }
+    },
+    {
+      "month": 5,
+      "guesses": [
+        424,
+        467,
+        431,
+        466,
+        425,
+        456,
+        468,
+        457,
+        428,
+        477
+      ],
+      "actual": 472,
+      "orders": {
+        "seasonal_naive": 420,
+        "expected": 457,
+        "worst_case": 470
+      },
+      "realized": {
+        "seasonal_naive": 1624,
+        "expected": 1476,
+        "worst_case": 1424
+      }
+    },
+    {
+      "month": 6,
+      "guesses": [
+        486,
+        501,
+        512,
+        497,
+        493,
+        523,
+        531,
+        520,
+        485,
+        509
+      ],
+      "actual": 535,
+      "orders": {
+        "seasonal_naive": 472,
+        "expected": 509,
+        "worst_case": 525
+      },
+      "realized": {
+        "seasonal_naive": 1857,
+        "expected": 1709,
+        "worst_case": 1645
+      }
+    },
+    {
+      "month": 7,
+      "guesses": [
+        570,
+        577,
+        579,
+        582,
+        586,
+        610,
+        597,
+        600,
+        574,
+        605
+      ],
+      "actual": 622,
+      "orders": {
+        "seasonal_naive": 548,
+        "expected": 586,
+        "worst_case": 605
+      },
+      "realized": {
+        "seasonal_naive": 2162,
+        "expected": 2010,
+        "worst_case": 1934
+      }
+    },
+    {
+      "month": 8,
+      "guesses": [
+        581,
+        588,
+        602,
+        589,
+        580,
+        613,
+        617,
+        621,
+        597,
+        613
+      ],
+      "actual": 606,
+      "orders": {
+        "seasonal_naive": 559,
+        "expected": 602,
+        "worst_case": 616
+      },
+      "realized": {
+        "seasonal_naive": 2006,
+        "expected": 1834,
+        "worst_case": 1858
+      }
+    },
+    {
+      "month": 9,
+      "guesses": [
+        485,
+        489,
+        488,
+        491,
+        485,
+        516,
+        506,
+        512,
+        463,
+        522
+      ],
+      "actual": 508,
+      "orders": {
+        "seasonal_naive": 463,
+        "expected": 491,
+        "worst_case": 515
+      },
+      "realized": {
+        "seasonal_naive": 1704,
+        "expected": 1592,
+        "worst_case": 1552
+      }
+    },
+    {
+      "month": 10,
+      "guesses": [
+        421,
+        436,
+        436,
+        427,
+        425,
+        452,
+        439,
+        448,
+        419,
+        455
+      ],
+      "actual": 461,
+      "orders": {
+        "seasonal_naive": 407,
+        "expected": 436,
+        "worst_case": 450
+      },
+      "realized": {
+        "seasonal_naive": 1599,
+        "expected": 1483,
+        "worst_case": 1427
+      }
+    },
+    {
+      "month": 11,
+      "guesses": [
+        372,
+        394,
+        388,
+        370,
+        385,
+        396,
+        396,
+        396,
+        367,
+        414
+      ],
+      "actual": 390,
+      "orders": {
+        "seasonal_naive": 362,
+        "expected": 388,
+        "worst_case": 408
+      },
+      "realized": {
+        "seasonal_naive": 1282,
+        "expected": 1178,
+        "worst_case": 1242
+      }
+    },
+    {
+      "month": 12,
+      "guesses": [
+        427,
+        431,
+        433,
+        412,
+        433,
+        454,
+        433,
+        435,
+        406,
+        473
+      ],
+      "actual": 432,
+      "orders": {
+        "seasonal_naive": 405,
+        "expected": 433,
+        "worst_case": 465
+      },
+      "realized": {
+        "seasonal_naive": 1404,
+        "expected": 1300,
+        "worst_case": 1428
+      }
+    }
+  ],
+  "held_out_costs": {
+    "expected": 18090,
+    "worst_case": 17898,
+    "seasonal_naive": 19438
+  },
+  "failures": []
+}

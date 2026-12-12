@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.3",
+  "task": "recourse",
+  "method": "benders",
+  "criterion": "worst_case",
+  "budget": 30,
+  "items": [
+    {
+      "id": "a",
+      "price": 3,
+      "limit": 10,
+      "excess": 1,
+      "rush": 8
+    },
+    {
+      "id": "b",
+      "price": 2,
+      "limit": 8,
+      "excess": 1,
+      "rush": 6
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ordinary",
+      "weight": 4,
+      "demand": {
+        "a": 2,
+        "b": 4
+      }
+    },
+    {
+      "id": "surge",
+      "weight": 1,
+      "demand": {
+        "a": 8,
+        "b": 5
+      }
+    }
+  ]
+}

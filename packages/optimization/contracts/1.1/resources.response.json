@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.1",
+  "problem_type": "scheduling",
+  "currency": null,
+  "status": "OPTIMAL",
+  "reason": "Priorities proven",
+  "solver": "CP-SAT 9.15.6755",
+  "options": {
+    "solver": "cp_sat",
+    "time_limit_seconds": 30.0,
+    "seed": 0
+  },
+  "input_sha256": "2516186d41783700e1d090ad94a7b2f87496cc4f892c9a50bf6f840e0425ac10",
+  "elapsed_seconds": 0.005253499999525957,
+  "mode": "lexicographic",
+  "objectives": [
+    "weighted_tardiness",
+    "makespan",
+    "setup_minutes"
+  ],
+  "units": {
+    "makespan": "minutes",
+    "weighted_tardiness": "weighted minutes",
+    "late_jobs": "count",
+    "completion_sum": "minutes",
+    "setup_minutes": "minutes"
+  },
+  "lower_bounds": {
+    "makespan": 19,
+    "weighted_tardiness": 11
+  },
+  "complete": true,
+  "solutions": [
+    {
+      "plan": {
+        "assignments": [
+          {
+            "start": 0,
+            "end": 8,
+            "operation": "A",
+            "machine": "line"
+          },
+          {
+            "start": 19,
+            "end": 25,
+            "operation": "B",
+            "machine": "line"
+          },
+          {
+            "start": 11,
+            "end": 19,
+            "operation": "C",
+            "machine": "packing"
+          }
+        ]
+      },
+      "metrics": {
+        "makespan": 25,
+        "completion_sum": 44,
+        "late_jobs": 1,
+        "weighted_tardiness": 17,
+        "setup_minutes": 4
+      },
+      "setups": [
+        {
+          "rule": "clean",
+          "machine": "line",
+          "start": 13,
+          "end": 17
+        }
+      ],
+      "tiers": [
+        {
+          "objective": "weighted_tardiness",
+          "status": "OPTIMAL",
+          "value": 17,
+          "lower_bound": 17.0
+        },
+        {
+          "objective": "makespan",
+          "status": "OPTIMAL",
+          "value": 25,
+          "lower_bound": 25.0
+        },
+        {
+          "objective": "setup_minutes",
+          "status": "OPTIMAL",
+          "value": 4,
+          "lower_bound": 4.0
+        }
+      ],
+      "increases": {},
+      "checked": true
+    }
+  ],
+  "conflict": null,
+  "repair": null,
+  "repair_status": null
+}

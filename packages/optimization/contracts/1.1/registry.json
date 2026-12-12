@@ -1,0 +1,63 @@
+{
+  "engine": "0.2.0",
+  "schema_version": "1.1",
+  "solver": "cp_sat",
+  "sense": "minimize",
+  "objectives": {
+    "allocation": {
+      "total_cost": "minor",
+      "shipping_cost": "minor",
+      "shortage_units": "units"
+    },
+    "inventory": {
+      "total_cost": "minor",
+      "holding_cost": "minor",
+      "orders": "count",
+      "closing_units": "unit-periods"
+    },
+    "routing": {
+      "travel_minutes": "minutes",
+      "vehicles_used": "count"
+    },
+    "scheduling": {
+      "makespan": "minutes",
+      "weighted_tardiness": "weighted minutes",
+      "late_jobs": "count",
+      "completion_sum": "minutes",
+      "setup_minutes": "minutes"
+    }
+  },
+  "constraints": {
+    "metric_limit": {
+      "definition": "Limit",
+      "families": [
+        "allocation",
+        "inventory",
+        "routing",
+        "scheduling"
+      ],
+      "relaxable": true
+    },
+    "changeover": {
+      "definition": "Changeover",
+      "families": [
+        "scheduling"
+      ],
+      "relaxable": false
+    },
+    "workforce": {
+      "definition": "Workforce",
+      "families": [
+        "scheduling"
+      ],
+      "relaxable": false
+    },
+    "material": {
+      "definition": "Material",
+      "families": [
+        "scheduling"
+      ],
+      "relaxable": false
+    }
+  }
+}

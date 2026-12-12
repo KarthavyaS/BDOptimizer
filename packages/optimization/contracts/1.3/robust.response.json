@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.3",
+  "task": "recourse",
+  "status": "OPTIMAL",
+  "reason": "OPTIMAL",
+  "elapsed_seconds": 0.004123999999137595,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "0c0625baeb1053edd66ccb16898204528ea45460f5fc1b973ad4f423977156bb",
+  "objective_value": 42,
+  "best_bound": 42,
+  "plan": {
+    "orders": {
+      "a": 8,
+      "b": 3
+    },
+    "costs": {
+      "ordinary": 42,
+      "surge": 42
+    }
+  },
+  "checked": true,
+  "evidence": {
+    "denominator": 1,
+    "method": "benders",
+    "cuts": 5,
+    "iterations": 3,
+    "audit": "feasibility and objective replay"
+  }
+}

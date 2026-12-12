@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.2",
+  "task": "network_inventory",
+  "nodes": [
+    {
+      "id": "warehouse",
+      "capacity": 10,
+      "demand": [
+        0,
+        0,
+        0
+      ],
+      "order_limit": 6,
+      "price": 2
+    },
+    {
+      "id": "shop",
+      "capacity": 6,
+      "holding": 1,
+      "demand": [
+        0,
+        3,
+        5
+      ],
+      "emergency_price": 10
+    }
+  ],
+  "links": [
+    {
+      "id": "truck",
+      "source": "warehouse",
+      "destination": "shop",
+      "capacity": 4,
+      "lead": 1,
+      "cost": 1
+    }
+  ]
+}

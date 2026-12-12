@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.2",
+  "task": "frontier",
+  "status": "OPTIMAL",
+  "reason": "Exhausted",
+  "elapsed_seconds": 0.0071254999966186006,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "feac57cb7ddfe3aa5d6611fef26b13c9b0509e90129c83deeddcfcd1a3a24fbe",
+  "objective_value": null,
+  "best_bound": null,
+  "plan": {
+    "points": [
+      {
+        "plan": {
+          "shipments": [],
+          "shortages": [
+            {
+              "demand": "D",
+              "units": 3
+            }
+          ]
+        },
+        "metrics": {
+          "total_cost": 300,
+          "shipping_cost": 0,
+          "shortage_units": 3
+        },
+        "setups": [],
+        "tiers": [
+          {
+            "objective": "shipping_cost",
+            "status": "OPTIMAL",
+            "value": 0,
+            "lower_bound": 0.0
+          },
+          {
+            "objective": "shortage_units",
+            "status": "OPTIMAL",
+            "value": 3,
+            "lower_bound": 3.0
+          },
+          {
+            "objective": "total_cost",
+            "status": "OPTIMAL",
+            "value": 300,
+            "lower_bound": 300.0
+          }
+        ],
+        "increases": {},
+        "checked": true
+      },
+      {
+        "plan": {
+          "shipments": [
+            {
+              "lane": "L",
+              "units": 1
+            }
+          ],
+          "shortages": [
+            {
+              "demand": "D",
+              "units": 2
+            }
+          ]
+        },
+        "metrics": {
+          "total_cost": 220,
+          "shipping_cost": 20,
+          "shortage_units": 2
+        },
+        "setups": [],
+        "tiers": [
+          {
+            "objective": "shipping_cost",
+            "status": "OPTIMAL",
+            "value": 20,
+            "lower_bound": 20.0
+          },
+          {
+            "objective": "shortage_units",
+            "status": "OPTIMAL",
+            "value": 2,
+            "lower_bound": 2.0
+          },
+          {
+            "objective": "total_cost",
+            "status": "OPTIMAL",
+            "value": 220,
+            "lower_bound": 220.0
+          }
+        ],
+        "increases": {},
+        "checked": true
+      },
+      {
+        "plan": {
+          "shipments": [
+            {
+              "lane": "L",
+              "units": 2
+            }
+          ],
+          "shortages": [
+            {
+              "demand": "D",
+              "units": 1
+            }
+          ]
+        },
+        "metrics": {
+          "total_cost": 140,
+          "shipping_cost": 40,
+          "shortage_units": 1
+        },
+        "setups": [],
+        "tiers": [
+          {
+            "objective": "shipping_cost",
+            "status": "OPTIMAL",
+            "value": 40,
+            "lower_bound": 40.0
+          },
+          {
+            "objective": "shortage_units",
+            "status": "OPTIMAL",
+            "value": 1,
+            "lower_bound": 1.0
+          },
+          {
+            "objective": "total_cost",
+            "status": "OPTIMAL",
+            "value": 140,
+            "lower_bound": 140.0
+          }
+        ],
+        "increases": {},
+        "checked": true
+      },
+      {
+        "plan": {
+          "shipments": [
+            {
+              "lane": "L",
+              "units": 3
+            }
+          ],
+          "shortages": []
+        },
+        "metrics": {
+          "total_cost": 60,
+          "shipping_cost": 60,
+          "shortage_units": 0
+        },
+        "setups": [],
+        "tiers": [
+          {
+            "objective": "shipping_cost",
+            "status": "OPTIMAL",
+            "value": 60,
+            "lower_bound": 60.0
+          },
+          {
+            "objective": "shortage_units",
+            "status": "OPTIMAL",
+            "value": 0,
+            "lower_bound": 0.0
+          },
+          {
+            "objective": "total_cost",
+            "status": "OPTIMAL",
+            "value": 60,
+            "lower_bound": 60.0
+          }
+        ],
+        "increases": {},
+        "checked": true
+      }
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "complete": true,
+    "objectives": [
+      "shipping_cost",
+      "shortage_units",
+      "total_cost"
+    ]
+  }
+}

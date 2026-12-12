@@ -1,0 +1,665 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        },
+        "operation": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Operation",
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "operation",
+        "machine"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/Decision"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "setups": {
+          "items": {
+            "$ref": "#/$defs/Setup"
+          },
+          "title": "Setups",
+          "type": "array"
+        },
+        "tiers": {
+          "items": {
+            "$ref": "#/$defs/Tier"
+          },
+          "title": "Tiers",
+          "type": "array"
+        },
+        "increases": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Increases",
+          "type": "object"
+        },
+        "checked": {
+          "const": true,
+          "default": true,
+          "title": "Checked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "plan",
+        "metrics",
+        "setups",
+        "tiers",
+        "increases",
+        "checked"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Conflict": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "irreducible": {
+          "title": "Irreducible",
+          "type": "boolean"
+        },
+        "base_infeasible": {
+          "title": "Base Infeasible",
+          "type": "boolean"
+        },
+        "base_rows": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Base Rows",
+          "type": "array"
+        },
+        "details": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Details",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_ids",
+        "irreducible",
+        "base_infeasible",
+        "base_rows",
+        "details"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "Decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Plan"
+        },
+        {
+          "$ref": "#/$defs/InventoryPlan"
+        },
+        {
+          "$ref": "#/$defs/Schedule"
+        },
+        {
+          "$ref": "#/$defs/Routes"
+        }
+      ]
+    },
+    "InventoryPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "title": "Positions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "positions"
+      ],
+      "title": "InventoryPlan",
+      "type": "object"
+    },
+    "Options": {
+      "additionalProperties": false,
+      "properties": {
+        "solver": {
+          "const": "cp_sat"
+        },
+        "time_limit_seconds": {
+          "default": 30.0,
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Time Limit Seconds",
+          "type": "number"
+        },
+        "seed": {
+          "default": 0,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "Options",
+      "type": "object",
+      "required": [
+        "solver",
+        "time_limit_seconds",
+        "seed"
+      ]
+    },
+    "Plan": {
+      "additionalProperties": false,
+      "properties": {
+        "shipments": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Shipment"
+          },
+          "title": "Shipments",
+          "type": "array"
+        },
+        "shortages": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Shortage"
+          },
+          "title": "Shortages",
+          "type": "array"
+        }
+      },
+      "title": "Plan",
+      "type": "object",
+      "required": [
+        "shipments",
+        "shortages"
+      ]
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Item",
+          "type": "string"
+        },
+        "period": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Period",
+          "type": "integer"
+        },
+        "ordered": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Ordered",
+          "type": "integer"
+        },
+        "closing": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Closing",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item",
+        "period",
+        "ordered",
+        "closing"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "vehicle": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Vehicle",
+          "type": "string"
+        },
+        "visits": {
+          "items": {
+            "$ref": "#/$defs/Visit"
+          },
+          "minItems": 1,
+          "title": "Visits",
+          "type": "array"
+        },
+        "returned": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Returned",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "vehicle",
+        "visits",
+        "returned"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "Routes": {
+      "additionalProperties": false,
+      "properties": {
+        "routes": {
+          "items": {
+            "$ref": "#/$defs/Route"
+          },
+          "title": "Routes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "routes"
+      ],
+      "title": "Routes",
+      "type": "object"
+    },
+    "Schedule": {
+      "additionalProperties": false,
+      "properties": {
+        "assignments": {
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "title": "Assignments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assignments"
+      ],
+      "title": "Schedule",
+      "type": "object"
+    },
+    "Setup": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule",
+        "machine",
+        "start",
+        "end"
+      ],
+      "title": "Setup",
+      "type": "object"
+    },
+    "Shipment": {
+      "additionalProperties": false,
+      "properties": {
+        "lane": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Lane",
+          "type": "string"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lane",
+        "units"
+      ],
+      "title": "Shipment",
+      "type": "object"
+    },
+    "Shortage": {
+      "additionalProperties": false,
+      "properties": {
+        "demand": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Demand",
+          "type": "string"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "demand",
+        "units"
+      ],
+      "title": "Shortage",
+      "type": "object"
+    },
+    "Tier": {
+      "additionalProperties": false,
+      "properties": {
+        "objective": {
+          "title": "Objective",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "OPTIMAL",
+            "FEASIBLE",
+            "INFEASIBLE",
+            "UNKNOWN",
+            "SOLVER_ERROR",
+            "VALIDATION_FAILED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "lower_bound": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Bound"
+        }
+      },
+      "required": [
+        "objective",
+        "status",
+        "value",
+        "lower_bound"
+      ],
+      "title": "Tier",
+      "type": "object"
+    },
+    "Visit": {
+      "additionalProperties": false,
+      "properties": {
+        "stop": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Stop",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stop",
+        "start"
+      ],
+      "title": "Visit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1",
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "problem_type": {
+      "enum": [
+        "allocation",
+        "inventory",
+        "scheduling",
+        "routing"
+      ],
+      "title": "Problem Type",
+      "type": "string"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Currency"
+    },
+    "status": {
+      "enum": [
+        "OPTIMAL",
+        "FEASIBLE",
+        "INFEASIBLE",
+        "UNKNOWN",
+        "SOLVER_ERROR",
+        "VALIDATION_FAILED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "solver": {
+      "title": "Solver",
+      "type": "string"
+    },
+    "options": {
+      "$ref": "#/$defs/Options"
+    },
+    "input_sha256": {
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "elapsed_seconds": {
+      "title": "Elapsed Seconds",
+      "type": "number"
+    },
+    "mode": {
+      "enum": [
+        "lexicographic",
+        "pareto"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "objectives": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+    },
+    "units": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Units",
+      "type": "object"
+    },
+    "lower_bounds": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Lower Bounds",
+      "type": "object"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "solutions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "title": "Solutions",
+      "type": "array"
+    },
+    "conflict": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Conflict"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "repair": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Candidate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "repair_status": {
+      "anyOf": [
+        {
+          "enum": [
+            "OPTIMAL",
+            "FEASIBLE",
+            "INFEASIBLE",
+            "UNKNOWN",
+            "SOLVER_ERROR",
+            "VALIDATION_FAILED"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repair Status"
+    }
+  },
+  "required": [
+    "schema_version",
+    "problem_type",
+    "currency",
+    "status",
+    "reason",
+    "solver",
+    "options",
+    "input_sha256",
+    "elapsed_seconds",
+    "mode",
+    "objectives",
+    "units",
+    "lower_bounds",
+    "complete",
+    "solutions",
+    "conflict",
+    "repair",
+    "repair_status"
+  ],
+  "title": "Analysis",
+  "type": "object"
+}

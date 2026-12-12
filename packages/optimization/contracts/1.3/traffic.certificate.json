@@ -1,0 +1,9 @@
+{
+  "task": "pickup_delivery",
+  "input_sha256": "fccd661f74653967196ac660de43a3873ecc8633dc465bef4317b2591f642847",
+  "objective": 31,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 31,
+  "states": 20
+}

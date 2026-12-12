@@ -1,0 +1,9 @@
+{
+  "task": "roster",
+  "input_sha256": "f4b442344167b9f372fb226205579e93545bc7b21b140da513029a20f67b01b8",
+  "objective": 1530,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 1530,
+  "states": 16393
+}

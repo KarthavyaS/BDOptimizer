@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.1",
+  "problem": {
+    "problem_type": "allocation",
+    "currency": "INR",
+    "supplies": [
+      {
+        "id": "S",
+        "product": "rice",
+        "units": 3
+      }
+    ],
+    "demands": [
+      {
+        "id": "D",
+        "product": "rice",
+        "units": 3,
+        "shortage_penalty_minor": 100
+      }
+    ],
+    "lanes": [
+      {
+        "id": "L",
+        "source": "S",
+        "demand": "D",
+        "unit_cost_minor": 20
+      }
+    ]
+  },
+  "objectives": [
+    "shipping_cost",
+    "shortage_units"
+  ],
+  "mode": "pareto"
+}

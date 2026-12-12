@@ -1,0 +1,8 @@
+{
+ "problem_type":"inventory","currency":"INR","storage_capacity":10,
+ "items":[{"id":"tea","initial":2,"lead_periods":1,"periods":[
+    {"demand":2,"max_order":10,"unit_cost_minor":100,"setup_cost_minor":50},
+    {"demand":3,"max_order":8,"unit_cost_minor":200,"holding_cost_minor":10},
+    {"demand":4,"max_order":0,"unit_cost_minor":0,"safety_stock":1}
+ ]}]
+}

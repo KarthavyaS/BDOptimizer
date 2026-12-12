@@ -1,0 +1,9 @@
+{
+  "task": "stock_network",
+  "input_sha256": "95ab9f347a6e7bebe570b1fb1b1e1258aa5633c905259bf042aa439205e1e13d",
+  "objective": 17,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 17,
+  "states": 29216
+}

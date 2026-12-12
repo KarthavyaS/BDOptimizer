@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.3",
+  "task": "roster",
+  "status": "OPTIMAL",
+  "reason": "OPTIMAL",
+  "elapsed_seconds": 0.007719099998212187,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "f4b442344167b9f372fb226205579e93545bc7b21b140da513029a20f67b01b8",
+  "objective_value": 1530,
+  "best_bound": 1530,
+  "plan": {
+    "shifts": [
+      {
+        "person": "A",
+        "template": "day",
+        "skill": "sales",
+        "start": 1980,
+        "end": 2460,
+        "break_start": 2220
+      },
+      {
+        "person": "B",
+        "template": "day",
+        "skill": "sales",
+        "start": 540,
+        "end": 1020,
+        "break_start": 720
+      },
+      {
+        "person": "C",
+        "template": "relief",
+        "skill": "sales",
+        "start": 720,
+        "end": 750,
+        "break_start": null
+      },
+      {
+        "person": "C",
+        "template": "relief",
+        "skill": "sales",
+        "start": 2220,
+        "end": 2250,
+        "break_start": null
+      }
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "backend": "CP-SAT",
+    "audit": "feasibility and objective replay"
+  }
+}
