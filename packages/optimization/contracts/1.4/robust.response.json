@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.4",
+  "task": "stochastic_stock",
+  "status": "OPTIMAL",
+  "reason": "OPTIMAL",
+  "elapsed_seconds": 0.012389299998176284,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "fe11d5bf832d6e29cf945a911ea3d24643cd1881f3600372e5b2d4d460b85273",
+  "objective_value": 26,
+  "best_bound": 26,
+  "plan": {
+    "paths": {
+      "quiet": {
+        "orders": {
+          "depot": {
+            "tea": [
+              4,
+              0
+            ],
+            "milk": [
+              2,
+              0
+            ]
+          },
+          "store": {
+            "tea": [
+              0,
+              0
+            ],
+            "milk": [
+              0,
+              1
+            ]
+          }
+        },
+        "closing": {
+          "depot": {
+            "tea": [
+              0,
+              0
+            ],
+            "milk": [
+              0,
+              0
+            ]
+          },
+          "store": {
+            "tea": [
+              0,
+              2
+            ],
+            "milk": [
+              0,
+              1
+            ]
+          }
+        },
+        "shipments": {
+          "van": {
+            "tea": [
+              4,
+              0
+            ],
+            "milk": [
+              2,
+              0
+            ]
+          }
+        }
+      },
+      "busy": {
+        "orders": {
+          "depot": {
+            "tea": [
+              4,
+              0
+            ],
+            "milk": [
+              2,
+              0
+            ]
+          },
+          "store": {
+            "tea": [
+              0,
+              2
+            ],
+            "milk": [
+              0,
+              0
+            ]
+          }
+        },
+        "closing": {
+          "depot": {
+            "tea": [
+              0,
+              0
+            ],
+            "milk": [
+              0,
+              0
+            ]
+          },
+          "store": {
+            "tea": [
+              0,
+              0
+            ],
+            "milk": [
+              0,
+              0
+            ]
+          }
+        },
+        "shipments": {
+          "van": {
+            "tea": [
+              4,
+              0
+            ],
+            "milk": [
+              2,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "costs": {
+      "quiet": 22,
+      "busy": 26
+    }
+  },
+  "checked": true,
+  "evidence": {
+    "backend": "CP-SAT",
+    "denominator": 1,
+    "committed_periods": 1,
+    "criterion": "worst_case",
+    "highest_cost_path": "busy",
+    "audit": "feasibility and objective replay",
+    "relative_gap": 0.0,
+    "absolute_gap": 0
+  }
+}

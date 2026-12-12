@@ -1,0 +1,9 @@
+{
+  "task": "delivery",
+  "input_sha256": "488d2c5b250694c60567389d4465b571d833d2bb56357ef7e3447ec3b5ee215b",
+  "objective": 20,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 20,
+  "states": 600
+}

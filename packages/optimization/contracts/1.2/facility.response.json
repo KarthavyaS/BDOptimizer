@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.2",
+  "task": "facility",
+  "status": "OPTIMAL",
+  "reason": "Bounds met",
+  "elapsed_seconds": 0.003876999999192776,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "3ae4281458271f142b44aecba3555002450a672df1df31b4a0398eed26a5ac63",
+  "objective_value": 23,
+  "best_bound": 23.0,
+  "plan": {
+    "opened": [
+      0,
+      1,
+      1
+    ],
+    "flows": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "cuts": 1,
+    "method": "benders"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.4",
+  "task": "delivery",
+  "status": "OPTIMAL",
+  "reason": "OPTIMAL",
+  "elapsed_seconds": 0.002723999998124782,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "488d2c5b250694c60567389d4465b571d833d2bb56357ef7e3447ec3b5ee215b",
+  "objective_value": 20,
+  "best_bound": 20,
+  "plan": {
+    "routes": [
+      [
+        "shop2",
+        "shop1",
+        "shop3"
+      ],
+      [
+        "shop4",
+        "shop5"
+      ]
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "algorithm": "exact",
+    "distance_bound": 17,
+    "sweep_cost": 20,
+    "loads": [
+      6,
+      5
+    ],
+    "selection": "small exact partition",
+    "route_costs": [
+      10,
+      10
+    ],
+    "audit": "feasibility and objective replay",
+    "relative_gap": 0.0,
+    "absolute_gap": 0
+  }
+}

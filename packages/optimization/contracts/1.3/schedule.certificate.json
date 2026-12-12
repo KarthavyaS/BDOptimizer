@@ -1,0 +1,9 @@
+{
+  "task": "large_schedule",
+  "input_sha256": "1ea4d7f94907e92026026184c9b2930f41909160d8065b4fd72179fcd51e24ed",
+  "objective": 3,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 3,
+  "states": 666
+}

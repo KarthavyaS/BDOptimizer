@@ -1,0 +1,12 @@
+{
+ "problem_type":"allocation","currency":"INR",
+ "supplies":[{"id":"A","product":"cold","units":4},{"id":"B","product":"dry","units":4}],
+ "demands":[{"id":"X","product":"cold","units":4},{"id":"Y","product":"dry","units":4,"shortage_penalty_minor":900}],
+ "pools":[{"id":"truck","capacity":10}],
+ "budget_minor":1200,
+ "lanes":[
+  {"id":"A-X","source":"A","demand":"X","pool":"truck","load_per_unit":2,"unit_cost_minor":200},
+  {"id":"B-Y","source":"B","demand":"Y","pool":"truck","unit_cost_minor":100},
+  {"id":"courier","source":"B","demand":"Y","unit_cost_minor":200,"capacity":1}
+ ]
+}

@@ -1,0 +1,575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.3",
+      "default": "1.3",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task": {
+      "enum": [
+        "large_schedule",
+        "pickup_delivery",
+        "stock_network",
+        "roster",
+        "recourse"
+      ],
+      "title": "Task",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OPTIMAL",
+        "FEASIBLE",
+        "INFEASIBLE",
+        "UNKNOWN",
+        "SOLVER_ERROR",
+        "VALIDATION_FAILED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "elapsed_seconds": {
+      "title": "Elapsed Seconds",
+      "type": "number"
+    },
+    "time_limit_seconds": {
+      "title": "Time Limit Seconds",
+      "type": "number"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "input_sha256": {
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "objective_value": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Objective Value"
+    },
+    "best_bound": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Best Bound"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Plan"
+    },
+    "checked": {
+      "default": false,
+      "title": "Checked",
+      "type": "boolean"
+    },
+    "evidence": {
+      "additionalProperties": true,
+      "title": "Evidence",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "task",
+    "status",
+    "reason",
+    "elapsed_seconds",
+    "time_limit_seconds",
+    "seed",
+    "input_sha256",
+    "objective_value",
+    "best_bound",
+    "plan",
+    "checked",
+    "evidence"
+  ],
+  "title": "IndustrialResult",
+  "type": "object",
+  "$defs": {
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        },
+        "operation": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Operation",
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "operation",
+        "machine"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "Call": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Node",
+          "type": "integer"
+        },
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "depart": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Depart",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "node",
+        "start",
+        "depart"
+      ],
+      "title": "Call",
+      "type": "object"
+    },
+    "Tour": {
+      "additionalProperties": false,
+      "properties": {
+        "vehicle": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Vehicle",
+          "type": "string"
+        },
+        "depart": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Depart",
+          "type": "integer"
+        },
+        "visits": {
+          "items": {
+            "$ref": "#/$defs/Call"
+          },
+          "minItems": 1,
+          "title": "Visits",
+          "type": "array"
+        },
+        "returned": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Returned",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "vehicle",
+        "depart",
+        "visits",
+        "returned"
+      ],
+      "title": "Tour",
+      "type": "object"
+    },
+    "Shift": {
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Person",
+          "type": "string"
+        },
+        "template": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Template",
+          "type": "string"
+        },
+        "skill": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Skill",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        },
+        "break_start": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Break Start"
+        }
+      },
+      "required": [
+        "person",
+        "template",
+        "skill",
+        "start",
+        "end"
+      ],
+      "title": "Shift",
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "OPTIMAL",
+              "FEASIBLE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checked": {
+            "const": true
+          },
+          "plan": {
+            "type": "object"
+          },
+          "objective_value": {
+            "type": "integer"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "checked": {
+            "const": false
+          },
+          "plan": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "large_schedule"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assignments": {
+                    "items": {
+                      "$ref": "#/$defs/Assignment"
+                    },
+                    "title": "Assignments",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "assignments"
+                ],
+                "title": "Schedule",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "pickup_delivery"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "tours": {
+                    "items": {
+                      "$ref": "#/$defs/Tour"
+                    },
+                    "title": "Tours",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "tours"
+                ],
+                "title": "TripPlan",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "stock_network"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "orders": {
+                    "additionalProperties": {
+                      "additionalProperties": {
+                        "items": {
+                          "maximum": 1000000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "type": "array"
+                      },
+                      "type": "object"
+                    },
+                    "title": "Orders",
+                    "type": "object"
+                  },
+                  "closing": {
+                    "additionalProperties": {
+                      "additionalProperties": {
+                        "items": {
+                          "maximum": 1000000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "type": "array"
+                      },
+                      "type": "object"
+                    },
+                    "title": "Closing",
+                    "type": "object"
+                  },
+                  "shipments": {
+                    "additionalProperties": {
+                      "additionalProperties": {
+                        "items": {
+                          "maximum": 1000000000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "type": "array"
+                      },
+                      "type": "object"
+                    },
+                    "title": "Shipments",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "orders",
+                  "closing",
+                  "shipments"
+                ],
+                "title": "StockPlan",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "roster"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "shifts": {
+                    "items": {
+                      "$ref": "#/$defs/Shift"
+                    },
+                    "title": "Shifts",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shifts"
+                ],
+                "title": "RosterPlan",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "recourse"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "orders": {
+                    "patternProperties": {
+                      "^\\S+$": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "propertyNames": {
+                      "maxLength": 128,
+                      "minLength": 1
+                    },
+                    "title": "Orders",
+                    "type": "object"
+                  },
+                  "costs": {
+                    "patternProperties": {
+                      "^\\S+$": {
+                        "type": "integer"
+                      }
+                    },
+                    "propertyNames": {
+                      "maxLength": 128,
+                      "minLength": 1
+                    },
+                    "title": "Costs",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "orders",
+                  "costs"
+                ],
+                "title": "Purchase",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

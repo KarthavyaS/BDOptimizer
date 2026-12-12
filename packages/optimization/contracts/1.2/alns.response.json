@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.2",
+  "task": "schedule_search",
+  "status": "OPTIMAL",
+  "reason": "Global proof",
+  "elapsed_seconds": 0.012891499998659128,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "58f966dc12b5db198ee139489212b0ed1601b68e314f1c9e1c267d42ef706645",
+  "objective_value": 3,
+  "best_bound": 3.0,
+  "plan": {
+    "schedule": {
+      "assignments": [
+        {
+          "start": 0,
+          "end": 3,
+          "operation": "A",
+          "machine": "N"
+        },
+        {
+          "start": 0,
+          "end": 3,
+          "operation": "B",
+          "machine": "M"
+        }
+      ]
+    },
+    "duties": [],
+    "setups": []
+  },
+  "checked": true,
+  "evidence": {
+    "initial_score": [
+      5,
+      0
+    ],
+    "changes": 0,
+    "profile": "default",
+    "trace": [
+      {
+        "move": "nearby",
+        "profile": "default",
+        "status": "OPTIMAL",
+        "score": [
+          5,
+          0
+        ],
+        "incumbent": [
+          5,
+          0
+        ],
+        "restricted": true,
+        "improved": false
+      },
+      {
+        "move": "random",
+        "profile": "default",
+        "status": "OPTIMAL",
+        "score": [
+          5,
+          0
+        ],
+        "incumbent": [
+          5,
+          0
+        ],
+        "restricted": true,
+        "improved": false
+      },
+      {
+        "move": "machine",
+        "profile": "default",
+        "status": "OPTIMAL",
+        "score": [
+          5,
+          0
+        ],
+        "incumbent": [
+          5,
+          0
+        ],
+        "restricted": true,
+        "improved": false
+      },
+      {
+        "move": "nearby",
+        "profile": "default",
+        "status": "OPTIMAL",
+        "score": [
+          3,
+          0
+        ],
+        "incumbent": [
+          3,
+          0
+        ],
+        "restricted": false,
+        "improved": true
+      }
+    ],
+    "operator_weights": {
+      "random": 0.875,
+      "machine": 0.875,
+      "late": 1.0,
+      "nearby": 1.90625
+    }
+  }
+}

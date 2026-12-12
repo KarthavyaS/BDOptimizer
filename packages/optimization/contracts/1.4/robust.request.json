@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.4",
+  "task": "stochastic_stock",
+  "reveal": 1,
+  "criterion": "worst_case",
+  "network": {
+    "task": "stock_network",
+    "schema_version": "1.3",
+    "products": [
+      {
+        "id": "tea"
+      },
+      {
+        "id": "milk"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "depot",
+        "capacity": 6,
+        "items": [
+          {
+            "product": "tea",
+            "demand": [
+              0,
+              0
+            ],
+            "order_limit": 6,
+            "price": 1
+          },
+          {
+            "product": "milk",
+            "demand": [
+              0,
+              0
+            ],
+            "order_limit": 6,
+            "price": 1
+          }
+        ]
+      },
+      {
+        "id": "store",
+        "capacity": 9,
+        "items": [
+          {
+            "product": "tea",
+            "demand": [
+              0,
+              2
+            ],
+            "order_limit": 9,
+            "price": 7,
+            "holding": 1
+          },
+          {
+            "product": "milk",
+            "demand": [
+              0,
+              2
+            ],
+            "order_limit": 9,
+            "price": 7,
+            "holding": 1
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "id": "van",
+        "source": "depot",
+        "destination": "store",
+        "capacity": 6,
+        "lead": 1,
+        "unit_cost": 1
+      }
+    ]
+  },
+  "paths": [
+    {
+      "id": "quiet",
+      "weight": 3,
+      "demand": {
+        "depot": {
+          "tea": [
+            0,
+            0
+          ],
+          "milk": [
+            0,
+            0
+          ]
+        },
+        "store": {
+          "tea": [
+            0,
+            2
+          ],
+          "milk": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "busy",
+      "weight": 1,
+      "demand": {
+        "depot": {
+          "tea": [
+            0,
+            0
+          ],
+          "milk": [
+            0,
+            0
+          ]
+        },
+        "store": {
+          "tea": [
+            0,
+            6
+          ],
+          "milk": [
+            0,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

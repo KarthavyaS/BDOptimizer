@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_type": "allocation",
+  "currency": "INR",
+  "supplies": [
+    {"id":"W1","product":"rice","units":5},
+    {"id":"W2","product":"rice","units":5}
+  ],
+  "demands": [
+    {"id":"A","product":"rice","units":5},
+    {"id":"B","product":"rice","units":5}
+  ],
+  "lanes": [
+    {"id":"W1-A","source":"W1","demand":"A","unit_cost_minor":100},
+    {"id":"W1-B","source":"W1","demand":"B","unit_cost_minor":200},
+    {"id":"W2-A","source":"W2","demand":"A","unit_cost_minor":200},
+    {"id":"W2-B","source":"W2","demand":"B","unit_cost_minor":1000}
+  ]
+}

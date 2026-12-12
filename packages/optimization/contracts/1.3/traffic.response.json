@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.3",
+  "task": "pickup_delivery",
+  "status": "OPTIMAL",
+  "reason": "OPTIMAL",
+  "elapsed_seconds": 0.00973359999989043,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "fccd661f74653967196ac660de43a3873ecc8633dc465bef4317b2591f642847",
+  "objective_value": 31,
+  "best_bound": 31,
+  "plan": {
+    "tours": [
+      {
+        "vehicle": "V",
+        "depart": 0,
+        "visits": [
+          {
+            "node": 1,
+            "start": 3,
+            "depart": 4
+          },
+          {
+            "node": 2,
+            "start": 7,
+            "depart": 8
+          }
+        ],
+        "returned": 11
+      },
+      {
+        "vehicle": "V",
+        "depart": 25,
+        "visits": [
+          {
+            "node": 3,
+            "start": 29,
+            "depart": 30
+          },
+          {
+            "node": 4,
+            "start": 34,
+            "depart": 35
+          }
+        ],
+        "returned": 39
+      }
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "backend": "CP-SAT",
+    "audit": "feasibility and objective replay"
+  }
+}

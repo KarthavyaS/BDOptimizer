@@ -1,0 +1,9 @@
+{
+  "task": "stochastic_stock",
+  "input_sha256": "fe11d5bf832d6e29cf945a911ea3d24643cd1881f3600372e5b2d4d460b85273",
+  "objective": 26,
+  "feasibility": "verified",
+  "optimality": "unverified",
+  "exact_minimum": null,
+  "states": 0
+}

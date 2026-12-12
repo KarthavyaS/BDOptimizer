@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.2",
+  "task": "sensitivity",
+  "problem": {
+    "problem_type": "allocation",
+    "currency": "INR",
+    "supplies": [
+      {
+        "id": "S",
+        "product": "rice",
+        "units": 3
+      }
+    ],
+    "demands": [
+      {
+        "id": "D",
+        "product": "rice",
+        "units": 3,
+        "shortage_penalty_minor": 100
+      }
+    ],
+    "lanes": [
+      {
+        "id": "L",
+        "source": "S",
+        "demand": "D",
+        "unit_cost_minor": 20
+      }
+    ]
+  },
+  "changes": [
+    {
+      "name": "reduced",
+      "path": [
+        "supplies",
+        0,
+        "units"
+      ],
+      "value": 2
+    },
+    {
+      "name": "expensive",
+      "path": [
+        "lanes",
+        0,
+        "unit_cost_minor"
+      ],
+      "value": 150
+    }
+  ]
+}

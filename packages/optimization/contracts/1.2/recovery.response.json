@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.2",
+  "task": "schedule_search",
+  "status": "OPTIMAL",
+  "reason": "Global proof",
+  "elapsed_seconds": 0.0022867000006954186,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "6e4f87204d5bab846458cda39475595a65c8ffb74c5f8f6137205a6a400ea4cd",
+  "objective_value": 4,
+  "best_bound": 4.0,
+  "plan": {
+    "schedule": {
+      "assignments": [
+        {
+          "start": 1,
+          "end": 4,
+          "operation": "A",
+          "machine": "N"
+        },
+        {
+          "start": 0,
+          "end": 3,
+          "operation": "B",
+          "machine": "M"
+        }
+      ]
+    },
+    "duties": [],
+    "setups": []
+  },
+  "checked": true,
+  "evidence": {
+    "initial_score": null,
+    "changes": 1,
+    "profile": "default",
+    "trace": [
+      {
+        "move": "global",
+        "profile": "default",
+        "status": "OPTIMAL",
+        "score": [
+          4,
+          1
+        ],
+        "incumbent": [
+          4,
+          1
+        ],
+        "restricted": false,
+        "improved": true
+      }
+    ],
+    "operator_weights": {
+      "random": 1.0,
+      "machine": 1.0,
+      "late": 1.0,
+      "nearby": 1.0
+    }
+  }
+}

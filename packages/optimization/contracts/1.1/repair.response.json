@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "problem_type": "allocation",
+  "currency": "INR",
+  "status": "INFEASIBLE",
+  "reason": "Conflicting rules relative to the base model",
+  "solver": "CP-SAT 9.15.6755",
+  "options": {
+    "solver": "cp_sat",
+    "time_limit_seconds": 30.0,
+    "seed": 0
+  },
+  "input_sha256": "1ca080aa7aeb4423f26a951f3a682f02f1a0ed6a3d82a97e7da6bad007525182",
+  "elapsed_seconds": 0.002587499999208376,
+  "mode": "lexicographic",
+  "objectives": [
+    "shipping_cost",
+    "shortage_units"
+  ],
+  "units": {
+    "total_cost": "minor",
+    "shipping_cost": "minor",
+    "shortage_units": "units",
+    "relaxation_cost": "penalty units"
+  },
+  "lower_bounds": {},
+  "complete": true,
+  "solutions": [],
+  "conflict": {
+    "rule_ids": [
+      "budget",
+      "service"
+    ],
+    "irreducible": true,
+    "base_infeasible": false,
+    "base_rows": [],
+    "details": []
+  },
+  "repair": {
+    "plan": {
+      "shipments": [
+        {
+          "lane": "L",
+          "units": 3
+        }
+      ],
+      "shortages": []
+    },
+    "metrics": {
+      "total_cost": 60,
+      "shipping_cost": 60,
+      "shortage_units": 0,
+      "relaxation_cost": 40
+    },
+    "setups": [],
+    "tiers": [
+      {
+        "objective": "relaxation_cost",
+        "status": "OPTIMAL",
+        "value": 40,
+        "lower_bound": 40.0
+      }
+    ],
+    "increases": {
+      "budget": 40
+    },
+    "checked": true
+  },
+  "repair_status": "OPTIMAL"
+}

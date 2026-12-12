@@ -1,0 +1,39 @@
+{
+  "workers": 2,
+  "queue": 2,
+  "memory_mib_per_worker": 768,
+  "elapsed": 7.5373328999994555,
+  "jobs": [
+    {
+      "checked": true,
+      "cost": 110147,
+      "status": "FEASIBLE",
+      "hash": "a5a757c1bfcacb38e35fbd507e6d4513a265d77dc0537e343221e687ef712fdb",
+      "peak_sample": 118845440
+    },
+    {
+      "checked": true,
+      "cost": 110301,
+      "status": "FEASIBLE",
+      "hash": "69220d14bb642f0d170ca1562153cb8af6c7b0dbe5f910c7e9bca8a2ef1b65b0",
+      "peak_sample": 126803968
+    },
+    {
+      "checked": true,
+      "cost": 110421,
+      "status": "FEASIBLE",
+      "hash": "ee4603df6c790e6a0a36e5d81c9af6f40cf42dde3f47bb588924791059113ec1",
+      "peak_sample": 125526016
+    },
+    {
+      "checked": true,
+      "cost": 111987,
+      "status": "FEASIBLE",
+      "hash": "cb77b30ad7ed5a42b12116461d23c21725692130492592ea915055ae9aab76a5",
+      "peak_sample": 130359296
+    }
+  ],
+  "overflow_rejected": true,
+  "timeout": true,
+  "passed": true
+}

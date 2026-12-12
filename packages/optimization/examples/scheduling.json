@@ -1,0 +1,9 @@
+{
+ "problem_type":"scheduling",
+ "horizon":360,
+ "machines":[{"id":"press","outages":[{"start":0,"end":60}]}],
+ "jobs":[
+  {"id":"A","due":180,"operations":[{"id":"cut-A","choices":[{"machine":"press","duration":120}]}]},
+  {"id":"B","due":60,"operations":[{"id":"cut-B","choices":[{"machine":"press","duration":60}]}]}
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "task": "quality_schedule",
+  "input_sha256": "77ce2348e5b2b20af3b9c0636c7f88dd65e0a7fb1d7ceae3ea0adf2e2e620873",
+  "objective": 3,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 3,
+  "states": 666
+}

@@ -1,0 +1,9 @@
+{
+  "task": "recourse",
+  "input_sha256": "0c0625baeb1053edd66ccb16898204528ea45460f5fc1b973ad4f423977156bb",
+  "objective": 42,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 42,
+  "states": 99
+}

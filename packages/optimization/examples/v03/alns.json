@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.2",
+  "task": "schedule_search",
+  "problem": {
+    "problem_type": "scheduling",
+    "horizon": 20,
+    "objective": "makespan",
+    "machines": [
+      {
+        "id": "M"
+      },
+      {
+        "id": "N"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "1",
+        "due": 4,
+        "operations": [
+          {
+            "id": "A",
+            "choices": [
+              {
+                "machine": "M",
+                "duration": 2
+              },
+              {
+                "machine": "N",
+                "duration": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "due": 6,
+        "operations": [
+          {
+            "id": "B",
+            "choices": [
+              {
+                "machine": "M",
+                "duration": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "method": "alns",
+  "iterations": 6,
+  "neighborhood": 1
+}

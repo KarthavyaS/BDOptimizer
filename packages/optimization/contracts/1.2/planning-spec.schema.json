@@ -1,0 +1,2074 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Absence": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "units"
+      ],
+      "title": "Absence",
+      "type": "object"
+    },
+    "Allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "problem_type": {
+          "const": "allocation",
+          "title": "Problem Type",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "supplies": {
+          "items": {
+            "$ref": "#/$defs/Stock"
+          },
+          "minItems": 1,
+          "title": "Supplies",
+          "type": "array"
+        },
+        "demands": {
+          "items": {
+            "$ref": "#/$defs/Demand"
+          },
+          "minItems": 1,
+          "title": "Demands",
+          "type": "array"
+        },
+        "lanes": {
+          "items": {
+            "$ref": "#/$defs/Lane"
+          },
+          "title": "Lanes",
+          "type": "array"
+        },
+        "pools": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Pool"
+          },
+          "title": "Pools",
+          "type": "array"
+        },
+        "budget_minor": {
+          "anyOf": [
+            {
+              "maximum": 1125899906842624,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Minor"
+        }
+      },
+      "required": [
+        "problem_type",
+        "currency",
+        "supplies",
+        "demands",
+        "lanes"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        },
+        "operation": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Operation",
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "operation",
+        "machine"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^\\S+$",
+                "type": "string"
+              },
+              {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Path",
+          "type": "array"
+        },
+        "value": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "path",
+        "value"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "Changeover": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "changeover",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        },
+        "before": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "After",
+          "type": "string"
+        },
+        "minutes": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Minutes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "machine",
+        "before",
+        "after",
+        "minutes"
+      ],
+      "title": "Changeover",
+      "type": "object"
+    },
+    "Choice": {
+      "additionalProperties": false,
+      "properties": {
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Duration",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "machine",
+        "duration"
+      ],
+      "title": "Choice",
+      "type": "object"
+    },
+    "Demand": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "product": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Product",
+          "type": "string"
+        },
+        "units": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Units",
+          "type": "integer"
+        },
+        "shortage_penalty_minor": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shortage Penalty Minor"
+        }
+      },
+      "required": [
+        "id",
+        "product",
+        "units"
+      ],
+      "title": "Demand",
+      "type": "object"
+    },
+    "Depot": {
+      "additionalProperties": false,
+      "properties": {
+        "vehicle": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Vehicle",
+          "type": "string"
+        },
+        "outbound": {
+          "items": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Outbound",
+          "type": "array"
+        },
+        "inbound": {
+          "items": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Inbound",
+          "type": "array"
+        },
+        "activation_minutes": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Activation Minutes",
+          "type": "integer"
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^\\S+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eligible"
+        }
+      },
+      "required": [
+        "vehicle",
+        "outbound",
+        "inbound"
+      ],
+      "title": "Depot",
+      "type": "object"
+    },
+    "Duty": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "operation",
+            "setup"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Target",
+          "type": "string"
+        },
+        "employee": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Employee",
+          "type": "string"
+        },
+        "skill": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Skill",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "employee",
+        "skill",
+        "start",
+        "end"
+      ],
+      "title": "Duty",
+      "type": "object"
+    },
+    "Employee": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Skills",
+          "type": "array"
+        },
+        "shifts": {
+          "items": {
+            "$ref": "#/$defs/Window"
+          },
+          "minItems": 1,
+          "title": "Shifts",
+          "type": "array"
+        },
+        "max_minutes": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Max Minutes",
+          "type": "integer"
+        },
+        "rest": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Rest",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "skills",
+        "shifts",
+        "max_minutes"
+      ],
+      "title": "Employee",
+      "type": "object"
+    },
+    "Facility": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "task": {
+          "const": "facility",
+          "title": "Task",
+          "type": "string"
+        },
+        "method": {
+          "default": "benders",
+          "enum": [
+            "milp",
+            "benders"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "supplies": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000,
+                "type": "integer"
+              },
+              {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Supplies",
+          "type": "array"
+        },
+        "clients": {
+          "items": {
+            "items": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Clients",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "task",
+        "supplies",
+        "clients"
+      ],
+      "title": "Facility",
+      "type": "object"
+    },
+    "Fleet": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "task": {
+          "const": "fleet",
+          "title": "Task",
+          "type": "string"
+        },
+        "problem": {
+          "$ref": "#/$defs/Routing"
+        },
+        "depots": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Depot"
+          },
+          "title": "Depots",
+          "type": "array"
+        },
+        "pairs": {
+          "default": [],
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^\\S+$",
+                "type": "string"
+              },
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^\\S+$",
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Pairs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "task",
+        "problem"
+      ],
+      "title": "Fleet",
+      "type": "object"
+    },
+    "Frontier": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "task": {
+          "const": "frontier",
+          "title": "Task",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/PlanningSpec"
+        },
+        "max_points": {
+          "default": 100,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Max Points",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "task",
+        "policy"
+      ],
+      "title": "Frontier",
+      "type": "object"
+    },
+    "Inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "problem_type": {
+          "const": "inventory",
+          "title": "Problem Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "storage_capacity": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Storage Capacity",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Item"
+          },
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "problem_type",
+        "currency",
+        "storage_capacity",
+        "items"
+      ],
+      "title": "Inventory",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Initial",
+          "type": "integer"
+        },
+        "lead_periods": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Lead Periods",
+          "type": "integer"
+        },
+        "periods": {
+          "items": {
+            "$ref": "#/$defs/Period"
+          },
+          "minItems": 1,
+          "title": "Periods",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "initial",
+        "lead_periods",
+        "periods"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "Job": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "release": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Release",
+          "type": "integer"
+        },
+        "due": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Due",
+          "type": "integer"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline"
+        },
+        "weight": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "return_minutes": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Return Minutes",
+          "type": "integer"
+        },
+        "operations": {
+          "items": {
+            "$ref": "#/$defs/Operation"
+          },
+          "minItems": 1,
+          "title": "Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "due",
+        "operations"
+      ],
+      "title": "Job",
+      "type": "object"
+    },
+    "Lane": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Source",
+          "type": "string"
+        },
+        "demand": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Demand",
+          "type": "string"
+        },
+        "unit_cost_minor": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Unit Cost Minor",
+          "type": "integer"
+        },
+        "capacity": {
+          "anyOf": [
+            {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capacity"
+        },
+        "pool": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pool"
+        },
+        "load_per_unit": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Load Per Unit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "demand",
+        "unit_cost_minor"
+      ],
+      "title": "Lane",
+      "type": "object"
+    },
+    "Limit": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "metric_limit",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "metric": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Metric",
+          "type": "string"
+        },
+        "maximum": {
+          "maximum": 1125899906842624,
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "integer"
+        },
+        "relaxation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Relaxation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "metric",
+        "maximum"
+      ],
+      "title": "Limit",
+      "type": "object"
+    },
+    "Machine": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "outages": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Window"
+          },
+          "title": "Outages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Machine",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "material",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Initial",
+          "type": "integer"
+        },
+        "receipts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Receipt"
+          },
+          "title": "Receipts",
+          "type": "array"
+        },
+        "usage": {
+          "items": {
+            "$ref": "#/$defs/Use"
+          },
+          "minItems": 1,
+          "title": "Usage",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "initial",
+        "usage"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Need": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "operation",
+          "enum": [
+            "operation",
+            "setup"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Target",
+          "type": "string"
+        },
+        "skill": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Skill",
+          "type": "string"
+        },
+        "count": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "target",
+        "skill"
+      ],
+      "title": "Need",
+      "type": "object"
+    },
+    "Network": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "task": {
+          "const": "network_inventory",
+          "title": "Task",
+          "type": "string"
+        },
+        "method": {
+          "default": "hybrid",
+          "enum": [
+            "highs",
+            "cp_sat",
+            "hybrid"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "minItems": 1,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "links": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Transfer"
+          },
+          "title": "Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "task",
+        "nodes"
+      ],
+      "title": "Network",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "initial": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Initial",
+          "type": "integer"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "holding": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Holding",
+          "type": "integer"
+        },
+        "demand": {
+          "items": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Demand",
+          "type": "array"
+        },
+        "order_limit": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Order Limit",
+          "type": "integer"
+        },
+        "price": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Price",
+          "type": "integer"
+        },
+        "emergency_price": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Emergency Price"
+        }
+      },
+      "required": [
+        "id",
+        "capacity",
+        "demand"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "Operation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/Choice"
+          },
+          "minItems": 1,
+          "title": "Choices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "choices"
+      ],
+      "title": "Operation",
+      "type": "object"
+    },
+    "Period": {
+      "additionalProperties": false,
+      "properties": {
+        "demand": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Demand",
+          "type": "integer"
+        },
+        "receipts": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Receipts",
+          "type": "integer"
+        },
+        "max_order": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Max Order",
+          "type": "integer"
+        },
+        "unit_cost_minor": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Unit Cost Minor",
+          "type": "integer"
+        },
+        "setup_cost_minor": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Setup Cost Minor",
+          "type": "integer"
+        },
+        "holding_cost_minor": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Holding Cost Minor",
+          "type": "integer"
+        },
+        "safety_stock": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Safety Stock",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "demand",
+        "max_order",
+        "unit_cost_minor"
+      ],
+      "title": "Period",
+      "type": "object"
+    },
+    "PlanningSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "problem": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Allocation"
+            },
+            {
+              "$ref": "#/$defs/Scheduling"
+            },
+            {
+              "$ref": "#/$defs/Inventory"
+            },
+            {
+              "$ref": "#/$defs/Routing"
+            }
+          ],
+          "title": "Problem"
+        },
+        "objectives": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "constraints": {
+          "default": [],
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Limit"
+              },
+              {
+                "$ref": "#/$defs/Changeover"
+              },
+              {
+                "$ref": "#/$defs/Workforce"
+              },
+              {
+                "$ref": "#/$defs/Material"
+              }
+            ]
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "mode": {
+          "default": "lexicographic",
+          "enum": [
+            "lexicographic",
+            "pareto"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "max_points": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Points"
+        },
+        "propose_relaxation": {
+          "default": false,
+          "title": "Propose Relaxation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "problem",
+        "objectives"
+      ],
+      "title": "PlanningSpec",
+      "type": "object"
+    },
+    "Pool": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "capacity": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Capacity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "capacity"
+      ],
+      "title": "Pool",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "At",
+          "type": "integer"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "at",
+        "units"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "Relaxation": {
+      "additionalProperties": false,
+      "properties": {
+        "max_increase": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Max Increase",
+          "type": "integer"
+        },
+        "cost_per_unit": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Cost Per Unit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_increase",
+        "cost_per_unit"
+      ],
+      "title": "Relaxation",
+      "type": "object"
+    },
+    "Routing": {
+      "additionalProperties": false,
+      "properties": {
+        "problem_type": {
+          "const": "routing",
+          "title": "Problem Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "vehicles": {
+          "items": {
+            "$ref": "#/$defs/Vehicle"
+          },
+          "minItems": 1,
+          "title": "Vehicles",
+          "type": "array"
+        },
+        "stops": {
+          "items": {
+            "$ref": "#/$defs/Stop"
+          },
+          "minItems": 1,
+          "title": "Stops",
+          "type": "array"
+        },
+        "travel_minutes": {
+          "items": {
+            "items": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Travel Minutes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "problem_type",
+        "vehicles",
+        "stops",
+        "travel_minutes"
+      ],
+      "title": "Routing",
+      "type": "object"
+    },
+    "Schedule": {
+      "additionalProperties": false,
+      "properties": {
+        "assignments": {
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "title": "Assignments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assignments"
+      ],
+      "title": "Schedule",
+      "type": "object"
+    },
+    "Scheduling": {
+      "additionalProperties": false,
+      "properties": {
+        "problem_type": {
+          "const": "scheduling",
+          "title": "Problem Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "horizon": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Horizon",
+          "type": "integer"
+        },
+        "objective": {
+          "default": "weighted_tardiness",
+          "enum": [
+            "weighted_tardiness",
+            "makespan"
+          ],
+          "title": "Objective",
+          "type": "string"
+        },
+        "machines": {
+          "items": {
+            "$ref": "#/$defs/Machine"
+          },
+          "minItems": 1,
+          "title": "Machines",
+          "type": "array"
+        },
+        "jobs": {
+          "items": {
+            "$ref": "#/$defs/Job"
+          },
+          "minItems": 1,
+          "title": "Jobs",
+          "type": "array"
+        },
+        "frozen": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "title": "Frozen",
+          "type": "array"
+        }
+      },
+      "required": [
+        "problem_type",
+        "horizon",
+        "machines",
+        "jobs"
+      ],
+      "title": "Scheduling",
+      "type": "object"
+    },
+    "Search": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "task": {
+          "const": "schedule_search",
+          "title": "Task",
+          "type": "string"
+        },
+        "problem": {
+          "$ref": "#/$defs/Scheduling"
+        },
+        "constraints": {
+          "default": [],
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Limit"
+              },
+              {
+                "$ref": "#/$defs/Changeover"
+              },
+              {
+                "$ref": "#/$defs/Workforce"
+              },
+              {
+                "$ref": "#/$defs/Material"
+              }
+            ]
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "employees": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Employee"
+          },
+          "title": "Employees",
+          "type": "array"
+        },
+        "needs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Need"
+          },
+          "title": "Needs",
+          "type": "array"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StaffedPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "now": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Now",
+          "type": "integer"
+        },
+        "method": {
+          "default": "alns",
+          "enum": [
+            "exact",
+            "lns",
+            "alns",
+            "rolling"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "iterations": {
+          "default": 12,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "neighborhood": {
+          "default": 12,
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Neighborhood",
+          "type": "integer"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window"
+        },
+        "lookahead": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Lookahead",
+          "type": "integer"
+        },
+        "profile": {
+          "default": "default",
+          "enum": [
+            "default",
+            "linear",
+            "fast",
+            "auto"
+          ],
+          "title": "Profile",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "task",
+        "problem"
+      ],
+      "title": "Search",
+      "type": "object"
+    },
+    "Sensitivity": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "task": {
+          "const": "sensitivity",
+          "title": "Task",
+          "type": "string"
+        },
+        "problem": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Allocation"
+            },
+            {
+              "$ref": "#/$defs/Scheduling"
+            },
+            {
+              "$ref": "#/$defs/Inventory"
+            },
+            {
+              "$ref": "#/$defs/Routing"
+            }
+          ],
+          "title": "Problem"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "minItems": 1,
+          "title": "Changes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "task",
+        "problem",
+        "changes"
+      ],
+      "title": "Sensitivity",
+      "type": "object"
+    },
+    "Setup": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule",
+        "machine",
+        "start",
+        "end"
+      ],
+      "title": "Setup",
+      "type": "object"
+    },
+    "StaffedPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schedule": {
+          "$ref": "#/$defs/Schedule"
+        },
+        "duties": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Duty"
+          },
+          "title": "Duties",
+          "type": "array"
+        },
+        "setups": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Setup"
+          },
+          "title": "Setups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schedule"
+      ],
+      "title": "StaffedPlan",
+      "type": "object"
+    },
+    "Stock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "product": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Product",
+          "type": "string"
+        },
+        "units": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "product",
+        "units"
+      ],
+      "title": "Stock",
+      "type": "object"
+    },
+    "Stop": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Units",
+          "type": "integer"
+        },
+        "earliest": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Earliest",
+          "type": "integer"
+        },
+        "latest": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Latest",
+          "type": "integer"
+        },
+        "service": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Service",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "units",
+        "latest"
+      ],
+      "title": "Stop",
+      "type": "object"
+    },
+    "Transfer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Source",
+          "type": "string"
+        },
+        "destination": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Destination",
+          "type": "string"
+        },
+        "lead": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Lead",
+          "type": "integer"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "cost": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Cost",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "destination",
+        "lead",
+        "capacity",
+        "cost"
+      ],
+      "title": "Transfer",
+      "type": "object"
+    },
+    "Use": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Operation",
+          "type": "string"
+        },
+        "units": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "units"
+      ],
+      "title": "Use",
+      "type": "object"
+    },
+    "Vehicle": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "available": {
+          "default": 0,
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Available",
+          "type": "integer"
+        },
+        "return_by": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Return By",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "capacity",
+        "return_by"
+      ],
+      "title": "Vehicle",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Window",
+      "type": "object"
+    },
+    "Workforce": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "workforce",
+          "title": "Type",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "capacity": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "usage": {
+          "items": {
+            "$ref": "#/$defs/Use"
+          },
+          "minItems": 1,
+          "title": "Usage",
+          "type": "array"
+        },
+        "absences": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Absence"
+          },
+          "title": "Absences",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "capacity",
+        "usage"
+      ],
+      "title": "Workforce",
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Search"
+    },
+    {
+      "$ref": "#/$defs/Facility"
+    },
+    {
+      "$ref": "#/$defs/Network"
+    },
+    {
+      "$ref": "#/$defs/Fleet"
+    },
+    {
+      "$ref": "#/$defs/Sensitivity"
+    },
+    {
+      "$ref": "#/$defs/Frontier"
+    }
+  ]
+}

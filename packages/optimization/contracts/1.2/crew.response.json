@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.2",
+  "task": "schedule_search",
+  "status": "OPTIMAL",
+  "reason": "Global proof",
+  "elapsed_seconds": 0.005103999999846565,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "3c7b4fcf70e3f205fd4b0b113fb03f0c61dc28be8b941ce603f94b6f5ec1d02a",
+  "objective_value": 17,
+  "best_bound": 17.0,
+  "plan": {
+    "schedule": {
+      "assignments": [
+        {
+          "start": 0,
+          "end": 8,
+          "operation": "A",
+          "machine": "line"
+        },
+        {
+          "start": 19,
+          "end": 25,
+          "operation": "B",
+          "machine": "line"
+        },
+        {
+          "start": 11,
+          "end": 19,
+          "operation": "C",
+          "machine": "packing"
+        }
+      ]
+    },
+    "duties": [
+      {
+        "kind": "operation",
+        "target": "A",
+        "employee": "Sam",
+        "skill": "operator",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "kind": "operation",
+        "target": "B",
+        "employee": "Sam",
+        "skill": "operator",
+        "start": 19,
+        "end": 25
+      },
+      {
+        "kind": "operation",
+        "target": "C",
+        "employee": "Lee",
+        "skill": "operator",
+        "start": 11,
+        "end": 19
+      },
+      {
+        "kind": "setup",
+        "target": "clean",
+        "employee": "Sam",
+        "skill": "cleaning",
+        "start": 13,
+        "end": 17
+      }
+    ],
+    "setups": [
+      {
+        "rule": "clean",
+        "machine": "line",
+        "start": 13,
+        "end": 17
+      }
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "initial_score": null,
+    "changes": 0,
+    "profile": "default",
+    "trace": [
+      {
+        "move": "global",
+        "profile": "default",
+        "status": "OPTIMAL",
+        "score": [
+          17,
+          0
+        ],
+        "incumbent": [
+          17,
+          0
+        ],
+        "restricted": false,
+        "improved": true
+      }
+    ],
+    "operator_weights": {
+      "random": 1.0,
+      "machine": 1.0,
+      "late": 1.0,
+      "nearby": 1.0
+    }
+  }
+}

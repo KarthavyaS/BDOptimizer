@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.3",
+  "task": "roster",
+  "days": 2,
+  "policy": {
+    "rest": 660,
+    "max_consecutive": 2,
+    "rolling_days": 2,
+    "rolling_minutes": 900,
+    "break_after": 360,
+    "break_minutes": 30
+  },
+  "people": [
+    {
+      "id": "A",
+      "skills": [
+        "sales"
+      ],
+      "availability": [
+        {
+          "start": 0,
+          "end": 2880
+        }
+      ],
+      "regular": 450,
+      "maximum": 900,
+      "rate": 1,
+      "overtime_extra": 2
+    },
+    {
+      "id": "B",
+      "skills": [
+        "sales"
+      ],
+      "availability": [
+        {
+          "start": 0,
+          "end": 2880
+        }
+      ],
+      "regular": 450,
+      "maximum": 900,
+      "rate": 2,
+      "overtime_extra": 2
+    },
+    {
+      "id": "C",
+      "skills": [
+        "sales"
+      ],
+      "availability": [
+        {
+          "start": 0,
+          "end": 2880
+        }
+      ],
+      "regular": 450,
+      "maximum": 900,
+      "rate": 3,
+      "overtime_extra": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "day",
+      "starts": [
+        540
+      ],
+      "duration": 480,
+      "pause": 30,
+      "break_offsets": [
+        180,
+        240
+      ]
+    },
+    {
+      "id": "relief",
+      "starts": [
+        720,
+        780
+      ],
+      "duration": 30
+    }
+  ],
+  "requirements": [
+    {
+      "skill": "sales",
+      "start": 540,
+      "end": 1020,
+      "count": 1
+    },
+    {
+      "skill": "sales",
+      "start": 1980,
+      "end": 2460,
+      "count": 1
+    }
+  ]
+}

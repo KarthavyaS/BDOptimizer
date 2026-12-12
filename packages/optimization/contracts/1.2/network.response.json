@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.2",
+  "task": "network_inventory",
+  "status": "OPTIMAL",
+  "reason": "Inventory search",
+  "elapsed_seconds": 0.0030518999992636964,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "8847ce20ead07687745ce196434fe0b9fab86ee6ece6767a73e44315b53db55c",
+  "objective_value": 25,
+  "best_bound": 25.0,
+  "plan": {
+    "transfers": {
+      "truck": [
+        4,
+        4,
+        0
+      ]
+    },
+    "inventory": {
+      "warehouse": [
+        {
+          "order": 4,
+          "emergency": 0,
+          "closing": 0
+        },
+        {
+          "order": 4,
+          "emergency": 0,
+          "closing": 0
+        },
+        {
+          "order": 0,
+          "emergency": 0,
+          "closing": 0
+        }
+      ],
+      "shop": [
+        {
+          "order": 0,
+          "emergency": 0,
+          "closing": 0
+        },
+        {
+          "order": 0,
+          "emergency": 0,
+          "closing": 1
+        },
+        {
+          "order": 0,
+          "emergency": 0,
+          "closing": 0
+        }
+      ]
+    }
+  },
+  "checked": true,
+  "evidence": {
+    "trace": [
+      {
+        "backend": "cp_sat",
+        "status": "OPTIMAL",
+        "cost": 25,
+        "bound": 25.0
+      },
+      {
+        "backend": "highs",
+        "status": "OPTIMAL",
+        "cost": 25,
+        "bound": 25.0
+      }
+    ]
+  }
+}

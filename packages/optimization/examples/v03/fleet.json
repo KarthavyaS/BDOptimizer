@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.2",
+  "task": "fleet",
+  "problem": {
+    "problem_type": "routing",
+    "vehicles": [
+      {
+        "id": "V1",
+        "capacity": 5,
+        "return_by": 55
+      },
+      {
+        "id": "V2",
+        "capacity": 4,
+        "return_by": 60
+      }
+    ],
+    "stops": [
+      {
+        "id": "A",
+        "units": 3,
+        "latest": 20,
+        "service": 5
+      },
+      {
+        "id": "B",
+        "units": 2,
+        "earliest": 25,
+        "latest": 30,
+        "service": 5
+      },
+      {
+        "id": "C",
+        "units": 4,
+        "latest": 25,
+        "service": 5
+      }
+    ],
+    "travel_minutes": [
+      [
+        0,
+        10,
+        15,
+        20
+      ],
+      [
+        10,
+        0,
+        5,
+        30
+      ],
+      [
+        15,
+        5,
+        0,
+        30
+      ],
+      [
+        20,
+        30,
+        30,
+        0
+      ]
+    ]
+  },
+  "depots": [
+    {
+      "vehicle": "V2",
+      "inbound": [
+        10,
+        12,
+        6
+      ],
+      "outbound": [
+        7,
+        11,
+        4
+      ],
+      "activation_minutes": 3,
+      "eligible": [
+        "C"
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      "A",
+      "B"
+    ]
+  ]
+}

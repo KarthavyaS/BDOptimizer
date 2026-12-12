@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.4",
+      "default": "1.4",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task": {
+      "enum": [
+        "quality_schedule",
+        "delivery",
+        "stochastic_stock"
+      ],
+      "title": "Task",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OPTIMAL",
+        "FEASIBLE",
+        "INFEASIBLE",
+        "UNKNOWN",
+        "SOLVER_ERROR",
+        "VALIDATION_FAILED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "elapsed_seconds": {
+      "title": "Elapsed Seconds",
+      "type": "number"
+    },
+    "time_limit_seconds": {
+      "title": "Time Limit Seconds",
+      "type": "number"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "input_sha256": {
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "objective_value": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Objective Value"
+    },
+    "best_bound": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Best Bound"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Plan"
+    },
+    "checked": {
+      "default": false,
+      "title": "Checked",
+      "type": "boolean"
+    },
+    "evidence": {
+      "additionalProperties": true,
+      "title": "Evidence",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "task",
+    "status",
+    "reason",
+    "elapsed_seconds",
+    "time_limit_seconds",
+    "seed",
+    "input_sha256",
+    "objective_value",
+    "best_bound",
+    "plan",
+    "checked",
+    "evidence"
+  ],
+  "title": "QualityResult",
+  "type": "object",
+  "$defs": {
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "title": "End",
+          "type": "integer"
+        },
+        "operation": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Operation",
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Machine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "operation",
+        "machine"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "StockPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "orders": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "items": {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "object"
+          },
+          "title": "Orders",
+          "type": "object"
+        },
+        "closing": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "items": {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "object"
+          },
+          "title": "Closing",
+          "type": "object"
+        },
+        "shipments": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "items": {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "object"
+          },
+          "title": "Shipments",
+          "type": "object"
+        }
+      },
+      "required": [
+        "orders",
+        "closing",
+        "shipments"
+      ],
+      "title": "StockPlan",
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "OPTIMAL",
+              "FEASIBLE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checked": {
+            "const": true
+          },
+          "plan": {
+            "type": "object"
+          },
+          "objective_value": {
+            "type": "integer"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "checked": {
+            "const": false
+          },
+          "plan": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "quality_schedule"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assignments": {
+                    "items": {
+                      "$ref": "#/$defs/Assignment"
+                    },
+                    "title": "Assignments",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "assignments"
+                ],
+                "title": "Schedule",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "delivery"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "routes": {
+                    "items": {
+                      "items": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "pattern": "^\\S+$",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "title": "Routes",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "routes"
+                ],
+                "title": "Trips",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "const": "stochastic_stock"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "paths": {
+                    "patternProperties": {
+                      "^\\S+$": {
+                        "$ref": "#/$defs/StockPlan"
+                      }
+                    },
+                    "propertyNames": {
+                      "maxLength": 128,
+                      "minLength": 1
+                    },
+                    "title": "Paths",
+                    "type": "object"
+                  },
+                  "costs": {
+                    "patternProperties": {
+                      "^\\S+$": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "propertyNames": {
+                      "maxLength": 128,
+                      "minLength": 1
+                    },
+                    "title": "Costs",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "paths",
+                  "costs"
+                ],
+                "title": "StockPolicy",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

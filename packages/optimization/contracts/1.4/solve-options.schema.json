@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "time_limit_seconds": {
+      "default": 30.0,
+      "exclusiveMinimum": 0,
+      "maximum": 86400,
+      "title": "Time Limit Seconds",
+      "type": "number"
+    },
+    "seed": {
+      "default": 0,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "title": "Solve options",
+  "type": "object"
+}

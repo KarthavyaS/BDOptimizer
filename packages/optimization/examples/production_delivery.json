@@ -1,0 +1,15 @@
+{
+  "problem_type": "scheduling",
+  "horizon": 300,
+  "machines": [{"id":"line"}, {"id":"van"}],
+  "jobs": [
+    {"id":"A","due":120,"return_minutes":45,"operations":[
+      {"id":"produce-A","choices":[{"machine":"line","duration":60}]},
+      {"id":"trip-A","choices":[{"machine":"van","duration":90}]}
+    ]},
+    {"id":"B","due":135,"return_minutes":15,"operations":[
+      {"id":"produce-B","choices":[{"machine":"line","duration":30}]},
+      {"id":"trip-B","choices":[{"machine":"van","duration":30}]}
+    ]}
+  ]
+}

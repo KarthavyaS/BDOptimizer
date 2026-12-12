@@ -1,0 +1,258 @@
+{
+  "platform": "Windows",
+  "python": "3.13.13",
+  "engine": "0.4.0",
+  "ortools": "9.15.6755",
+  "runs": [
+    {
+      "n": 10000,
+      "seed": 17,
+      "choices": 2,
+      "seconds": 6,
+      "wall": 3.3767,
+      "status": "FEASIBLE",
+      "cost": 2542222,
+      "bound": 436907,
+      "hash": "3e1184930ed0814a3d010cfbe7659ca04034c270f91a4694518646e056b2dc94",
+      "checked": true,
+      "operations": 10000,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 6581830,
+        "due": 3744215,
+        "slack": 4333986,
+        "weight": 2543198
+      },
+      "max_window_operations": 96,
+      "improved_windows": 17,
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "n": 10000,
+      "seed": 43,
+      "choices": 2,
+      "seconds": 6,
+      "wall": 3.6464,
+      "status": "FEASIBLE",
+      "cost": 2614323,
+      "bound": 471289,
+      "hash": "4db7ec20391609a625a7f0a749dee3f14d26e8183a7fc066b16f96170263988b",
+      "checked": true,
+      "operations": 10000,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 6648723,
+        "due": 3789124,
+        "slack": 4410852,
+        "weight": 2615158
+      },
+      "max_window_operations": 96,
+      "improved_windows": 14,
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "n": 12500,
+      "seed": 17,
+      "choices": 4,
+      "seconds": 6,
+      "wall": 5.9774,
+      "status": "FEASIBLE",
+      "cost": 2148786,
+      "bound": 99548,
+      "hash": "fe2f43a988b4f4d9007b18ebec2f86e259170766bbdf7b35e8526a353b114ed0",
+      "checked": true,
+      "operations": 12500,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 5729178,
+        "due": 3222048,
+        "slack": 4099874,
+        "weight": 2149090
+      },
+      "max_window_operations": 96,
+      "improved_windows": 6,
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "n": 12500,
+      "seed": 43,
+      "choices": 4,
+      "seconds": 6,
+      "wall": 6.1795,
+      "status": "FEASIBLE",
+      "cost": 2206609,
+      "bound": 92411,
+      "hash": "a41f2ebff01fddd22a126bd3fe8132cd2d4aef79c3f91043d7c3dbe40f613979",
+      "checked": true,
+      "operations": 12500,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 5778015,
+        "due": 3181665,
+        "slack": 4241851,
+        "weight": 2206743
+      },
+      "max_window_operations": 96,
+      "improved_windows": 3,
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "n": 20000,
+      "seed": 17,
+      "choices": 3,
+      "seconds": 6,
+      "wall": 6.3153,
+      "status": "FEASIBLE",
+      "cost": 7433200,
+      "bound": 1114229,
+      "hash": "d14b94c4927703dc63afbf912fd2beda870cb0e8c597890e0030aa11b4010ed5",
+      "checked": true,
+      "operations": 20000,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 20482468,
+        "due": 11689998,
+        "slack": 13716825,
+        "weight": 7433200
+      },
+      "max_window_operations": 96,
+      "improved_windows": 0,
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "n": 20000,
+      "seed": 43,
+      "choices": 3,
+      "seconds": 6,
+      "wall": 6.2559,
+      "status": "FEASIBLE",
+      "cost": 7798066,
+      "bound": 1117753,
+      "hash": "88c18b073958edaf32de65d65ff0c8397b80e6b632a8f750ebf59f0d964aff4f",
+      "checked": true,
+      "operations": 20000,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 21678176,
+        "due": 12224378,
+        "slack": 14051204,
+        "weight": 7798066
+      },
+      "max_window_operations": 96,
+      "improved_windows": 0,
+      "audit": "feasibility and objective replay"
+    }
+  ],
+  "concurrent": [
+    {
+      "n": 10000,
+      "seed": 17,
+      "choices": 2,
+      "seconds": 6,
+      "wall": 3.051,
+      "status": "FEASIBLE",
+      "cost": 2542222,
+      "bound": 436907,
+      "hash": "3e1184930ed0814a3d010cfbe7659ca04034c270f91a4694518646e056b2dc94",
+      "checked": true,
+      "operations": 10000,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 6581830,
+        "due": 3744215,
+        "slack": 4333986,
+        "weight": 2543198
+      },
+      "max_window_operations": 96,
+      "improved_windows": 17,
+      "audit": "feasibility and objective replay"
+    },
+    {
+      "n": 10000,
+      "seed": 43,
+      "choices": 2,
+      "seconds": 6,
+      "wall": 2.9268,
+      "status": "FEASIBLE",
+      "cost": 2614299,
+      "bound": 471289,
+      "hash": "4db7ec20391609a625a7f0a749dee3f14d26e8183a7fc066b16f96170263988b",
+      "checked": true,
+      "operations": 10000,
+      "cache": "disabled",
+      "warm_cost": null,
+      "order": [
+        "ready",
+        "due",
+        "slack",
+        "weight"
+      ],
+      "policy_costs": {
+        "ready": 6648723,
+        "due": 3789124,
+        "slack": 4410852,
+        "weight": 2615158
+      },
+      "max_window_operations": 96,
+      "improved_windows": 15,
+      "audit": "feasibility and objective replay"
+    }
+  ],
+  "failures": [
+    "10000/17 runtime regression",
+    "10000/43 runtime regression",
+    "12500/17 runtime regression",
+    "12500/43 runtime regression",
+    "10000/17 runtime regression",
+    "10000/43 runtime regression"
+  ]
+}
