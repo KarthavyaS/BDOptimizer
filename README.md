@@ -8,6 +8,8 @@ This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/c332b3ef-16ea-40f3-9f41-88d9589ed554
 
+> Project repository: [Karolin-Auxilia/Hack__Odisha](https://github.com/Karolin-Auxilia/Hack__Odisha)
+
 ## Run Locally
 
 **Prerequisites:**  Node.js
