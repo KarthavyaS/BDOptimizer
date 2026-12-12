@@ -328,7 +328,7 @@ export const EntityGraphCanvas: React.FC<{
   isDark,
   heightClass = 'h-[520px]',
   focusMode = 'all',
-  layoutMode = 'cose',
+  layoutMode = 'breadthfirst',
   searchTerm = '',
   includeSiteRules = true,
   cyExternalRef,
@@ -346,8 +346,68 @@ export const EntityGraphCanvas: React.FC<{
     if (!containerRef.current) return;
 
     const textColor = isDark ? '#E2E8F0' : '#0F172A';
-    const edgeColor = isDark ? '#475569' : '#CBD5E1';
-    const edgeLabelColor = isDark ? '#94A3B8' : '#64748B';
+    const edgeColor = isDark ? '#64748B' : '#94A3B8';
+    const labelBackground = isDark ? '#0F172A' : '#FFFFFF';
+
+    const layoutOptions: cytoscape.LayoutOptions =
+      layoutMode === 'breadthfirst'
+        ? ({
+            name: 'breadthfirst',
+            directed: true,
+            roots: 'node[kind="customer"], node[kind="document"]',
+            grid: true,
+            circle: false,
+            spacingFactor: 1.05,
+            avoidOverlap: true,
+            nodeDimensionsIncludeLabels: true,
+            animate: false,
+            padding: 72,
+            fit: true,
+          } as cytoscape.LayoutOptions)
+        : layoutMode === 'concentric'
+          ? ({
+              name: 'concentric',
+              concentric: (node: cytoscape.NodeSingular) => {
+                const kind = String(node.data('kind'));
+                const rank =
+                  kind === 'customer'
+                    ? 6
+                    : kind === 'document'
+                      ? 5
+                      : kind === 'job'
+                        ? 4
+                        : kind === 'machine'
+                          ? 3
+                          : kind === 'rule'
+                            ? 2
+                            : 1;
+                return rank;
+              },
+              levelWidth: () => 1,
+              minNodeSpacing: 92,
+              avoidOverlap: true,
+              nodeDimensionsIncludeLabels: true,
+              animate: false,
+              padding: 72,
+              fit: true,
+            } as cytoscape.LayoutOptions)
+          : ({
+              name: 'cose',
+              randomize: false,
+              nodeRepulsion: () => 9000,
+              idealEdgeLength: () => 125,
+              edgeElasticity: () => 90,
+              gravity: 0.35,
+              numIter: 1400,
+              tile: true,
+              tilingPaddingVertical: 52,
+              tilingPaddingHorizontal: 52,
+              avoidOverlap: true,
+              nodeDimensionsIncludeLabels: true,
+              animate: false,
+              padding: 72,
+              fit: true,
+            } as cytoscape.LayoutOptions);
 
     const cy = cytoscape({
       container: containerRef.current,
@@ -358,15 +418,19 @@ export const EntityGraphCanvas: React.FC<{
           style: {
             label: 'data(label)',
             'text-wrap': 'wrap',
-            'text-max-width': '125px',
+            'text-max-width': '150px',
             'font-family': 'Public Sans, sans-serif',
-            'font-size': '10px',
+            'font-size': '20px',
             'font-weight': 600,
             color: textColor,
             'text-valign': 'bottom',
-            'text-margin-y': 6,
-            width: 34,
-            height: 34,
+            'text-margin-y': 7,
+            'text-background-opacity': 0.94,
+            'text-background-color': labelBackground,
+            'text-background-padding': '3px',
+            'text-background-shape': 'roundrectangle',
+            width: 72,
+            height: 54,
             'border-width': 2,
             'background-color': '#1D4ED8',
             'border-color': '#93C5FD',
@@ -376,8 +440,8 @@ export const EntityGraphCanvas: React.FC<{
           selector: 'node[kind="customer"]',
           style: {
             shape: 'hexagon',
-            width: 44,
-            height: 40,
+            width: 96,
+            height: 62,
             'background-color': isDark ? '#6D28D9' : '#7C3AED',
             'border-color': isDark ? '#C4B5FD' : '#DDD6FE',
           },
@@ -386,8 +450,8 @@ export const EntityGraphCanvas: React.FC<{
           selector: 'node[kind="machine"]',
           style: {
             shape: 'round-rectangle',
-            width: 40,
-            height: 34,
+            width: 92,
+            height: 58,
             'background-color': isDark ? '#0F766E' : '#0D9488',
             'border-color': isDark ? '#5EEAD4' : '#99F6E4',
           },
@@ -396,8 +460,8 @@ export const EntityGraphCanvas: React.FC<{
           selector: 'node[kind="job"]',
           style: {
             shape: 'ellipse',
-            width: 32,
-            height: 32,
+            width: 84,
+            height: 54,
             'background-color': isDark ? '#1D4ED8' : '#2563EB',
             'border-color': isDark ? '#93C5FD' : '#BFDBFE',
           },
@@ -406,8 +470,8 @@ export const EntityGraphCanvas: React.FC<{
           selector: 'node[kind="disruption"]',
           style: {
             shape: 'triangle',
-            width: 36,
-            height: 34,
+            width: 86,
+            height: 56,
             'background-color': '#DC2626',
             'border-color': '#FCA5A5',
           },
@@ -416,8 +480,8 @@ export const EntityGraphCanvas: React.FC<{
           selector: 'node[kind="rule"]',
           style: {
             shape: 'diamond',
-            width: 36,
-            height: 36,
+            width: 88,
+            height: 56,
             'background-color': isDark ? '#B45309' : '#D97706',
             'border-color': isDark ? '#FCD34D' : '#FDE68A',
           },
@@ -426,8 +490,8 @@ export const EntityGraphCanvas: React.FC<{
           selector: 'node[kind="document"]',
           style: {
             shape: 'rectangle',
-            width: 32,
-            height: 26,
+            width: 90,
+            height: 56,
             'background-color': isDark ? '#334155' : '#475569',
             'border-color': isDark ? '#64748B' : '#94A3B8',
           },
@@ -457,19 +521,14 @@ export const EntityGraphCanvas: React.FC<{
         {
           selector: 'edge',
           style: {
-            width: 1.5,
+            display: 'none',
+            width: 1.35,
             'line-color': edgeColor,
             'target-arrow-color': edgeColor,
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
-            label: 'data(label)',
-            'font-size': '8px',
-            'font-family': 'JetBrains Mono, monospace',
-            color: edgeLabelColor,
-            'text-rotation': 'autorotate',
-            'text-background-opacity': 0.85,
-            'text-background-color': isDark ? '#0F172A' : '#FFFFFF',
-            'text-background-padding': '2px',
+            label: '',
+            opacity: 0.72,
           },
         },
         {
@@ -477,7 +536,7 @@ export const EntityGraphCanvas: React.FC<{
           style: {
             'line-color': isDark ? '#8B5CF6' : '#7C3AED',
             'target-arrow-color': isDark ? '#8B5CF6' : '#7C3AED',
-            width: 1.8,
+            width: 1.65,
           },
         },
         {
@@ -485,7 +544,7 @@ export const EntityGraphCanvas: React.FC<{
           style: {
             'line-color': '#DC2626',
             'target-arrow-color': '#DC2626',
-            width: 2.2,
+            width: 2,
             'line-style': 'dashed',
           },
         },
@@ -497,12 +556,17 @@ export const EntityGraphCanvas: React.FC<{
           },
         },
       ],
-      layout: {
-        name: layoutMode,
-        animate: true,
-        animationDuration: 280,
-        padding: 32,
-      } as cytoscape.LayoutOptions,
+      layout: { name: 'preset' } as cytoscape.LayoutOptions,
+    });
+
+    cy.ready(() => {
+      cy.one('layoutstop', () => {
+        cy.edges().style('display', 'element');
+        cy.fit(undefined, 72);
+        cy.zoom(Math.max(0.35, cy.zoom()));
+        cy.center();
+      });
+      cy.layout(layoutOptions).run();
     });
 
     if (onSelectNode) {
@@ -562,6 +626,13 @@ export const EntityGraphCanvas: React.FC<{
     <div
       ref={containerRef}
       className={`w-full ${heightClass} bg-slate-50/40 dark:bg-slate-950/50`}
+      style={{
+        backgroundColor: isDark ? '#020617' : '#F8FAFC',
+        backgroundImage: isDark
+          ? 'radial-gradient(#334155 1px, transparent 1px)'
+          : 'radial-gradient(#CBD5E1 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      }}
       aria-label="Interactive Cytoscape Knowledge Graph"
     />
   );
@@ -577,7 +648,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
   const cyRef = useRef<Core | null>(null);
 
   const [focusMode, setFocusMode] = useState<'all' | 'conflicts' | 'sla'>('all');
-  const [layoutMode, setLayoutMode] = useState<'cose' | 'breadthfirst' | 'concentric'>('cose');
+  const [layoutMode, setLayoutMode] = useState<'cose' | 'breadthfirst' | 'concentric'>('breadthfirst');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedNode, setSelectedNode] = useState<SelectedNodeInfo | null>(null);
 
@@ -593,7 +664,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
           <div className="flex items-center gap-2">
             <Network className="w-4 h-4 text-blue-700 dark:text-blue-400" />
             <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
-              Site Knowledge & Evidence Graph (Cytoscape.js)
+              Site Knowledge & Evidence Graph
             </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -655,7 +726,7 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
             className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-medium text-slate-700 dark:text-slate-200"
           >
             <option value="cose">Force Cluster</option>
-            <option value="breadthfirst">Hierarchy</option>
+            <option value="breadthfirst">Flowchart</option>
             <option value="concentric">Concentric Rings</option>
           </select>
 
