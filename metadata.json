@@ -1,0 +1,6 @@
+{
+  "name": "StrataPlan",
+  "description": "Enterprise production scheduling and decision optimization workspace with interactive Gantt visualization, scenario comparison, quality gatekeeping, and verified plan releases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
