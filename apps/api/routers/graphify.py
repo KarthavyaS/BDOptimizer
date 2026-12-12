@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from apps.api.deps import get_current_user, get_db
@@ -14,12 +14,20 @@ router = APIRouter(prefix="/graphify", tags=["graphify"])
 @router.post("/index", response_model=IndexResult)
 def index(payload: IndexRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     org_id = payload.org_id or user.org_id
-    return index_documents(db, org_id, payload)
+    try:
+        return index_documents(db, org_id, payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @router.post("/retrieve", response_model=RetrieveResult)
 def retrieve(payload: RetrieveRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    return retrieve_entities(db, user.org_id, payload)
+    org_id = payload.org_id or user.org_id
+    # enforce org from authenticated user for tenant isolation
+    try:
+        return retrieve_entities(db, user.org_id, payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @router.post("/map", response_model=MapResult)

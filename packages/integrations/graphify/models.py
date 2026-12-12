@@ -23,6 +23,8 @@ class GraphEntity(BaseModel):
     name: str
     attributes: dict[str, Any] = Field(default_factory=dict)
     evidence: list[str] = Field(default_factory=list)
+    source_refs: list[str] = Field(default_factory=list)
+    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
 
 
 class GraphRelationship(BaseModel):
@@ -30,6 +32,8 @@ class GraphRelationship(BaseModel):
     target: str
     type: str
     evidence: list[str] = Field(default_factory=list)
+    source_refs: list[str] = Field(default_factory=list)
+    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
 
 
 class IndexRequest(BaseModel):
@@ -45,12 +49,16 @@ class IndexResult(BaseModel):
     business_id: Optional[str] = None
     graph_id: Optional[str] = None
     status: str = "completed"
+    provider: str = "mock"
+    mode: str = "mock"
     entities: list[GraphEntity] = Field(default_factory=list)
     relationships: list[GraphRelationship] = Field(default_factory=list)
+    provenance: dict[str, Any] = Field(default_factory=dict)
 
 
 class RetrieveRequest(BaseModel):
     business_id: Optional[str] = None
+    org_id: Optional[str] = None
     query: str = ""
     limit: int = 20
     entity_types: list[str] = Field(default_factory=list)
@@ -60,6 +68,11 @@ class RetrieveResult(BaseModel):
     entities: list[GraphEntity] = Field(default_factory=list)
     relationships: list[GraphRelationship] = Field(default_factory=list)
     context: str = ""
+    evidence: list[str] = Field(default_factory=list)
+    source_refs: list[str] = Field(default_factory=list)
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    provider: str = "mock"
+    mode: str = "mock"
 
 
 class CanonicalEntity(BaseModel):

@@ -64,6 +64,8 @@ class ImportRecord(Base):
     filename = Column(String(500), nullable=False)
     status = Column(String(50), default="pending")
     row_count = Column(Integer, default=0)
+    content = Column(Text, nullable=True)
+    graph_indexed = Column(Boolean, default=False)
     error = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=_now)
     completed_at = Column(DateTime(timezone=True), nullable=True)

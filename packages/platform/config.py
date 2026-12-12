@@ -18,6 +18,11 @@ class Settings(BaseSettings):
     graphify_base_url: str = "https://api.graphify.com"
     graphify_api_key: str = ""
     graphify_timeout: int = 60
+    graphify_retries: int = 3
+    graphify_mode: str = "auto"  # mock | auto | real
+    graphify_mcp_url: str = "https://api.graphify.com/mcp"
+    graphify_mcp_token: str = ""
+    graphify_repo: str = ""
     default_model: str = "meta-llama/Meta-Llama-3.1-8B-Instruct"
     fallback_model: str = "meta-llama/Meta-Llama-3.1-70B-Instruct"
     job_timeout_seconds: int = 300
