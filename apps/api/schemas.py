@@ -37,6 +37,7 @@ class ImportOut(BaseModel):
     filename: str
     status: str
     row_count: int = 0
+    error: Optional[str] = None
 
 
 class KnowledgeGraphOut(BaseModel):
@@ -106,6 +107,49 @@ class ScenarioCompareRequest(BaseModel):
 class ReplanRequest(BaseModel):
     run_id: str
     changes: dict = Field(default_factory=dict)
+
+
+class ExtractRequest(BaseModel):
+    raw_text: str
+    source_kind: str = "text"
+    today: Optional[str] = None
+    machines: Optional[list[dict]] = None
+    business_id: Optional[str] = None
+
+
+class ExtractOut(BaseModel):
+    source_kind: str
+    raw_preview: str
+    extracted_at: str
+    jobs: list[dict] = Field(default_factory=list)
+    machines: list[dict] = Field(default_factory=list)
+    disruptions: list[dict] = Field(default_factory=list)
+    rules: list[dict] = Field(default_factory=list)
+    metrics: dict = Field(default_factory=dict)
+    source_metadata: dict = Field(default_factory=dict)
+
+
+class ReleaseCreate(BaseModel):
+    business_id: Optional[str] = None
+    scenario_id: Optional[str] = None
+    run_id: Optional[str] = None
+    schedule_version: int = 1
+    approver: str
+    approver_role: Optional[str] = None
+    metrics: dict = Field(default_factory=dict)
+    notes: Optional[str] = None
+
+
+class ReleaseOut(BaseModel):
+    id: str
+    scenario_id: Optional[str] = None
+    run_id: Optional[str] = None
+    schedule_version: int
+    approver: str
+    approver_role: Optional[str] = None
+    metrics: dict = Field(default_factory=dict)
+    notes: Optional[str] = None
+    released_at: Optional[str] = None
 
 
 class GatewayRequest(BaseModel):

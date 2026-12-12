@@ -11,14 +11,19 @@ interface BackendConnectModalProps {
 }
 
 const CONTRACT_ENDPOINTS = [
-  { method: 'GET', path: '/health', desc: 'Service readiness & solver version check' },
-  { method: 'POST', path: '/extract', desc: 'Extract jobs & disruptions from text/CSV (Member 2 + 3)' },
-  { method: 'POST', path: '/snapshots', desc: 'Store SnapshotPayload with canonical SHA-256 ID' },
-  { method: 'POST', path: '/scenarios', desc: 'Create draft scenario linked to baseline snapshot' },
-  { method: 'POST', path: '/runs', desc: 'Run solve(snapshot, spec) + verify(snapshot, result)' },
-  { method: 'POST', path: '/runs/explain', desc: 'Generate plain-English diff summary explain(result, prev)' },
-  { method: 'POST', path: '/releases', desc: 'Publish checked schedule with version concurrency check' },
-  { method: 'GET', path: '/rules', desc: 'Fetch site-scoped approved & pending operating rules' },
+  { method: 'GET', path: '/health', desc: 'Service readiness check (no prefix)' },
+  { method: 'POST', path: '/api/v1/auth/login', desc: 'Authentication login' },
+  { method: 'POST', path: '/api/v1/auth/register', desc: 'Authentication register' },
+  { method: 'POST', path: '/api/v1/businesses', desc: 'Create or list businesses' },
+  { method: 'POST', path: '/api/v1/extract', desc: 'Extract intake data' },
+  { method: 'POST', path: '/api/v1/imports', desc: 'Upload intake data' },
+  { method: 'GET', path: '/api/v1/knowledge/graph', desc: 'Knowledge graph retrieval' },
+  { method: 'GET/POST', path: '/api/v1/rules', desc: 'Fetch and update rules' },
+  { method: 'POST', path: '/api/v1/scenarios', desc: 'Create/list/compare scenarios' },
+  { method: 'POST', path: '/api/v1/optimization/runs', desc: 'Start optimization run' },
+  { method: 'GET', path: '/api/v1/optimization/runs/{id}', desc: 'Poll optimization status' },
+  { method: 'GET', path: '/api/v1/usage', desc: 'Usage metrics' },
+  { method: 'POST', path: '/api/v1/releases', desc: 'Persist release' },
 ];
 
 export const BackendConnectModal: React.FC<BackendConnectModalProps> = ({
@@ -169,7 +174,10 @@ export const BackendConnectModal: React.FC<BackendConnectModalProps> = ({
 
           {/* Expected backend endpoints */}
           <div>
-            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">
+            <div className="text-xs text-slate-500 dark:text-slate-400 mb-2">
+            API prefix: <code className="font-mono">/api/v1</code> · Mode: <strong>{mode}</strong>
+          </div>
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">
               Expected Backend Contract Endpoints (<code className="font-mono">src/services/api.ts</code>)
             </div>
             <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">

@@ -14,6 +14,12 @@ router = APIRouter(prefix="/optimization/runs", tags=["optimization"])
 @router.post("", response_model=OptimizationRunOut)
 def start_run(payload: OptimizationRunCreate, bg: BackgroundTasks,
               user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if payload.business_id:
+        from packages.platform.models import Business
+        biz = db.query(Business).filter(Business.id == payload.business_id, Business.org_id == user.org_id).first()
+        if not biz:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=400, detail="business not found")
     run = OptimizationRun(org_id=user.org_id, business_id=payload.business_id,
                           scenario_id=payload.scenario_id, status="queued", input=payload.input)
     db.add(run)

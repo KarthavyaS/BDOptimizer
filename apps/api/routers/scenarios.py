@@ -10,6 +10,12 @@ router = APIRouter(prefix="/scenarios", tags=["scenarios"])
 
 @router.post("", response_model=ScenarioOut)
 def create_scenario(payload: ScenarioCreate, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if payload.business_id:
+        from packages.platform.models import Business
+        biz = db.query(Business).filter(Business.id == payload.business_id, Business.org_id == user.org_id).first()
+        if not biz:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=400, detail="business not found")
     s = Scenario(org_id=user.org_id, business_id=payload.business_id, name=payload.name, plan=payload.plan)
     db.add(s)
     db.commit()

@@ -42,9 +42,15 @@ async def upload_import(business_id: str = Form(None), file: UploadFile = File(.
     except Exception:
         row_count = 0
 
+    # Tenant check before storing
+    if business_id:
+        biz = db.query(Business).filter(Business.id == business_id, Business.org_id == user.org_id).first()
+        if not biz:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=400, detail="business not found")
+
     rec = ImportRecord(org_id=user.org_id, business_id=business_id, filename=file.filename or "upload",
-                       status="completed", row_count=row_count, completed_at=__import__("datetime").datetime.now(__import__("datetime").timezone.utc))
-    # store raw content in record if column exists
+                       status="processing", row_count=row_count)
     try:
         rec.content = text
     except Exception:
@@ -53,10 +59,12 @@ async def upload_import(business_id: str = Form(None), file: UploadFile = File(.
     db.commit()
     db.refresh(rec)
 
-    # Tenant check before indexing
     if business_id:
-        biz = db.query(Business).filter(Business.id == business_id, Business.org_id == user.org_id).first()
-        if biz:
-            threading.Thread(target=_run_index, args=(user.org_id, business_id, file.filename or "upload", text), daemon=True).start()
+        threading.Thread(target=_run_index, args=(user.org_id, business_id, file.filename or "upload", text), daemon=True).start()
+        # mark completed after queuing (best-effort)
+        rec.status = "completed"
+        rec.completed_at = __import__("datetime").datetime.now(__import__("datetime").timezone.utc)
+        db.commit()
+        db.refresh(rec)
 
-    return ImportOut(id=rec.id, business_id=rec.business_id, filename=rec.filename, status=rec.status, row_count=rec.row_count)
+    return ImportOut(id=rec.id, business_id=rec.business_id, filename=rec.filename, status=rec.status, row_count=rec.row_count, error=rec.error)

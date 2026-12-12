@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { UserSession } from '../contracts/models';
 import { PLANNER_AVATAR_URL } from '../data/demoFactory';
+import { apiClient, initialBackendConfig, setSelectedBusinessId } from '../services/api';
 
 interface StoredSingleUser {
   name: string;
@@ -71,7 +72,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  const handleSignIn = (e: React.FormEvent) => {
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setSuccessMsg(null);
@@ -84,6 +85,31 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     if (!signInPassword) {
       setErrorMsg('Please enter your password.');
       return;
+    }
+
+    if (initialBackendConfig.mode === 'live') {
+      try {
+        await apiClient.login(initialBackendConfig, email, signInPassword);
+        const businesses = await apiClient.listBusinesses(initialBackendConfig);
+        if (businesses.length > 0) {
+          setSelectedBusinessId(businesses[0].id);
+        } else {
+          const created = await apiClient.createBusiness(initialBackendConfig, 'Default Business', {});
+          setSelectedBusinessId(created.id);
+        }
+        onAuthenticated({
+          user_id: 'usr-live',
+          name: email.split('@')[0],
+          email,
+          role: 'Planner',
+          avatar_url: PLANNER_AVATAR_URL,
+          organization: businesses[0]?.name ?? 'Live Workspace',
+        });
+        return;
+      } catch (err) {
+        setErrorMsg(err instanceof Error ? err.message : 'Login failed.');
+        return;
+      }
     }
 
     if (!storedUser) {
@@ -111,7 +137,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     });
   };
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setSuccessMsg(null);
@@ -135,6 +161,26 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     if (regPassword !== regConfirm) {
       setErrorMsg('Password confirmation does not match.');
       return;
+    }
+
+    if (initialBackendConfig.mode === 'live') {
+      try {
+        await apiClient.register(initialBackendConfig, email, regPassword, org);
+        const created = await apiClient.createBusiness(initialBackendConfig, org || 'Default Business', {});
+        setSelectedBusinessId(created.id);
+        onAuthenticated({
+          user_id: 'usr-live',
+          name,
+          email,
+          role: 'Planner',
+          avatar_url: PLANNER_AVATAR_URL,
+          organization: org,
+        });
+        return;
+      } catch (err) {
+        setErrorMsg(err instanceof Error ? err.message : 'Registration failed.');
+        return;
+      }
     }
 
     const nextUser: StoredSingleUser = {

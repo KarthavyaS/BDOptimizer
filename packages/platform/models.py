@@ -147,6 +147,22 @@ class UsageRecord(Base):
     created_at = Column(DateTime(timezone=True), default=_now)
 
 
+class Release(Base):
+    __tablename__ = "releases"
+    id = Column(String(36), primary_key=True, default=_uuid)
+    org_id = Column(String(36), ForeignKey("organizations.id"), nullable=False)
+    business_id = Column(String(36), ForeignKey("businesses.id"), nullable=True)
+    scenario_id = Column(String(36), nullable=True)
+    run_id = Column(String(36), nullable=True)
+    schedule_version = Column(Integer, default=1)
+    approver = Column(String(255), nullable=True)
+    approver_role = Column(String(50), nullable=True)
+    metrics = Column(JSON, default=dict)
+    notes = Column(Text, nullable=True)
+    released_at = Column(DateTime(timezone=True), default=_now)
+    created_at = Column(DateTime(timezone=True), default=_now)
+
+
 class AuditLog(Base):
     __tablename__ = "audit_logs"
     id = Column(String(36), primary_key=True, default=_uuid)
