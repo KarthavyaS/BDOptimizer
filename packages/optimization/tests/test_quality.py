@@ -199,3 +199,42 @@ def test_reveal_validation_and_zero_cost():
         VALIDATE.validate_python(d)
     p = seasonal([0, 0], "expected")
     assert ENGINE.solve(p).objective_value == 0
+
+
+def test_hybrid_must_exercise_crossover_and_keep_quality():
+    from benchmarks.industrial import generate
+
+    d = generate(200, 16).problem.model_dump(mode="json")
+    for j in d["jobs"]:
+        j["due"] = j["release"] + 10
+    p = QualitySchedule.model_validate(
+        {"schema_version": "1.4", "task": "quality_schedule", "problem": d, "trials": 10}
+    )
+    r = ENGINE.solve(p, time_limit_seconds=12, seed=7)
+    assert r.checked and r.evidence["algorithm"] == "hybrid"
+    trace = r.evidence["trace"]
+    moves = {s["move"] for s in trace}
+    assert {"priority", "crossover", "reinsertion", "cp_sat"} <= moves
+    assert [s["best"] for s in trace] == sorted((s["best"] for s in trace), reverse=True)
+    assert r.objective_value == min(s["score"] for s in trace)
+    assert r.best_bound >= r.evidence["previous_bound"]
+    assert verify_quality(p, r, 0).feasibility == "verified"
+
+
+def test_jobshop_exact_proof():
+    from benchmarks.jobshop import instances
+
+    name, problem = next((n, p) for n, p in instances() if n == "ft06")
+    p = QualitySchedule(schema_version="1.4", task="quality_schedule", problem=problem)
+    r = ENGINE.solve(p)
+    assert name == "ft06" and r.evidence["algorithm"] == "exact"
+    assert r.status == "OPTIMAL" and r.objective_value == r.best_bound == 55
+
+
+def test_exact_failure_and_hybrid_uncertainty():
+    d = example("schedule")
+    d["problem"]["horizon"] = 1
+    r = ENGINE.solve(VALIDATE.validate_python(d))
+    assert r.status == "INFEASIBLE" and not r.checked
+    d["method"] = "hybrid"
+    assert ENGINE.solve(VALIDATE.validate_python(d)).status == "UNKNOWN"

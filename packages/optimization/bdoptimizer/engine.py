@@ -17,6 +17,7 @@ from .baseline import greedy_cost
 from .checks import check_allocation
 from .compiler import compile_allocation
 from .core import Backend, Check, Options, Report
+from .decomposed import DecomposedResult, solve_decomposed
 from .diagnostics import precheck
 from .execution import Experiment, run_experiment
 from .industrial import Case, IndustrialResult, run_industrial
@@ -30,6 +31,8 @@ from .inventory import (
 from .large import LargeSchedule
 from .models_v13 import Industrial
 from .models_v14 import Quality, QualityResult
+from .models_v15 import Convergence, ConvergenceResult
+from .models_v16 import Decomposition
 from .policy import BaseProblem, PlanningSpec
 from .routing import Routing, RoutingResult, check_routes, decode_routes, solve_routes
 from .run import Budget, Request, Result
@@ -66,19 +69,22 @@ def _object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 Problem = BaseProblem
 SPEC = TypeAdapter(Problem)
-REQUEST = TypeAdapter(Problem | PlanningSpec | Experiment | Industrial | Quality)
+AnyRequest = (
+    Problem | PlanningSpec | Experiment | Industrial | Quality | Convergence | Decomposition
+)
+REQUEST = TypeAdapter(AnyRequest)
 
 
 class OptimizationEngine:
     @staticmethod
-    def load(path: str | Path) -> Problem | PlanningSpec | Experiment | Industrial | Quality:
+    def load(path: str | Path) -> AnyRequest:
         return REQUEST.validate_python(
             json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=_object)
         )
 
     def solve(
         self,
-        problem: Problem | PlanningSpec | Experiment | Industrial | Quality,
+        problem: AnyRequest,
         *,
         solver: Backend | None = None,
         time_limit_seconds: float = 30.0,
@@ -93,21 +99,27 @@ class OptimizationEngine:
         | Result
         | IndustrialResult
         | QualityResult
+        | ConvergenceResult
+        | DecomposedResult
     ):
         start = perf_counter()
         p = REQUEST.validate_python(problem)
         if memory is not None and not isinstance(p, LargeSchedule):
             raise ValueError("Only large_schedule accepts an experience database")
-        if p.schema_version == "1.4":
+        if p.schema_version == "1.6":
             if solver is not None:
-                raise ValueError("Choose a task method for planning 1.4")
+                raise ValueError("Planning 1.6 selects its backend")
+            return solve_decomposed(p, time_limit_seconds, seed)
+        if p.schema_version == "1.4" or p.schema_version == "1.5":
+            if solver is not None:
+                raise ValueError(f"Choose a task method for planning {p.schema_version}")
             return run_industrial(
                 p,
                 Budget(
                     Options(time_limit_seconds=time_limit_seconds, seed=seed, solver="cp_sat"),
                     start,
                 ),
-                result_type=QualityResult,
+                result_type=QualityResult if p.schema_version == "1.4" else ConvergenceResult,
             )
         if isinstance(p, Case):
             if solver is not None:

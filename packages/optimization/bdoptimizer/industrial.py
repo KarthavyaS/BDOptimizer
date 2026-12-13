@@ -93,7 +93,7 @@ def run_industrial(
             if solution.status == "OPTIMAL":
                 require(cost == solution.bound, "Open optimality gap")
             solution.details["audit"] = "feasibility and objective replay"
-            if p.schema_version == "1.4" and solution.bound is not None:
+            if p.schema_version in ("1.4", "1.5", "1.6") and solution.bound is not None:
                 solution.details["relative_gap"] = (cost - solution.bound) / max(1, cost)
                 solution.details["absolute_gap"] = cost - solution.bound
     except ArithmeticError as exc:

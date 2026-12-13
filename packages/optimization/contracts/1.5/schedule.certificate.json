@@ -1,0 +1,9 @@
+{
+  "task": "portfolio",
+  "input_sha256": "d8b826e70e4bf501cd381f7b4b6512ce610433cfd73fbf75037f5418813e1cfe",
+  "objective": 3,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 3,
+  "states": 666
+}

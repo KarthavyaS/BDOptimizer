@@ -1,0 +1,205 @@
+{
+  "workers": 2,
+  "waiting": 2,
+  "rss_mb": 768,
+  "jobs": 24,
+  "elapsed": 52.8685,
+  "jobs_per_second": 0.454,
+  "p50": 8.48,
+  "p95": 9.8123,
+  "passed": true,
+  "runs": [
+    {
+      "task": "delivery",
+      "seconds": 4.1065,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 126676992,
+      "cost": 110279
+    },
+    {
+      "task": "portfolio",
+      "seconds": 5.4173,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155582464,
+      "cost": 0
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 8.48,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147148800,
+      "cost": 20
+    },
+    {
+      "task": "delivery",
+      "seconds": 8.9477,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 133500928,
+      "cost": 110279
+    },
+    {
+      "task": "portfolio",
+      "seconds": 8.7816,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155348992,
+      "cost": 0
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 7.6294,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147140608,
+      "cost": 20
+    },
+    {
+      "task": "delivery",
+      "seconds": 8.1272,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 123453440,
+      "cost": 110279
+    },
+    {
+      "task": "portfolio",
+      "seconds": 9.0485,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155828224,
+      "cost": 0
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 8.3445,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147369984,
+      "cost": 20
+    },
+    {
+      "task": "delivery",
+      "seconds": 8.7293,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 119218176,
+      "cost": 110279
+    },
+    {
+      "task": "portfolio",
+      "seconds": 9.8211,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155963392,
+      "cost": 0
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 8.4596,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147255296,
+      "cost": 20
+    },
+    {
+      "task": "delivery",
+      "seconds": 8.8814,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 118992896,
+      "cost": 110279
+    },
+    {
+      "task": "portfolio",
+      "seconds": 9.5846,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155652096,
+      "cost": 0
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 7.8823,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147329024,
+      "cost": 20
+    },
+    {
+      "task": "delivery",
+      "seconds": 8.2434,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 134107136,
+      "cost": 110279
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 7.9471,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147275776,
+      "cost": 20
+    },
+    {
+      "task": "portfolio",
+      "seconds": 9.5647,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155779072,
+      "cost": 0
+    },
+    {
+      "task": "delivery",
+      "seconds": 8.6665,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 122875904,
+      "cost": 110279
+    },
+    {
+      "task": "portfolio",
+      "seconds": 9.8123,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155865088,
+      "cost": 0
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 8.2249,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147271680,
+      "cost": 20
+    },
+    {
+      "task": "delivery",
+      "seconds": 8.6636,
+      "checked": true,
+      "status": "FEASIBLE",
+      "peak_bytes": 118829056,
+      "cost": 110279
+    },
+    {
+      "task": "portfolio",
+      "seconds": 9.7174,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 155451392,
+      "cost": 0
+    },
+    {
+      "task": "column_delivery",
+      "seconds": 8.3385,
+      "checked": true,
+      "status": "OPTIMAL",
+      "peak_bytes": 147238912,
+      "cost": 20
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "task": {
+      "title": "Task",
+      "type": "string"
+    },
+    "input_sha256": {
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "objective": {
+      "title": "Objective",
+      "type": "integer"
+    },
+    "feasibility": {
+      "const": "verified",
+      "default": "verified",
+      "title": "Feasibility",
+      "type": "string"
+    },
+    "optimality": {
+      "enum": [
+        "verified",
+        "suboptimal",
+        "unverified"
+      ],
+      "title": "Optimality",
+      "type": "string"
+    },
+    "exact_minimum": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Exact Minimum"
+    },
+    "states": {
+      "title": "States",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task",
+    "input_sha256",
+    "objective",
+    "optimality",
+    "exact_minimum",
+    "states"
+  ],
+  "title": "Certificate",
+  "type": "object"
+}

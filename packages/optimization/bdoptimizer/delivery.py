@@ -159,7 +159,7 @@ def sweep(p, dist, loads, clock):
     return best
 
 
-def guided(p, dist, loads, clock, incumbent):
+def guided(p, dist, loads, clock, incumbent, *, collect=None, penalty=None):
     manager = pywrapcp.RoutingIndexManager(len(loads), min(p.vehicles, len(loads) - 1), 0)
     model = pywrapcp.RoutingModel(manager)
     model.SetArcCostEvaluatorOfAllVehicles(model.RegisterTransitMatrix(dist.tolist()))
@@ -173,6 +173,22 @@ def guided(p, dist, loads, clock, incumbent):
     params.local_search_metaheuristic = (
         routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
     )
+    if penalty is not None:
+        params.guided_local_search_lambda_coefficient = penalty
+    if collect is not None:
+
+        def sample_routes():
+            for v in range(model.vehicles()):
+                idx = model.Start(v)
+                route = []
+                while not model.IsEnd(idx):
+                    idx = model.NextVar(idx).Value()
+                    if not model.IsEnd(idx):
+                        route.append(manager.IndexToNode(idx))
+                if route:
+                    collect(route)
+
+        model.AddAtSolutionCallback(sample_routes)
     ms = int(clock.left() * 1000)
     if ms < 1:
         return incumbent

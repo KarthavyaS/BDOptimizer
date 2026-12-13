@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.6",
+  "task": "route_search",
+  "status": "OPTIMAL",
+  "reason": "OPTIMAL",
+  "elapsed_seconds": 0.3724586000025738,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "18b09a96c87cda7f25dfd75a46531ef72def8728d683ec43f2a907473705aaa0",
+  "objective_value": 20,
+  "best_bound": 20,
+  "plan": {
+    "routes": [
+      [
+        "shop5",
+        "shop4"
+      ],
+      [
+        "shop3",
+        "shop1",
+        "shop2"
+      ]
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "algorithm": "branch_price",
+    "nodes": 1,
+    "branches": 0,
+    "priced": 9,
+    "root_bound": 20,
+    "complete": true,
+    "audit": "feasibility and objective replay",
+    "relative_gap": 0.0,
+    "absolute_gap": 0
+  }
+}

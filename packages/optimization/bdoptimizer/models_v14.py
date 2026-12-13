@@ -5,12 +5,13 @@ from typing import Annotated, Any, Literal
 
 from pydantic import Field
 
+from .bounds import schedule_bounds
 from .certification import Certificate, Counter, Exhausted, timetables
 from .core import Contract, Status
-from .delivery import Delivery, Trips
+from .delivery import Delivery, Trips, matrix, route_bound
 from .dual import PriceProof, verify_prices
 from .industrial import digest, require
-from .large import LargeSchedule
+from .large import LargeSchedule, backlog_bound
 from .quality import QualitySchedule
 from .scheduling import Schedule
 from .uncertain import StochasticStock, StockPolicy
@@ -78,12 +79,25 @@ def verify_quality(p: Quality, r: QualityResult, limit: int = 100000):
         require(r.best_bound == value, "Open proof gap")
     if isinstance(p, StochasticStock):
         require(r.evidence.get("denominator") == p.denominator(), "Incorrect cost scale")
+    replay = 0
     if isinstance(p, QualitySchedule) and "proof" in r.evidence:
         replay = verify_prices(p.problem, PriceProof.model_validate(r.evidence["proof"]))
         require(
             replay == r.evidence.get("price_bound") and replay <= value,
             "Price certificate mismatch",
         )
+    if isinstance(p, QualitySchedule):
+        hybrid = p.method == "hybrid" or (
+            p.method == "auto" and sum(len(j.operations) for j in p.problem.jobs) > 120
+        )
+        if hybrid:
+            base = schedule_bounds(p.problem)[p.problem.objective]
+            if p.problem.objective == "weighted_tardiness":
+                base = max(base, backlog_bound(p.problem))
+            require(r.best_bound == max(base, replay), "Hybrid bound cannot be reproduced")
+    if isinstance(p, Delivery) and (p.method in ("sweep", "guided") or len(p.stops) > 11):
+        bound = route_bound(matrix(p), [0, *[d.demand for d in p.stops]], p.capacity)
+        require(r.best_bound == bound, "Unreproducible route bound")
     counter = Counter(limit)
     optimum = 0 if value == 0 else None
     if limit and value and not isinstance(p, StochasticStock):

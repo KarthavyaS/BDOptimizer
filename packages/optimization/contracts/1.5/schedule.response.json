@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.5",
+  "task": "portfolio",
+  "status": "FEASIBLE",
+  "reason": "FEASIBLE",
+  "elapsed_seconds": 0.05408859999442939,
+  "time_limit_seconds": 30.0,
+  "seed": 0,
+  "input_sha256": "d8b826e70e4bf501cd381f7b4b6512ce610433cfd73fbf75037f5418813e1cfe",
+  "objective_value": 3,
+  "best_bound": 2,
+  "plan": {
+    "assignments": [
+      {
+        "start": 0,
+        "end": 3,
+        "operation": "A",
+        "machine": "N"
+      },
+      {
+        "start": 0,
+        "end": 3,
+        "operation": "B",
+        "machine": "M"
+      }
+    ]
+  },
+  "checked": true,
+  "evidence": {
+    "algorithm": "portfolio",
+    "operation_count": 2,
+    "trace": [
+      {
+        "move": "dispatch",
+        "score": 4,
+        "best": 4
+      },
+      {
+        "move": "priority",
+        "score": 4,
+        "best": 4
+      },
+      {
+        "move": "priority",
+        "score": 4,
+        "best": 4
+      },
+      {
+        "move": "priority",
+        "score": 4,
+        "best": 4
+      },
+      {
+        "move": "priority",
+        "score": 4,
+        "best": 4
+      },
+      {
+        "move": "priority",
+        "score": 4,
+        "best": 4
+      },
+      {
+        "move": "reinsertion",
+        "score": 4,
+        "best": 4
+      },
+      {
+        "move": "cp_sat",
+        "score": 3,
+        "best": 3
+      }
+    ],
+    "selection": "explicit",
+    "previous_bound": 2,
+    "price_bound": 2,
+    "proof": {
+      "width": 1,
+      "prices": [
+        0,
+        0,
+        0
+      ]
+    },
+    "initial_cost": 4,
+    "earlier_jobs": 0,
+    "critical_operations": 2,
+    "max_window_operations": 2,
+    "improved_windows": 1,
+    "late_jobs": 2,
+    "total_weighted_lateness": 3,
+    "makespan": 3,
+    "largest_late_costs": [
+      [
+        "1",
+        2
+      ],
+      [
+        "2",
+        1
+      ]
+    ],
+    "chain_bound": 2,
+    "chain_proof": {
+      "width": 1,
+      "prices": [
+        330,
+        332,
+        330
+      ]
+    },
+    "dual_evaluations": 70,
+    "secondary_status": "OPTIMAL",
+    "workers": 2,
+    "priority_order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "selector": "default",
+    "secondary": "exact",
+    "primary_cost": 3,
+    "secondary_cost": 3,
+    "primary_bound": 2,
+    "winner": "primary",
+    "audit": "feasibility and objective replay",
+    "relative_gap": 0.3333333333333333,
+    "absolute_gap": 1
+  }
+}
