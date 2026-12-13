@@ -40,7 +40,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             href="#top"
             className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
           >
-            StrataPlan
+            BDOptimizer
           </a>
 
           {/* Zone 2: 4 concise single-line nav links */}
@@ -106,7 +106,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-5 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => onNavigateAuth('register')}
@@ -115,7 +115,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <span>Create Planner Account</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-
+                <button
+                  type="button"
+                  onClick={onEnterDemoWorkspace}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500 hover:text-blue-700 dark:hover:text-blue-400 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  Open Demo Workspace
+                </button>
               </div>
             </div>
 
@@ -320,7 +326,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 When Press 2 goes down mid-week, test the trade-off in seconds.
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                A routing sheet assigns Hydraulic Press 2 to Part A, while the floor supervisor logs die repair ticket #MT-402 for Wednesday morning. StrataPlan flags the conflict, reroutes eligible work, and quantifies the exact impact.
+                A routing sheet assigns Hydraulic Press 2 to Part A, while the floor supervisor logs die repair ticket #MT-402 for Wednesday morning. BDOptimizer flags the conflict, reroutes eligible work, and quantifies the exact impact.
               </p>
 
               <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -444,9 +450,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-[1280px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-4">
             <span className="font-display font-semibold text-slate-900 dark:text-slate-100">
-              StrataPlan
+              BDOptimizer
             </span>
-            <span>Enterprise Production Scheduling Workspace</span>
+            <span>Enterprise Business Planning Workspace</span>
           </div>
 
           <div className="flex items-center gap-4">

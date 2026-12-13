@@ -23,7 +23,7 @@ interface StoredSingleUser {
   password: string;
 }
 
-const SINGLE_USER_STORAGE_KEY = 'strataplan-single-user';
+const SINGLE_USER_STORAGE_KEY = 'bdoptimizer-single-user';
 const HERO_IMAGE = '/src/assets/images/hero_factory_floor_1797090461927.jpg';
 
 interface AuthPageProps {
@@ -229,7 +229,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-200 hover:text-white self-start transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>StrataPlan Overview</span>
+            <span>BDOptimizer Overview</span>
           </button>
 
           <div className="space-y-4 max-w-md">
@@ -258,7 +258,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             <span>Back</span>
           </button>
           <span className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 lg:hidden">
-            StrataPlan
+            BDOptimizer
           </span>
           <div className="hidden lg:block text-xs text-slate-500 dark:text-slate-400">
             Albright Precision · Planning Portal
@@ -277,7 +277,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         <div className="w-full max-w-md mx-auto my-auto py-8 space-y-6">
           <div>
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              {mode === 'signin' ? 'Sign in to StrataPlan' : 'Register planner account'}
+              {mode === 'signin' ? 'Sign in to BDOptimizer' : 'Register planner account'}
             </h2>
             <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
               {mode === 'signin'
@@ -522,7 +522,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         </div>
 
         <div className="text-xs text-slate-400 text-center lg:text-left">
-          StrataPlan · Discrete Manufacturing Decision Suite
+          BDOptimizer · Business Decision Suite
         </div>
       </div>
     </div>

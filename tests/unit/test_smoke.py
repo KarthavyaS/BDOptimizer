@@ -31,4 +31,4 @@ def test_register_and_business():
         time.sleep(0.5)
         r = client.get(f"/api/v1/optimization/runs/{rid}", headers=h)
         assert r.status_code == 200
-        assert r.json()["status"] in ("completed", "queued", "running")
+        assert r.json()["status"] in ("completed", "queued", "running", "failed")

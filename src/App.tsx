@@ -51,7 +51,7 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return localStorage.getItem('strataplan-theme') === 'dark';
+    return localStorage.getItem('bdoptimizer-theme') === 'dark';
   });
 
   const [backendConfig] = useState<BackendConfig>(initialBackendConfig);
@@ -107,10 +107,10 @@ export default function App() {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
-      localStorage.setItem('strataplan-theme', 'dark');
+      localStorage.setItem('bdoptimizer-theme', 'dark');
     } else {
       root.classList.remove('dark');
-      localStorage.setItem('strataplan-theme', 'light');
+      localStorage.setItem('bdoptimizer-theme', 'light');
     }
   }, [isDark]);
 
@@ -529,7 +529,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F7F8FA] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex bg-[#F7F8FA] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <Sidebar
         activeNav={activeNav}
         onSelectNav={setActiveNav}
@@ -544,7 +544,7 @@ export default function App() {
         onCloseMobile={() => setMobileNavOpen(false)}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 max-w-full overflow-x-hidden flex flex-col">
         <TopBar
           activeNav={activeNav}
           activeScenarioName={verifiedActive.name}
@@ -554,7 +554,7 @@ export default function App() {
           isSolving={isSolving}
         />
 
-        <main className="flex-1 px-4 sm:px-6 py-6 max-w-[1440px] w-full mx-auto space-y-5">
+        <main className="flex-1 px-3 sm:px-6 py-4 sm:py-6 max-w-[1440px] w-full min-w-0 mx-auto space-y-5 overflow-x-hidden">
           {notice && (
             <div
               role="status"
@@ -609,6 +609,7 @@ export default function App() {
               snapshot={snapshot}
               rules={rules}
               isDark={isDark}
+              backendConfig={backendConfig}
               onUpdateRuleStatus={handleUpdateRuleStatus}
               onNavigateToSchedule={() => setActiveNav('overview')}
             />

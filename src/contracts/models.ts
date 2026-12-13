@@ -8,6 +8,8 @@ export type SolverStatus =
   | 'FEASIBLE'
   | 'INFEASIBLE'
   | 'UNKNOWN'
+  | 'VALIDATION_FAILED'
+  | 'SOLVER_ERROR'
   | 'BASELINE_EDD';
 
 export type RuleStatus =

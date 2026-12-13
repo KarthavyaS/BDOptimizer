@@ -74,7 +74,7 @@ export const ReleaseHistoryView: React.FC<ReleaseHistoryViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `strataplan-${candidate.scenario_id}.json`;
+
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -91,7 +91,7 @@ export const ReleaseHistoryView: React.FC<ReleaseHistoryViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `strataplan-${candidate.scenario_id}.csv`;
+    a.download = `bdoptimizer-${candidate.scenario_id}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

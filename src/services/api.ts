@@ -3,18 +3,23 @@ import {
   computeSnapshotHash,
   ExplanationReport,
   Extraction,
+  Job,
   Machine,
+  Operation,
   OperatingRule,
   ReleaseRecord,
   RunResult,
   RunSpec,
   Scenario,
+  ScheduledOp,
+  SolverStatus,
   SnapshotPayload,
 } from '../contracts/models';
 import {
   buildExplanation,
   parseMessyIntake,
   runClientSolver,
+  verifySchedule,
 } from '../utils/schedulingEngine';
 
 const API_PREFIX = '/api/v1';
@@ -255,7 +260,7 @@ export const apiClient = {
         body: JSON.stringify({
           business_id: businessId,
           scenario_id: scenario.id,
-          input: { snapshot_id: snapshot.snapshot_id, spec, mode },
+          input: { snapshot_id: snapshot.snapshot_id, snapshot, spec, mode },
         }),
       });
 
@@ -443,6 +448,26 @@ function mapBackendRule(row: Record<string, unknown>): OperatingRule {
   };
 }
 
+function lastOpIds(snapshot: SnapshotPayload): Set<string> {
+  const ids = new Set<string>();
+  for (const job of snapshot.jobs) {
+    if (job.operations.length > 0) {
+      ids.add(job.operations[job.operations.length - 1].op_id);
+    }
+  }
+  return ids;
+}
+
+function opLookup(snapshot: SnapshotPayload): Map<string, { job: Job; op: Operation }> {
+  const map = new Map<string, { job: Job; op: Operation }>();
+  for (const job of snapshot.jobs) {
+    for (const op of job.operations) {
+      map.set(op.op_id, { job, op });
+    }
+  }
+  return map;
+}
+
 function convertBackendRun(
   run: { id: string; status: string; result?: Record<string, unknown> | null; error?: string | null },
   spec: RunSpec,
@@ -450,29 +475,133 @@ function convertBackendRun(
   mode: 'edd_baseline' | 'optimized',
   referenceResult?: RunResult
 ): RunResult {
-  const backendResult = run.result || {};
-  // Best-effort conversion. Backend currently returns generic plan/metrics.
+  const backendResult = (run.result || {}) as Record<string, unknown>;
+  const checked = backendResult.checked === true;
+  const engineStatus = String(backendResult.status ?? 'UNKNOWN');
+  const reason = String(backendResult.reason ?? run.error ?? '');
+  const plan = (backendResult.plan as Record<string, unknown> | null) ?? null;
+  const assignments = Array.isArray(plan?.assignments) ? (plan!.assignments as Array<Record<string, unknown>>) : [];
+
+  const lookup = opLookup(snapshot);
+  const lastOps = lastOpIds(snapshot);
+  const referenceMap = new Map<string, ScheduledOp>();
+  for (const r of referenceResult?.scheduled_ops ?? []) referenceMap.set(r.op_id, r);
+
+  const scheduledOps: ScheduledOp[] = [];
+  if (checked) {
+    for (const a of assignments) {
+      const opId = String(a.operation ?? '');
+      const machineId = String(a.machine ?? '');
+      const start = Number(a.start ?? 0);
+      const end = Number(a.end ?? 0);
+      const info = lookup.get(opId);
+      const job = info?.job;
+      const op = info?.op;
+      const isLast = lastOps.has(opId);
+      const tardiness = isLast && job ? Math.max(0, end - job.due_min) : 0;
+      scheduledOps.push({
+        op_id: opId,
+        job_id: job?.job_id ?? String(a.job_id ?? ''),
+        op_name: op?.name ?? opId,
+        machine_id: machineId,
+        start_min: start,
+        end_min: end,
+        duration_min: end - start,
+        setup_min: op?.setup_minutes ?? 0,
+        due_min: job?.due_min ?? 0,
+        tardiness_min: tardiness,
+        rule_provenance_ids: snapshot.approved_rule_ids.slice(0, 2),
+      });
+    }
+  }
+
+  // Aggregate KPIs.
+  let totalTardiness = 0;
+  let weightedTardiness = 0;
+  let onTimeJobs = 0;
+  let makespan = 0;
+  let overtimeMin = 0;
+  let totalBusyMin = 0;
+  for (const j of snapshot.jobs) {
+    const jobOps = scheduledOps.filter((s) => s.job_id === j.job_id);
+    const completion = jobOps.reduce((m, s) => Math.max(m, s.end_min), 0);
+    const tard = Math.max(0, completion - j.due_min);
+    totalTardiness += tard;
+    weightedTardiness += tard * j.priority_weight;
+    if (tard === 0 && jobOps.length === j.operations.length && j.operations.length > 0) onTimeJobs++;
+  }
+  for (const s of scheduledOps) {
+    makespan = Math.max(makespan, s.end_min);
+    totalBusyMin += s.duration_min;
+    const dayStart = Math.floor(s.start_min / 1440) * 1440;
+    const regularEnd = dayStart + 540;
+    if (s.end_min > regularEnd) {
+      overtimeMin += s.end_min - Math.max(s.start_min, regularEnd);
+    }
+  }
+  let churnCount = 0;
+  if (referenceResult && referenceResult.scheduled_ops.length > 0) {
+    for (const s of scheduledOps) {
+      const ref = referenceMap.get(s.op_id);
+      if (ref && (ref.machine_id !== s.machine_id || Math.abs(ref.start_min - s.start_min) > 15)) {
+        churnCount++;
+      }
+    }
+  }
+  const activeDays = Math.max(1, Math.ceil(makespan / 1440));
+  const totalCapacity = snapshot.machines.length * activeDays * 540;
+  const utilizationPct = Math.min(99.5, Math.round((totalBusyMin / Math.max(1, totalCapacity)) * 1000) / 10);
+
+  const { violations, audit } = checked
+    ? verifySchedule(snapshot, spec, scheduledOps)
+    : { violations: reason ? [reason] : [], audit: [] };
+
+  const elapsed = Number(backendResult.elapsed_seconds ?? 0) * 1000;
+  const gap = backendResult.optimality_gap;
+  const relativeGap = typeof gap === 'number' ? gap * 100 : 0;
+  const lowerBound = Number(backendResult.best_bound ?? 0);
+  const objectiveValue = backendResult.objective_value;
+  const weighted = typeof objectiveValue === 'number' ? Number(objectiveValue) : Math.round(weightedTardiness * 10) / 10;
+
+  let status: SolverStatus;
+  if (!checked) {
+    const s = engineStatus as SolverStatus;
+    status = (['OPTIMAL','FEASIBLE','INFEASIBLE','UNKNOWN','VALIDATION_FAILED','SOLVER_ERROR'] as SolverStatus[]).includes(s)
+      ? s
+      : 'UNKNOWN';
+    if (run.status === 'cancelled') status = 'UNKNOWN';
+  } else if (mode === 'edd_baseline') {
+    status = 'BASELINE_EDD';
+  } else {
+    const s = engineStatus as SolverStatus;
+    status = (['OPTIMAL','FEASIBLE','INFEASIBLE','UNKNOWN','VALIDATION_FAILED','SOLVER_ERROR'] as SolverStatus[]).includes(s)
+      ? s
+      : 'FEASIBLE';
+  }
+
+  const violationsList = checked ? violations : (reason ? [reason] : (run.error ? [run.error] : []));
+
   return {
     run_id: run.id,
     scenario_id: spec.scenario_id,
     snapshot_id: snapshot.snapshot_id,
-    status: run.status === 'completed' ? (mode === 'edd_baseline' ? 'BASELINE_EDD' : 'FEASIBLE') : 'UNKNOWN',
-    solver_engine: 'backend',
-    solve_time_ms: 0,
+    status,
+    solver_engine: String(backendResult.solver_engine ?? backendResult.solver ?? 'backend'),
+    solve_time_ms: Math.round(elapsed),
     first_feasible_ms: 0,
-    lower_bound_tardiness: 0,
-    relative_gap_pct: 0,
-    total_tardiness_min: 0,
-    weighted_tardiness: 0,
-    overtime_min: 0,
-    makespan_min: 0,
-    on_time_jobs: 0,
+    lower_bound_tardiness: lowerBound,
+    relative_gap_pct: relativeGap,
+    total_tardiness_min: totalTardiness,
+    weighted_tardiness: weighted,
+    overtime_min: overtimeMin,
+    makespan_min: makespan,
+    on_time_jobs: onTimeJobs,
     total_jobs: snapshot.jobs.length,
-    utilization_pct: 0,
-    churn_ops_count: 0,
-    scheduled_ops: [],
-    violations: run.error ? [run.error] : [],
-    checker_audit: [],
+    utilization_pct: utilizationPct,
+    churn_ops_count: churnCount,
+    scheduled_ops: scheduledOps,
+    violations: violationsList,
+    checker_audit: checked ? audit : [],
     created_at_iso: new Date().toISOString(),
   };
 }

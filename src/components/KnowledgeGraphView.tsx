@@ -16,6 +16,9 @@ interface KnowledgeGraphViewProps {
   snapshot: SnapshotPayload;
   rules: OperatingRule[];
   isDark: boolean;
+  liveGraph?: Record<string, unknown> | null;
+  liveStatus?: 'idle' | 'loading' | 'loaded' | 'empty' | 'error';
+  onRefreshLiveGraph?: () => void;
   onUpdateRuleStatus: (
     ruleId: string,
     status: OperatingRule['status'],
@@ -311,6 +314,76 @@ export function buildKnowledgeGraphElements(
   return [...nodes, ...edges];
 }
 
+function buildLiveGraphElements(graphResponse: Record<string, unknown>): cytoscape.ElementDefinition[] {
+  const graph = (graphResponse.graph as Record<string, unknown> | undefined) ?? graphResponse;
+  const entities = (graph.entities as Array<Record<string, unknown>> | undefined) ?? [];
+  const relationships = (graph.relationships as Array<Record<string, unknown>> | undefined) ?? [];
+  const nodes: cytoscape.ElementDefinition[] = [];
+  const edges: cytoscape.ElementDefinition[] = [];
+
+  const kindFor = (type: string): SelectedNodeInfo['kind'] => {
+    const normalized = type.toLowerCase();
+    if (normalized.includes('machine') || normalized.includes('equipment')) return 'machine';
+    if (normalized.includes('job') || normalized.includes('order') || normalized.includes('operation')) return 'job';
+    if (normalized.includes('rule')) return 'rule';
+    if (normalized.includes('document') || normalized.includes('source')) return 'document';
+    if (normalized.includes('customer') || normalized.includes('company') || normalized.includes('business')) return 'customer';
+    if (normalized.includes('disruption') || normalized.includes('maintenance') || normalized.includes('alert')) return 'disruption';
+    return 'document';
+  };
+
+  for (const entity of entities) {
+    const id = String(entity.id ?? '').trim();
+    if (!id) continue;
+    const type = String(entity.type ?? 'Entity');
+    const name = String(entity.name ?? id);
+    const sourceRefs = (entity.source_refs as string[] | undefined) ?? [];
+    const confidence = Number(entity.confidence ?? 0);
+    nodes.push({
+      data: {
+        id,
+        label: `${type}\n${name}`,
+        kind: kindFor(type),
+        hasAlert: confidence > 0 && confidence < 0.7 ? 'yes' : 'no',
+        subtitle: `${type} · ${confidence ? `${Math.round(confidence * 100)}% confidence` : 'No confidence score'}`,
+        details: sourceRefs.length ? `Sources: ${sourceRefs.join(', ')}` : 'No source reference',
+      },
+    });
+  }
+
+  const entityIds = new Set(nodes.map((node) => String(node.data.id)));
+  const entityIdsByName = new Map<string, string>();
+  for (const entity of entities) {
+    const id = String(entity.id ?? '').trim();
+    const name = String(entity.name ?? '').trim();
+    if (id && name) entityIdsByName.set(name, id);
+  }
+  const resolveEntity = (value: unknown): string => {
+    const raw = String(value ?? '').trim();
+    if (!raw) return '';
+    return entityIds.has(raw) ? raw : (entityIdsByName.get(raw) ?? '');
+  };
+
+  for (const [index, relationship] of relationships.entries()) {
+    const source = resolveEntity(relationship.source);
+    const target = resolveEntity(relationship.target);
+    if (!source || !target) continue;
+    const type = String(relationship.type ?? 'related_to');
+    const evidence = (relationship.evidence as string[] | undefined) ?? [];
+    edges.push({
+      data: {
+        id: `live-edge-${index}-${source}-${target}-${type}`,
+        source,
+        target,
+        label: type,
+        kind: evidence.length ? 'evidence' : 'routing',
+      },
+    });
+  }
+
+  return [...nodes, ...edges];
+}
+
 export const EntityGraphCanvas: React.FC<{
   snapshot: SnapshotPayload;
   rules: OperatingRule[];
@@ -322,6 +395,7 @@ export const EntityGraphCanvas: React.FC<{
   includeSiteRules?: boolean;
   cyExternalRef?: React.MutableRefObject<Core | null>;
   onSelectNode?: (info: SelectedNodeInfo) => void;
+  liveGraph?: Record<string, unknown> | null;
 }> = ({
   snapshot,
   rules,
@@ -333,13 +407,16 @@ export const EntityGraphCanvas: React.FC<{
   includeSiteRules = true,
   cyExternalRef,
   onSelectNode,
+  liveGraph,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const localCyRef = useRef<Core | null>(null);
 
   const elements = useMemo(
-    () => buildKnowledgeGraphElements(snapshot, rules, focusMode, includeSiteRules),
-    [snapshot, rules, focusMode, includeSiteRules]
+    () => liveGraph
+      ? buildLiveGraphElements(liveGraph)
+      : buildKnowledgeGraphElements(snapshot, rules, focusMode, includeSiteRules),
+    [liveGraph, snapshot, rules, focusMode, includeSiteRules]
   );
 
   useEffect(() => {
@@ -642,15 +719,28 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
   snapshot,
   rules,
   isDark,
+  liveGraph,
+  liveStatus,
+  onRefreshLiveGraph,
   onUpdateRuleStatus,
   onNavigateToSchedule,
 }) => {
   const cyRef = useRef<Core | null>(null);
 
   const [focusMode, setFocusMode] = useState<'all' | 'conflicts' | 'sla'>('all');
-  const [layoutMode, setLayoutMode] = useState<'cose' | 'breadthfirst' | 'concentric'>('breadthfirst');
+  const [layoutMode, setLayoutMode] = useState<'cose' | 'breadthfirst' | 'concentric'>(liveGraph ? 'cose' : 'breadthfirst');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedNode, setSelectedNode] = useState<SelectedNodeInfo | null>(null);
+
+  useEffect(() => {
+    if (liveGraph) setLayoutMode('cose');
+  }, [liveGraph]);
+
+  const liveGraphData = liveGraph
+    ? ((liveGraph.graph as Record<string, unknown> | undefined) ?? liveGraph)
+    : null;
+  const liveEntities = (liveGraphData?.entities as Array<Record<string, unknown>> | undefined) ?? [];
+  const liveRelationships = (liveGraphData?.relationships as Array<Record<string, unknown>> | undefined) ?? [];
 
   const handleFit = () => {
     cyRef.current?.fit(undefined, 36);
@@ -668,7 +758,20 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
             </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Explore how companies, customer orders, machines, disruptions, and source CSV/text records link together.
+            {liveStatus === 'loaded'
+              ? (() => {
+                  const graph = (liveGraph?.graph as Record<string, unknown> | undefined) ?? liveGraph;
+                  const countEntities = ((graph?.entities as unknown[] | undefined) ?? []).length;
+                  const countRelationships = ((graph?.relationships as unknown[] | undefined) ?? []).length;
+                  return `Live backend knowledge graph · ${countEntities} entities · ${countRelationships} relationships`;
+                })()
+              : liveStatus === 'loading'
+                ? 'Loading live backend knowledge graph…'
+                : liveStatus === 'error'
+                  ? 'Live graph unavailable · showing the demo graph'
+                  : liveStatus === 'empty'
+                    ? 'No live graph indexed · showing the demo graph'
+                    : 'Explore how companies, customer orders, machines, disruptions, and source records link together.'}
           </p>
         </div>
 
@@ -741,19 +844,93 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
         </div>
       </section>
 
+      {liveStatus === 'loaded' && liveEntities.length > 0 && (
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Live Knowledge Graph</h3>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Entities and relationships from the latest backend index</p>
+            </div>
+            <span className="shrink-0 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+              {liveEntities.length} entities · {liveRelationships.length} relationships
+            </span>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/50 p-3">
+            <div className="min-w-[720px]">
+              <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${Math.min(liveEntities.length, 4)}, minmax(150px, 1fr))` }}>
+                {liveEntities.slice(0, 12).map((entity, index) => (
+                  <article
+                    key={String(entity.id ?? index)}
+                    className="rounded-lg border-2 border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 p-4 shadow-sm"
+                  >
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
+                      {String(entity.type ?? 'Entity')}
+                    </div>
+                    <div className="mt-2 text-base font-bold text-slate-900 dark:text-slate-100">
+                      {String(entity.name ?? entity.id ?? 'Unknown')}
+                    </div>
+                    <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                      {((entity.source_refs as string[] | undefined) ?? []).join(', ') || 'No source reference'}
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {liveRelationships.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  {liveRelationships.slice(0, 8).map((relationship, index) => (
+                    <div
+                      key={`relationship-${index}`}
+                      className="flex items-center gap-2 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300"
+                    >
+                      <span>{String(relationship.source ?? '?')}</span>
+                      <span className="text-emerald-500">━━ {String(relationship.type ?? 'related_to')} ━━▶</span>
+                      <span>{String(relationship.target ?? '?')}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Graph Canvas + Entity Evidence Inspector */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col">
-          <EntityGraphCanvas
-            snapshot={snapshot}
-            rules={rules}
-            isDark={isDark}
-            focusMode={focusMode}
-            layoutMode={layoutMode}
-            searchTerm={searchTerm}
-            cyExternalRef={cyRef}
-            onSelectNode={setSelectedNode}
-          />
+          {liveGraph ? (
+            <div className="h-[360px] sm:h-[520px] flex items-center justify-center p-6 bg-slate-50/70 dark:bg-slate-950/50">
+              <div className="w-full max-w-2xl text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl border-2 border-blue-300 bg-blue-50 text-2xl font-bold text-blue-700 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300">
+                  KG
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">Live Relationship Graph</h3>
+                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                  {liveEntities.length} entities and {liveRelationships.length} relationships are loaded below.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                  {liveEntities.slice(0, 6).map((entity, index) => (
+                    <span key={String(entity.id ?? index)} className="rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-semibold text-blue-800 shadow-sm dark:border-blue-900 dark:bg-slate-900 dark:text-blue-300">
+                      {String(entity.name ?? entity.type ?? 'Entity')}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <EntityGraphCanvas
+              snapshot={snapshot}
+              rules={rules}
+              isDark={isDark}
+              liveGraph={liveGraph}
+              focusMode={focusMode}
+              layoutMode={layoutMode}
+              searchTerm={searchTerm}
+              cyExternalRef={cyRef}
+              onSelectNode={setSelectedNode}
+            />
+          )}
 
           <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
             <span className="font-medium text-slate-800 dark:text-slate-200">Legend:</span>

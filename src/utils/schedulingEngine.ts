@@ -1387,7 +1387,7 @@ export function parseMessyIntake(
                 ? 'cycle_minutes'
                 : 'unmapped',
         confidence: 0.99,
-        source_evidence: 'Matched StrataPlan operation schedule export column',
+        source_evidence: 'Matched BDOptimizer operation schedule export column',
         sample_values: rows.slice(0, 3).map((r) => r[i] ?? '').filter(Boolean),
       }));
 

@@ -73,7 +73,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <rect x="3" y="16" width="12" height="4" rx="1" />
             </svg>
             <span className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
-              StrataPlan
+              BDOptimizer
             </span>
           </div>
           <button
@@ -95,7 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {session.organization}
           </div>
           <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Discrete Machining Â· 6 Cells
+            Discrete Machining · 6 Cells
           </div>
         </div>
 
