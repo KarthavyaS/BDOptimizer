@@ -1,0 +1,3 @@
+business_id,date,sector,plant_id,machine_id,product_id,production_order_id,units_produced,defect_count,cycle_time_minutes,downtime_minutes,material_cost,labor_cost,energy_cost
+ACME-001,2026-01-05,manufacturing,PLANT-01,M-01,PART-A,ORD-1001,120,2,18,12,450,320,85
+ACME-001,2026-01-06,manufacturing,PLANT-01,M-02,PART-B,ORD-1002,95,1,22,5,380,290,72

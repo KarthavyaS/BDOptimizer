@@ -17,6 +17,27 @@ def _next_version(db: Session, business_id: str) -> int:
     return (last.version + 1) if last else 1
 
 
+def _merge_items(previous: list[dict], incoming: list[dict], key_fields: tuple[str, ...]) -> list[dict]:
+    merged = {}
+    for item in [*previous, *incoming]:
+        if not isinstance(item, dict):
+            continue
+        key = tuple(str(item.get(field, "")) for field in key_fields)
+        existing = merged.get(key)
+        if existing is None:
+            merged[key] = dict(item)
+            continue
+        existing["evidence"] = sorted(set(existing.get("evidence", []) + item.get("evidence", [])))
+        existing["source_refs"] = sorted(set(existing.get("source_refs", []) + item.get("source_refs", [])))
+        existing["confidence"] = max(
+            float(existing.get("confidence", 0)),
+            float(item.get("confidence", 0)),
+        )
+        if item.get("attributes"):
+            existing["attributes"] = {**existing.get("attributes", {}), **item["attributes"]}
+    return list(merged.values())
+
+
 def _validate_graph_items(raw_entities, raw_relationships):
     entities = []
     for item in raw_entities or []:
@@ -67,6 +88,28 @@ def index_documents(db: Session, org_id: str, payload: IndexRequest) -> IndexRes
                     .first())
         if not business:
             raise ValueError("business not found for org")
+        previous = (db.query(KnowledgeGraph)
+                    .filter(KnowledgeGraph.org_id == org_id, KnowledgeGraph.business_id == payload.business_id)
+                    .order_by(KnowledgeGraph.version.desc()).first())
+        previous_graph = previous.graph if previous and isinstance(previous.graph, dict) else {}
+        previous_entities = previous_graph.get("entities", []) or []
+        previous_relationships = previous_graph.get("relationships", []) or []
+        entities = [
+            GraphEntity(**item)
+            for item in _merge_items(
+                previous_entities,
+                [entity.model_dump() for entity in entities],
+                ("type", "name"),
+            )
+        ]
+        relationships = [
+            GraphRelationship(**item)
+            for item in _merge_items(
+                previous_relationships,
+                [relationship.model_dump() for relationship in relationships],
+                ("source", "target", "type"),
+            )
+        ]
         version = _next_version(db, payload.business_id)
         graph = {
             "entities": [entity.model_dump() for entity in entities],

@@ -733,6 +733,14 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
   const [selectedNode, setSelectedNode] = useState<SelectedNodeInfo | null>(null);
 
   useEffect(() => {
+    setSelectedNode((previous) => {
+      if (!previous?.ruleRef) return previous;
+      const latestRule = rules.find((rule) => rule.rule_id === previous.ruleRef?.rule_id);
+      return latestRule ? { ...previous, ruleRef: latestRule } : previous;
+    });
+  }, [rules]);
+
+  useEffect(() => {
     if (liveGraph) setLayoutMode('cose');
   }, [liveGraph]);
 

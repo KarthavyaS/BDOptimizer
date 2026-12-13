@@ -17,8 +17,11 @@ from packages.platform.models import OptimizationRun, Scenario
 
 try:
     from packages.platform.optimization_adapter import snapshot_to_scheduling
-except Exception:  # pragma: no cover
-    from optimization_adapter import snapshot_to_scheduling  # type: ignore
+except ImportError:  # pragma: no cover
+    try:
+        from optimization_adapter import snapshot_to_scheduling  # type: ignore
+    except ImportError:
+        snapshot_to_scheduling = None  # type: ignore
 
 try:
     from bdoptimizer import OptimizationEngine, Scheduling
@@ -98,6 +101,8 @@ def _to_scheduling(run, db):
         return Scheduling.model_validate(scheduling_input)
     if snapshot is None:
         raise ValueError("optimization run is missing an input snapshot")
+    if snapshot_to_scheduling is None:
+        raise RuntimeError("optimization adapter is not available")
     return snapshot_to_scheduling(snapshot, spec=spec, mode=mode, objective=objective)
 
 

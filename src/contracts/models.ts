@@ -183,7 +183,7 @@ export interface CompanyMetric {
 }
 
 export interface Extraction {
-  source_kind: 'text' | 'csv' | 'excel' | 'chat';
+  source_kind: 'text' | 'csv' | 'excel' | 'pdf' | 'chat';
   raw_preview: string;
   extracted_at: string;
   jobs: Job[];
@@ -206,7 +206,7 @@ export interface SnapshotPayload {
   assumptions: AssumptionRecord[];
   approved_rule_ids: string[];
   created_at_iso: string;
-  source_kind?: 'demo' | 'csv' | 'text' | 'chat';
+  source_kind?: 'demo' | 'csv' | 'excel' | 'pdf' | 'text' | 'chat';
   source_label?: string;
   company_metrics?: CompanyMetric[];
 }

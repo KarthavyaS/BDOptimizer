@@ -188,7 +188,7 @@ export const apiClient = {
   async extractIntake(
     config: BackendConfig,
     rawText: string,
-    sourceKind: 'text' | 'csv' | 'excel' | 'chat',
+    sourceKind: 'text' | 'csv' | 'excel' | 'pdf' | 'chat',
     machines: Machine[]
   ): Promise<Extraction> {
     if (config.mode === 'live') {
@@ -213,9 +213,9 @@ export const apiClient = {
     return parseMessyIntake(rawText, sourceKind, machines);
   },
 
-  async uploadImport(config: BackendConfig, businessId: string | null, file: File): Promise<{ id: string; business_id?: string | null; filename: string; status: string; row_count: number }> {
+  async uploadImport(config: BackendConfig, businessId: string | null, file: File): Promise<{ id: string; business_id?: string | null; filename: string; status: string; row_count: number; source_kind: 'csv' | 'excel' | 'pdf'; parsed_text: string; profile: Record<string, unknown> }> {
     if (config.mode !== 'live') {
-      return { id: `imp-${Date.now()}`, business_id: businessId, filename: file.name, status: 'completed', row_count: 0 };
+      return { id: `imp-${Date.now()}`, business_id: businessId, filename: file.name, status: 'completed', row_count: 0, source_kind: 'csv', parsed_text: '', profile: {} };
     }
     const form = new FormData();
     if (businessId) form.append('business_id', businessId);

@@ -1311,7 +1311,7 @@ export function parseConversationalScenario(
  */
 export function parseMessyIntake(
   rawText: string,
-  sourceKind: 'text' | 'csv' | 'excel' | 'chat',
+  sourceKind: 'text' | 'csv' | 'excel' | 'pdf' | 'chat',
   machines: Machine[],
   mappingOverrides?: ColumnMapping[]
 ): Extraction {
@@ -1602,10 +1602,16 @@ export function parseMessyIntake(
     rows.forEach((row, rIdx) => {
       if (row.every((cell) => !cell.trim())) return;
 
+      const sourceOrderLabel =
+        sourceKind === 'excel'
+          ? 'Imported Excel Order'
+          : sourceKind === 'pdf'
+            ? 'Imported PDF Order'
+            : 'Imported CSV Order';
       const customerVal =
         (idxCustomer >= 0 ? row[idxCustomer]?.trim() : '') ||
         (isBreakdownCsv && idxId >= 0 ? row[idxId]?.trim() : '') ||
-        'Imported CSV Order';
+        `${sourceOrderLabel} ${rIdx + 1}`;
       const rawId =
         (idxId >= 0 ? row[idxId]?.trim() : '') ||
         (idxCustomer >= 0 && row[idxCustomer]?.trim()

@@ -37,6 +37,9 @@ class ImportOut(BaseModel):
     filename: str
     status: str
     row_count: int = 0
+    source_kind: str = "csv"
+    parsed_text: Optional[str] = None
+    profile: dict = Field(default_factory=dict)
     error: Optional[str] = None
 
 

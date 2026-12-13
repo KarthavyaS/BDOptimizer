@@ -51,3 +51,11 @@ Use CSV files. One file per business and sector.
 - Numeric fields must use plain numbers (no commas).
 - Upload via POST /api/v1/imports with business_id and file.
 - The API counts rows and stores the import record.
+
+## Included fictional manufacturing datasets
+
+- `sample_businesses/acme_machining.csv`
+- `sample_businesses/brightwater_fabrication.csv`
+- `synthetic/manufacturing_orders.csv`
+
+These CSV files are fictional examples for onboarding and ingestion testing.

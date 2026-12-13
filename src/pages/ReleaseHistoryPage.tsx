@@ -261,7 +261,7 @@ export const ReleaseHistoryView: React.FC<ReleaseHistoryViewProps> = ({
                 {isPublishing
                   ? 'Publishingâ€¦'
                   : conflictCount > 0
-                    ? 'Resolve Conflicts in Rules'
+                    ? 'Resolve Conflicts to Publish'
                     : canPublish
                       ? `Publish Release v${currentVersion + 1}`
                       : 'Resolve Conflicts to Publish'}

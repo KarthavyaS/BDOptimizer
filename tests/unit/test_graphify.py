@@ -46,6 +46,26 @@ def test_graphify_index_and_retrieve():
         assert "confidence" in rdata
 
 
+def test_graphify_incremental_index_merges_previous_graph():
+    with TestClient(app) as client:
+        h, bid = _register(client)
+        first = {
+            "business_id": bid,
+            "documents": [{"name": "doc1", "content": "hello", "type": "text"}],
+            "schema": {"tables": [{"name": "orders"}], "relationships": []},
+        }
+        second = {
+            "business_id": bid,
+            "documents": [{"name": "doc2", "content": "world", "type": "text"}],
+            "schema": {"tables": [{"name": "orders"}], "relationships": []},
+        }
+        assert client.post("/api/v1/graphify/index", json=first, headers=h).status_code == 200
+        response = client.post("/api/v1/graphify/index", json=second, headers=h)
+        assert response.status_code == 200
+        names = {entity["name"] for entity in response.json()["entities"]}
+        assert {"doc1", "doc2", "orders"} <= names
+
+
 def test_graphify_tenant_isolation():
     with TestClient(app) as client:
         h1, bid1 = _register(client)

@@ -101,7 +101,7 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
   onNavigate,
 }) => {
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
-  const [sourceKind, setSourceKind] = useState<'chat' | 'csv' | 'text'>('chat');
+  const [sourceKind, setSourceKind] = useState<'chat' | 'csv' | 'excel' | 'pdf' | 'text'>('chat');
   const [applyMode, setApplyMode] = useState<'replace' | 'merge'>('replace');
   const [rawInput, setRawInput] = useState(MESSY_INTAKE_PRESETS[0].content);
   const [isExtracting, setIsExtracting] = useState(false);
@@ -134,7 +134,7 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
     ext: Extraction,
     options: {
       mode?: 'replace' | 'merge';
-      sourceKindTag: 'csv' | 'text' | 'chat';
+      sourceKindTag: 'csv' | 'excel' | 'pdf' | 'text' | 'chat';
       sourceLabel?: string;
       navigateTo?: NavSection;
     }
@@ -197,7 +197,7 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
 
   const runExtract = async (
     textToParse: string,
-    kind: 'text' | 'csv',
+    kind: 'text' | 'csv' | 'excel' | 'pdf',
     autoApplyIfClean = false,
     fileLabel?: string
   ) => {
@@ -260,19 +260,33 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
     await runExtract(SAMPLE_COMPANY_CSV, 'csv', true, 'companies_shipped_damaged.csv');
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const content = String(reader.result ?? '');
-      setSourceKind('csv');
-      setApplyMode('replace');
-      setUploadedFileName(file.name);
-      setRawInput(content);
-      await runExtract(content, 'csv', true, file.name);
-    };
-    reader.readAsText(file);
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    const kind = extension === 'pdf'
+      ? 'pdf'
+      : extension === 'xlsx' || extension === 'xlsm' || extension === 'xls'
+        ? 'excel'
+        : 'csv';
+    setSourceKind(kind);
+    setApplyMode('replace');
+    setUploadedFileName(file.name);
+
+    try {
+      if (backendConfig.mode === 'live') {
+        const imported = await apiClient.uploadImport(backendConfig, null, file);
+        setRawInput(imported.parsed_text);
+        await runExtract(imported.parsed_text, imported.source_kind, true, file.name);
+      } else {
+        const content = await file.text();
+        setRawInput(content);
+        await runExtract(content, kind, true, file.name);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Unable to parse the uploaded file';
+      setBuiltHashMessage(message);
+    }
     e.target.value = '';
   };
 
@@ -370,8 +384,8 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
       idx === index ? { ...m, target_field: targetField } : m
     );
     setMappings(nextMappings);
-    if (sourceKind === 'csv' && rawInput.trim()) {
-      const reExtracted = parseMessyIntake(rawInput, 'csv', machines, nextMappings);
+    if (sourceKind !== 'chat' && rawInput.trim()) {
+      const reExtracted = parseMessyIntake(rawInput, sourceKind, machines, nextMappings);
       setExtraction(reExtracted);
       onExtractionChange(reExtracted);
     }
@@ -609,7 +623,7 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
               1. AI Prompt Studio, CSV Upload & Floor Intake
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Describe company/machine text in plain English to generate a schedule & graph, or upload any CSV spreadsheet.
+              Describe company/machine text in plain English, or upload CSV, Excel, or PDF files.
             </p>
           </div>
 
@@ -617,7 +631,7 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
             <input
               ref={fileInputRef}
               type="file"
-              accept=".csv,.txt"
+              accept=".csv,.txt,.xlsx,.xlsm,.xls,.pdf"
               onChange={handleFileUpload}
               className="hidden"
             />
@@ -627,7 +641,7 @@ export const DataIntakeView: React.FC<DataIntakeViewProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-xs font-semibold text-white transition-colors whitespace-nowrap"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>Upload CSV</span>
+              <span>Upload CSV / Excel / PDF</span>
             </button>
 
             <button
