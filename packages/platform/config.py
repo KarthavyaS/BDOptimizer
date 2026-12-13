@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     prune_api_key: str = ""
     featherless_base_url: str = "https://api.featherless.ai/v1"
     featherless_api_key: str = ""
+    featherless_model: str = ""
     graphify_base_url: str = "https://api.graphify.com"
     graphify_api_key: str = ""
     graphify_timeout: int = 60
