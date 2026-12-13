@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6",
+  "task": "route_search",
+  "problem": {
+    "schema_version": "1.4",
+    "task": "delivery",
+    "capacity": 6,
+    "vehicles": 2,
+    "depot": [
+      0,
+      0
+    ],
+    "stops": [
+      {
+        "id": "shop1",
+        "x": 2,
+        "y": 2,
+        "demand": 3
+      },
+      {
+        "id": "shop2",
+        "x": 4,
+        "y": 1,
+        "demand": 2
+      },
+      {
+        "id": "shop3",
+        "x": 1,
+        "y": 3,
+        "demand": 1
+      },
+      {
+        "id": "shop4",
+        "x": -3,
+        "y": -4,
+        "demand": 4
+      },
+      {
+        "id": "shop5",
+        "x": -1,
+        "y": -2,
+        "demand": 1
+      }
+    ]
+  }
+}

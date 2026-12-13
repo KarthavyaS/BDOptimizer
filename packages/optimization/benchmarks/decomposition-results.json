@@ -1,0 +1,486 @@
+{
+  "engine": "0.7.0",
+  "schedules": [
+    {
+      "operations": 10000,
+      "seed": 17,
+      "seconds": 6,
+      "wall": 1.6138,
+      "input": "8d486a50817ef396a7f6762a0e0e3a6281acf70c22a3112a670ad39e9622edca",
+      "previous_hash": "2b97c26ef3af63309a104635be504a7f522456cdf439221d743a7f668b07d5eb",
+      "cost": 1937995,
+      "bound": 743643,
+      "gap": 0.6162822917499787,
+      "previous_cost": 1944215,
+      "previous_bound": 739651,
+      "previous_gap": 0.6195631655963976,
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "bottlenecks": [
+        {
+          "machine": "21",
+          "busy": 3296,
+          "available": 3576,
+          "utilization": 0.9217002237136466
+        },
+        {
+          "machine": "19",
+          "busy": 3258,
+          "available": 3576,
+          "utilization": 0.9110738255033557
+        },
+        {
+          "machine": "35",
+          "busy": 3240,
+          "available": 3576,
+          "utilization": 0.9060402684563759
+        },
+        {
+          "machine": "14",
+          "busy": 3235,
+          "available": 3576,
+          "utilization": 0.9046420581655481
+        },
+        {
+          "machine": "17",
+          "busy": 3235,
+          "available": 3576,
+          "utilization": 0.9046420581655481
+        },
+        {
+          "machine": "4",
+          "busy": 3224,
+          "available": 3576,
+          "utilization": 0.901565995525727
+        },
+        {
+          "machine": "16",
+          "busy": 3222,
+          "available": 3576,
+          "utilization": 0.9010067114093959
+        },
+        {
+          "machine": "30",
+          "busy": 3210,
+          "available": 3576,
+          "utilization": 0.8976510067114094
+        },
+        {
+          "machine": "11",
+          "busy": 3204,
+          "available": 3576,
+          "utilization": 0.8959731543624161
+        },
+        {
+          "machine": "3",
+          "busy": 3199,
+          "available": 3576,
+          "utilization": 0.8945749440715883
+        }
+      ],
+      "machine_bound": 743643,
+      "feedback": 2003773
+    },
+    {
+      "operations": 10000,
+      "seed": 43,
+      "seconds": 6,
+      "wall": 1.2151,
+      "input": "22c1fe187a20339080d10325ec4688d925b9819cff0ba9142abf0760926953d9",
+      "previous_hash": "15ee72c456043e01cea29a2d578f9086099cda8f9348a71321120ab559ae2a53",
+      "cost": 1989025,
+      "bound": 752331,
+      "gap": 0.6217589019745855,
+      "previous_cost": 1992771,
+      "previous_bound": 749538,
+      "previous_gap": 0.6238714834770277,
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "bottlenecks": [
+        {
+          "machine": "21",
+          "busy": 3275,
+          "available": 3584,
+          "utilization": 0.9137834821428571
+        },
+        {
+          "machine": "11",
+          "busy": 3264,
+          "available": 3584,
+          "utilization": 0.9107142857142857
+        },
+        {
+          "machine": "20",
+          "busy": 3263,
+          "available": 3584,
+          "utilization": 0.9104352678571429
+        },
+        {
+          "machine": "12",
+          "busy": 3261,
+          "available": 3584,
+          "utilization": 0.9098772321428571
+        },
+        {
+          "machine": "27",
+          "busy": 3258,
+          "available": 3584,
+          "utilization": 0.9090401785714286
+        },
+        {
+          "machine": "33",
+          "busy": 3255,
+          "available": 3584,
+          "utilization": 0.908203125
+        },
+        {
+          "machine": "36",
+          "busy": 3253,
+          "available": 3584,
+          "utilization": 0.9076450892857143
+        },
+        {
+          "machine": "39",
+          "busy": 3250,
+          "available": 3584,
+          "utilization": 0.9068080357142857
+        },
+        {
+          "machine": "1",
+          "busy": 3245,
+          "available": 3584,
+          "utilization": 0.9054129464285714
+        },
+        {
+          "machine": "6",
+          "busy": 3240,
+          "available": 3584,
+          "utilization": 0.9040178571428571
+        }
+      ],
+      "machine_bound": 752331,
+      "feedback": 2078811
+    },
+    {
+      "operations": 12500,
+      "seed": 17,
+      "seconds": 6,
+      "wall": 2.4639,
+      "input": "9b0b1cd7e0a18a25da8ed6cfdac48e3eea4eff0141c27b65b598f8a126d2769e",
+      "previous_hash": "0037d26b9756de2683fe78ab4fcdfe1eafd935ebb58ff96814bac12135077dea",
+      "cost": 1188750,
+      "bound": 181072,
+      "gap": 0.8476786540483702,
+      "previous_cost": 1194652,
+      "previous_bound": 157107,
+      "previous_gap": 0.868491410050793,
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "bottlenecks": [
+        {
+          "machine": "10",
+          "busy": 3151,
+          "available": 3430,
+          "utilization": 0.9186588921282799
+        },
+        {
+          "machine": "20",
+          "busy": 3145,
+          "available": 3430,
+          "utilization": 0.9169096209912536
+        },
+        {
+          "machine": "37",
+          "busy": 3137,
+          "available": 3430,
+          "utilization": 0.9145772594752186
+        },
+        {
+          "machine": "11",
+          "busy": 3132,
+          "available": 3430,
+          "utilization": 0.9131195335276968
+        },
+        {
+          "machine": "35",
+          "busy": 3132,
+          "available": 3430,
+          "utilization": 0.9131195335276968
+        },
+        {
+          "machine": "31",
+          "busy": 3120,
+          "available": 3430,
+          "utilization": 0.9096209912536443
+        },
+        {
+          "machine": "21",
+          "busy": 3111,
+          "available": 3430,
+          "utilization": 0.9069970845481049
+        },
+        {
+          "machine": "0",
+          "busy": 3110,
+          "available": 3430,
+          "utilization": 0.9067055393586005
+        },
+        {
+          "machine": "26",
+          "busy": 3107,
+          "available": 3430,
+          "utilization": 0.9058309037900875
+        },
+        {
+          "machine": "34",
+          "busy": 3106,
+          "available": 3430,
+          "utilization": 0.9055393586005831
+        }
+      ],
+      "machine_bound": 181072,
+      "feedback": 1198395
+    },
+    {
+      "operations": 12500,
+      "seed": 43,
+      "seconds": 6,
+      "wall": 2.4551,
+      "input": "c6667752ec646e0c7f0a32595f34cc7f5220cc687ea5d302ea15466aa47747f1",
+      "previous_hash": "755616931c0c1c022f3e2e3bdfd4ad4177a802238a9a99581569f21f894b505b",
+      "cost": 1231086,
+      "bound": 163241,
+      "gap": 0.867400815215184,
+      "previous_cost": 1261032,
+      "previous_bound": 162393,
+      "previous_gap": 0.8712221418647584,
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "bottlenecks": [
+        {
+          "machine": "0",
+          "busy": 3203,
+          "available": 3473,
+          "utilization": 0.9222574143391881
+        },
+        {
+          "machine": "21",
+          "busy": 3186,
+          "available": 3473,
+          "utilization": 0.9173625107975814
+        },
+        {
+          "machine": "9",
+          "busy": 3185,
+          "available": 3473,
+          "utilization": 0.9170745752951339
+        },
+        {
+          "machine": "3",
+          "busy": 3184,
+          "available": 3473,
+          "utilization": 0.9167866397926865
+        },
+        {
+          "machine": "2",
+          "busy": 3180,
+          "available": 3473,
+          "utilization": 0.9156348977828966
+        },
+        {
+          "machine": "31",
+          "busy": 3179,
+          "available": 3473,
+          "utilization": 0.9153469622804492
+        },
+        {
+          "machine": "6",
+          "busy": 3165,
+          "available": 3473,
+          "utilization": 0.9113158652461849
+        },
+        {
+          "machine": "23",
+          "busy": 3155,
+          "available": 3473,
+          "utilization": 0.9084365102217103
+        },
+        {
+          "machine": "14",
+          "busy": 3150,
+          "available": 3473,
+          "utilization": 0.9069968327094731
+        },
+        {
+          "machine": "5",
+          "busy": 3149,
+          "available": 3473,
+          "utilization": 0.9067088972070256
+        }
+      ],
+      "machine_bound": 163241,
+      "feedback": 1246432
+    },
+    {
+      "operations": 20000,
+      "seed": 17,
+      "seconds": 6,
+      "wall": 3.1239,
+      "input": "cc2d542dc1c337b0c387eb4ec984cbf8b878f0ed309366f04341378a23d4726e",
+      "previous_hash": "47e49ee2397ea391cd39ce69face7fd1785b0691dffa57ea28e78893f037fe03",
+      "cost": 4835971,
+      "bound": 1730682,
+      "gap": 0.6421231640967243,
+      "previous_cost": 4844565,
+      "previous_bound": 1726918,
+      "previous_gap": 0.6435349716641225,
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "bottlenecks": [
+        {
+          "machine": "35",
+          "busy": 5519,
+          "available": 6008,
+          "utilization": 0.9186085219707057
+        },
+        {
+          "machine": "36",
+          "busy": 5514,
+          "available": 6008,
+          "utilization": 0.9177762982689747
+        },
+        {
+          "machine": "26",
+          "busy": 5495,
+          "available": 6008,
+          "utilization": 0.9146138482023968
+        },
+        {
+          "machine": "23",
+          "busy": 5469,
+          "available": 6008,
+          "utilization": 0.9102862849533955
+        },
+        {
+          "machine": "0",
+          "busy": 5464,
+          "available": 6008,
+          "utilization": 0.9094540612516645
+        },
+        {
+          "machine": "29",
+          "busy": 5459,
+          "available": 6008,
+          "utilization": 0.9086218375499334
+        },
+        {
+          "machine": "13",
+          "busy": 5452,
+          "available": 6008,
+          "utilization": 0.90745672436751
+        },
+        {
+          "machine": "17",
+          "busy": 5448,
+          "available": 6008,
+          "utilization": 0.9067909454061251
+        },
+        {
+          "machine": "19",
+          "busy": 5446,
+          "available": 6008,
+          "utilization": 0.9064580559254327
+        },
+        {
+          "machine": "4",
+          "busy": 5444,
+          "available": 6008,
+          "utilization": 0.9061251664447404
+        }
+      ],
+      "machine_bound": 1730682,
+      "feedback": 4854818
+    },
+    {
+      "operations": 20000,
+      "seed": 43,
+      "seconds": 6,
+      "wall": 3.187,
+      "input": "bde1b33802fdcb5eb3a90fcd4728b914a10f52c99fafb998fe752b64a1127111",
+      "previous_hash": "fd6c85b7f1bb44de571137b9d65ec20f6b6e1ed6e28ed7cd072af141d6229fd3",
+      "cost": 5123080,
+      "bound": 1860576,
+      "gap": 0.6368247226277942,
+      "previous_cost": 5167773,
+      "previous_bound": 1855776,
+      "previous_gap": 0.6408944433124287,
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "bottlenecks": [
+        {
+          "machine": "33",
+          "busy": 5590,
+          "available": 6097,
+          "utilization": 0.9168443496801706
+        },
+        {
+          "machine": "29",
+          "busy": 5568,
+          "available": 6097,
+          "utilization": 0.9132360177136296
+        },
+        {
+          "machine": "5",
+          "busy": 5551,
+          "available": 6097,
+          "utilization": 0.9104477611940298
+        },
+        {
+          "machine": "22",
+          "busy": 5550,
+          "available": 6097,
+          "utilization": 0.9102837461046416
+        },
+        {
+          "machine": "24",
+          "busy": 5548,
+          "available": 6097,
+          "utilization": 0.9099557159258652
+        },
+        {
+          "machine": "27",
+          "busy": 5540,
+          "available": 6097,
+          "utilization": 0.9086435952107594
+        },
+        {
+          "machine": "4",
+          "busy": 5529,
+          "available": 6097,
+          "utilization": 0.906839429227489
+        },
+        {
+          "machine": "15",
+          "busy": 5507,
+          "available": 6097,
+          "utilization": 0.903231097260948
+        },
+        {
+          "machine": "12",
+          "busy": 5500,
+          "available": 6097,
+          "utilization": 0.9020829916352304
+        },
+        {
+          "machine": "34",
+          "busy": 5499,
+          "available": 6097,
+          "utilization": 0.9019189765458422
+        }
+      ],
+      "machine_bound": 1860576,
+      "feedback": 5123080
+    }
+  ],
+  "regressions": []
+}

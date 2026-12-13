@@ -1,4 +1,4 @@
-"""Bounded, process-isolated execution for planning 1.4."""
+"""Bounded, process-isolated execution for planning 1.4 through 1.6."""
 
 import os
 import subprocess
@@ -13,10 +13,13 @@ from time import monotonic
 from pydantic import TypeAdapter
 
 from .core import Options
+from .decomposed import DecomposedResult
 from .industrial import digest, require
 from .models_v14 import Quality, QualityResult, verify_quality
+from .models_v15 import Convergence, ConvergenceResult, verify_convergence
+from .models_v16 import Decomposition, verify_decomposition
 
-REQUEST = TypeAdapter(Quality)
+REQUEST = TypeAdapter(Quality | Convergence | Decomposition)
 
 
 class Busy(RuntimeError):
@@ -72,7 +75,12 @@ class SolvePool:
         self.limit = rss_mb * 1024**2
 
     def submit(
-        self, request: Quality, *, seconds: float = 30.0, seed: int = 0, deadline: float = 60
+        self,
+        request: Quality | Convergence | Decomposition,
+        *,
+        seconds: float = 30.0,
+        seed: int = 0,
+        deadline: float = 60,
     ):
         if not 0 < deadline <= 86400:
             raise ValueError("Invalid deadline")
@@ -158,13 +166,21 @@ class SolvePool:
                     child.wait()
             if child.returncode not in (0, 3, 4):
                 raise RuntimeError(f"Optimizer worker exited with code {child.returncode}")
-            result = QualityResult.model_validate_json(output.read_bytes())
+            response = {"1.4": QualityResult, "1.5": ConvergenceResult, "1.6": DecomposedResult}[
+                p.schema_version
+            ]
+            result = response.model_validate_json(output.read_bytes())
             require(
                 result.input_sha256 == digest(p) and result.task == p.task,
                 "Wrong response from worker",
             )
             if result.checked:
-                verify_quality(p, result, 0)
+                if isinstance(result, DecomposedResult):
+                    verify_decomposition(p, result, max(1e-6, end - monotonic()))
+                elif isinstance(result, ConvergenceResult):
+                    verify_convergence(p, result, 0)
+                else:
+                    verify_quality(p, result, 0)
             if monotonic() > end:
                 raise TimeoutError("Deadline exceeded during reply verification")
             result.evidence.update(

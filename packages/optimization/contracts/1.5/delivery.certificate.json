@@ -1,0 +1,9 @@
+{
+  "task": "column_delivery",
+  "input_sha256": "3c3ff4d48a8c15b115e7ee354a2e78c19bfeecd726ec26a6195d532a89090a27",
+  "objective": 20,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 20,
+  "states": 600
+}

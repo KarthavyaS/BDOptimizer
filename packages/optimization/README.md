@@ -1,8 +1,148 @@
 
-
-# BDOptimizer engine 0.4.0
+# BDOptimizer engine 0.7.0
 
 Use the Python API or the JSON command line from this directory. The engine runs locally without an API server, database, model provider or GPU. It was tested with 64-bit Python 3.13.13, uv 0.11.7 and Windows. The package has its own project configuration and lockfile. A warning about an empty parent pyproject.toml is harmless when running from the engine directory.
+
+## Decomposition and ASU benchmark qualification in 0.7.0
+
+[Planning 1.6](contracts/1.6/README.md) introduces decomposed_schedule and route_search. The earlier formats remain supported. See the [ASU comparison and methodology](benchmarks/ASU.md), [auditable route plans](benchmarks/asu-results.json) and [matched scheduling results](benchmarks/decomposition-results.json).
+
+```powershell
+uv sync --locked
+uv run --locked python -m bdoptimizer examples/v07/schedule.json
+uv run --locked python -m bdoptimizer examples/v07/delivery.json --verify contracts/1.6/delivery.response.json
+uv run --locked python -m scripts.qualify_v07
+```
+
+Qualification runs lint, format, type checks, unit and integration tests, saved ASU plan replay and the six generated scheduling cases. Add `--asu --workers 7` to rerun the seven 300-second routing solves. Use one worker to run them serially. A fresh directory under dist holds new reports. The user-supplied ASU benchmark links to several problem families. This release runs the full 300-second X group of its capacitated routing comparison.
+
+### What changed
+
+- **Scheduling** uses a time-indexed start relaxation on small instances and logic-based Benders through 36 operations by default. Larger cases use a portfolio with machine-specific capacity prices, optional higher-resolution time prices and a final price-guided search. Bottlenecks are ranked by utilization net of outages.
+- **Routing** uses branch-and-price through 11 customers and guided search with CP-SAT route recombination for 12–400 stops. Use 1.4 delivery for larger fleets. Seven ASU cases, with 100–128 customers, yielded independently checked routes. The unscaled shifted geometric mean excess over published best-known costs was 2.219%. None of those seven cases closed its proof gap.
+- **Reproducibility** includes a pinned numeric CVRPLIB snapshot and saved routes. The verification tests replay distances, demand coverage, capacities, gap calculations and reference costs independently of search.
+- **Limits** include soft solve budgets, approximate memory monitoring, exponential small-case methods and a solver-backed Benders check. Customer data and production multi-host reliability have not been qualified.
+
+### Persistent profiles and shared-directory workers
+
+```powershell
+uv run --locked python -m bdoptimizer.worker train dist/profile.json examples/v07/schedule.json
+uv run --locked python -m bdoptimizer.worker submit dist/jobs examples/v07/schedule.json --selector dist/profile.json --seconds 10
+uv run --locked python -m bdoptimizer.worker work dist/jobs --once
+```
+
+The train command accepts multiple Planning 1.0 or 1.6 schedule files. This one-case example checks the workflow. Use varied, representative examples for real training. The saved profile is a JSON nearest-neighbor model. Submitting with --selector embeds the profile and selects adaptive search.
+
+For multiple workers, give each process the same trusted shared directory on a filesystem with atomic same-directory moves. Run work without --once to poll continuously. Ready jobs are claimed by unique rename. Each worker uses one isolated child at a time. The deadline begins at worker pickup and excludes the time waiting in the shared directory. Results are written as JOBID.result.json. Successful processing retains a .done request, including for an infeasible or unknown result. Exceptions retain a .failed request. A crash may leave a .running file. Check for a published result and confirm the old process has stopped before resubmission. Use the request stored in the .done envelope when replaying a profile-enhanced job.
+
+The queue is designed for trusted peers with controlled filesystem access. It has no automatic lease recovery or cross-host authentication layer. Local competing consumers were tested. A multi-host deployment was not run.
+
+## Mathematical strength and optimality convergence in 0.6.0
+
+Use [Planning 1.5](contracts/1.5/README.md) to opt into two new tasks. Previous formats through 1.4 keep their existing behavior. The portfolio task runs search and capacity-price decomposition concurrently, prioritizes critical paths in CP-SAT and supports learned ranking of five dispatch rules. The column_delivery task uses a route master, pricing and integer plan selection. Both tasks include independently replayable bounds.
+
+```powershell
+uv sync --locked
+uv run --locked python -m bdoptimizer examples/v06/schedule.json --seconds 6
+uv run --locked python -m bdoptimizer examples/v06/delivery.json --verify contracts/1.5/delivery.response.json
+uv run --locked python -m scripts.qualify_v06
+```
+
+The qualification command runs Ruff, formatting checks, Pyright, all tests, the convergence benchmark and a sustained local worker test. It writes each run under a fresh dist/v06-* directory. To regenerate the example requests, replies, schemas and certificates, run `uv run --locked python -m scripts.export_v06`.
+
+### Improvements against 0.5.0
+
+The [release benchmark](benchmarks/convergence-results.json) compares the same generated jobs, seeds and six-second search budgets. The 0.6.0 portfolio uses two concurrent branches by default. CPU consumption can differ even at equal wall budgets. Weighted tardiness is minimized. A higher valid lower bound reduces uncertainty.
+
+| Operations | Seed | Old cost | New cost | Cost reduction | Old bound | New bound | Old gap | New gap |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10,000 | 17 | 2,071,743 | 1,944,215 | 6.16% | 681,232 | 739,651 | 67.12% | 61.96% |
+| 10,000 | 43 | 2,121,417 | 1,992,771 | 6.06% | 707,700 | 749,538 | 66.64% | 62.39% |
+| 12,500 | 17 | 1,300,380 | 1,194,652 | 8.13% | 150,347 | 157,107 | 88.44% | 86.85% |
+| 12,500 | 43 | 1,373,925 | 1,261,032 | 8.22% | 142,967 | 162,393 | 89.59% | 87.12% |
+| 20,000 | 17 | 5,097,663 | 4,844,565 | 4.96% | 1,566,750 | 1,726,918 | 69.27% | 64.35% |
+| 20,000 | 43 | 5,375,395 | 5,167,773 | 3.86% | 1,654,410 | 1,855,776 | 69.22% | 64.09% |
+
+All six plans passed replay. None has a closed optimality gap. The four-alternative 12,500-operation cases have the largest remaining uncertainty. The capacity relaxation pools machine minutes, so it can underestimate the impact of machine eligibility, precedence and bottlenecks.
+
+A-n32-k5 retained the reference cost of 784. The routing bound increased from 445 to 692. Its remaining gap is 11.73%. Column generation accepts up to 64 stops. A separate run with Planning 1.4 delivery checked 3,000 stops at cost 309,975 and bound 71,359. The two routing methods cover different sizes and offer different strength of evidence.
+
+### Reusing a learned schedule selector
+
+```python
+from pathlib import Path
+from bdoptimizer import OptimizationEngine, Portfolio, Selector, train_selector
+from benchmarks.industrial import generate
+
+profile = train_selector(generate(250, seed, 2).problem for seed in (7, 23, 37))
+Path("selector.json").write_text(profile.model_dump_json(), encoding="utf8")
+selector = Selector.model_validate_json(Path("selector.json").read_bytes())
+request = Portfolio(schema_version="1.5", task="portfolio",
+                    problem=generate(500, 31, 2).problem, selector=selector, trials=1)
+result = OptimizationEngine().solve(request, seed=31, time_limit_seconds=6)
+print(result.status, result.objective_value, result.best_bound)
+```
+
+The profile stores features and normalized losses from checked plans. The three nearest historical examples determine rule order. With a small trial budget, the order determines which candidates run. Training on 12 generated instances produced a tie with the default on all three held-out cases. Selection remains opt-in. Its results do not demonstrate a general benefit.
+
+### Operational limits
+
+The [local worker test](benchmarks/sustained-release.json) ran 24 mixed scheduling and routing jobs with two active workers and two waiting slots. All plans passed. Resident memory sampling is approximate. Account for portfolio branches inside each process. Production traffic and customer workloads remain unqualified. See [methodology and reproduction](benchmarks/SOURCES.md) for scope and future data replay.
+
+## Solution quality and industrial qualification in 0.5.0
+
+[Planning 1.4](contracts/1.4/README.md) adds three tasks. Earlier versions 1.0-1.3 remain available. See the [quality report](benchmarks/quality-results.json), [concurrency measurements](benchmarks/concurrency-results.json) and [data sources](benchmarks/SOURCES.md).
+
+| Task | Use it for | Example |
+| --- | --- | --- |
+| quality_schedule | Flexible job-shop scheduling with exact or hybrid search, replayable lower bounds and a search trace | schedule |
+| delivery | Single-depot capacitated routes with automatic solver selection | delivery |
+| stochastic_stock | Multi-product network inventory with shared commitments under expected or worst-case cost | inventory and robust |
+
+Run from the package directory with Python 3.13 and uv.
+
+```powershell
+uv sync --locked
+uv run --locked python -m bdoptimizer examples/v05/inventory.json
+uv run --locked python -m bdoptimizer examples/v05/delivery.json --verify contracts/1.4/delivery.response.json
+uv run --locked python -m scripts.qualify_v05
+```
+
+The qualification command runs Ruff, Pyright, pytest with coverage, the quality suite and a local worker stress test. Fresh reports go to dist. Run `uv run --locked python -m scripts.export_v05` to regenerate the 1.4 schemas and examples. Measured timing fields can change.
+
+```python
+from pathlib import Path
+from bdoptimizer import OptimizationEngine, SolvePool, verify_quality
+
+engine = OptimizationEngine()
+request = engine.load(Path("examples/v05/delivery.json"))
+with SolvePool(workers=2, waiting=2, rss_mb=768) as pool:
+    result = pool.submit(request, seconds=6, deadline=20).result()
+if result.checked:
+    print(result.objective_value, result.best_bound, result.gap)
+    print(verify_quality(request, result).optimality)
+else:
+    print(result.status, result.reason)
+```
+
+SolvePool accepts Planning 1.4 requests. Each active solve uses a separate Python process. An excess submission raises Busy. The worker deadline includes queue time. A queued expiry is detected when the job reaches a worker. Resident memory sampling on Windows and Linux is best effort and can miss spikes. Use operating system limits when hard isolation is required. The concurrency report covers a single local batch with two workers, two queued jobs, overload and timeout probes. Production traffic and multi-tenant isolation remain unqualified.
+
+### Measured schedule quality
+
+The saved run used the six matching 0.4.0 workloads, two seeds per size and a six-second search budget. Lower weighted tardiness is better.
+
+| Operations | Seed | 0.4.0 cost | 0.5.0 cost | New lower bound | Remaining gap | Wall seconds |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10,000 | 17 | 2,543,144 | 2,071,743 | 681,232 | 67.12% | 3.30 |
+| 10,000 | 43 | 2,615,081 | 2,121,417 | 707,700 | 66.64% | 3.19 |
+| 12,500 | 17 | 2,149,067 | 1,300,380 | 150,347 | 88.44% | 4.64 |
+| 12,500 | 43 | 2,206,742 | 1,373,925 | 142,967 | 89.59% | 5.23 |
+| 20,000 | 17 | 7,433,190 | 5,097,663 | 1,566,750 | 69.27% | 6.20 |
+| 20,000 | 43 | 7,798,061 | 5,375,395 | 1,654,410 | 69.22% | 6.18 |
+
+All six plans passed replay and improved on the archived costs. The two largest took roughly twice the previous wall time. An indivisible search step and verification can extend beyond the search budget. These are feasible schedules with substantial uncertainty about optimality. The 12,500-operation cases have the weakest bounds relative to cost.
+
+The suite also matched seven published reference objectives. The routing solver reached 784 for A-n32-k5 with a bound of 445, so it reported FEASIBLE. Synthetic routing runs covered 500 and 1,000 stops. The inventory replay uses public passenger history as a demand proxy and hypothetical costs. Customer-data validation remains open.
 
 ## Industrial-scale optimization and reliability in 0.4.0
 

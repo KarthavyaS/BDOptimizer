@@ -1,0 +1,173 @@
+{
+  "engine": "0.6.0",
+  "schedules": [
+    {
+      "input": "2b97c26ef3af63309a104635be504a7f522456cdf439221d743a7f668b07d5eb",
+      "seconds": 6,
+      "seed": 17,
+      "wall": 1.3346,
+      "cost": 1944215,
+      "bound": 739651,
+      "gap": 0.6195631655963976,
+      "status": "FEASIBLE",
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "operations": 10000,
+      "previous_hash": "eabf42658abcab22b804af4443c262410625fd7e30b8cd3b3ba7894a96ef76ee",
+      "previous_cost": 2071743,
+      "previous_bound": 681232,
+      "previous_gap": 0.6711792920260863
+    },
+    {
+      "input": "15ee72c456043e01cea29a2d578f9086099cda8f9348a71321120ab559ae2a53",
+      "seconds": 6,
+      "seed": 43,
+      "wall": 1.0246,
+      "cost": 1992771,
+      "bound": 749538,
+      "gap": 0.6238714834770277,
+      "status": "FEASIBLE",
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "operations": 10000,
+      "previous_hash": "01731be3134c689112ecf4ad99e9c6d27b75469f6c69081eac23c81979661e5b",
+      "previous_cost": 2121417,
+      "previous_bound": 707700,
+      "previous_gap": 0.6664022207797902
+    },
+    {
+      "input": "0037d26b9756de2683fe78ab4fcdfe1eafd935ebb58ff96814bac12135077dea",
+      "seconds": 6,
+      "seed": 17,
+      "wall": 1.6756,
+      "cost": 1194652,
+      "bound": 157107,
+      "gap": 0.868491410050793,
+      "status": "FEASIBLE",
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "operations": 12500,
+      "previous_hash": "27bb393662634367189bba8fe4d29f092f6e59a72a12396894503db5a20100cd",
+      "previous_cost": 1300380,
+      "previous_bound": 150347,
+      "previous_gap": 0.8843822574939633
+    },
+    {
+      "input": "755616931c0c1c022f3e2e3bdfd4ad4177a802238a9a99581569f21f894b505b",
+      "seconds": 6,
+      "seed": 43,
+      "wall": 1.8648,
+      "cost": 1261032,
+      "bound": 162393,
+      "gap": 0.8712221418647584,
+      "status": "FEASIBLE",
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "operations": 12500,
+      "previous_hash": "94b1f0ad7c8f8d9ff1430a4c5450942d5c49031a80edeb3e60871b776c191e0a",
+      "previous_cost": 1373925,
+      "previous_bound": 142967,
+      "previous_gap": 0.8959426460687446
+    },
+    {
+      "input": "47e49ee2397ea391cd39ce69face7fd1785b0691dffa57ea28e78893f037fe03",
+      "seconds": 6,
+      "seed": 17,
+      "wall": 2.7653,
+      "cost": 4844565,
+      "bound": 1726918,
+      "gap": 0.6435349716641225,
+      "status": "FEASIBLE",
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "operations": 20000,
+      "previous_hash": "e236259a611fae82bc7ddb57147216a370d4a66dbc7dd2a7d792831e5e2a51c6",
+      "previous_cost": 5097663,
+      "previous_bound": 1566750,
+      "previous_gap": 0.6926532805326676
+    },
+    {
+      "input": "fd6c85b7f1bb44de571137b9d65ec20f6b6e1ed6e28ed7cd072af141d6229fd3",
+      "seconds": 6,
+      "seed": 43,
+      "wall": 2.8308,
+      "cost": 5167773,
+      "bound": 1855776,
+      "gap": 0.6408944433124287,
+      "status": "FEASIBLE",
+      "feasibility": "verified",
+      "optimality": "unverified",
+      "operations": 20000,
+      "previous_hash": "c1c2e52fb8be1e8cf5ce059f391a998e24c64602e190db1413a8bae662b56943",
+      "previous_cost": 5375395,
+      "previous_bound": 1654410,
+      "previous_gap": 0.6922254085513716
+    }
+  ],
+  "A-n32-k5": {
+    "input": "14913c038af635dc8968f099e7e7935ffbeabe57f8aa6eddd23ff947a6aa799a",
+    "seconds": 8,
+    "seed": 0,
+    "wall": 8.0021,
+    "cost": 784,
+    "bound": 692,
+    "gap": 0.11734693877551021,
+    "status": "FEASIBLE",
+    "feasibility": "verified",
+    "optimality": "unverified"
+  },
+  "delivery_3000": {
+    "input": "7e30e27d8ebce79bf3fc8b694645f583f5cbca234d6c5e2ec936aeae55efbee6",
+    "seconds": 12,
+    "seed": 17,
+    "wall": 0.7155,
+    "cost": 309975,
+    "bound": 71359,
+    "gap": 0.7697911121864667,
+    "status": "FEASIBLE",
+    "feasibility": "verified",
+    "optimality": "unverified"
+  },
+  "selection": {
+    "training_count": 12,
+    "holdout": [
+      {
+        "choices": 1,
+        "default": 2358,
+        "learned": 2358,
+        "ranking": [
+          4,
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "choices": 2,
+        "default": 0,
+        "learned": 0,
+        "ranking": [
+          4,
+          2,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "choices": 4,
+        "default": 64,
+        "learned": 64,
+        "ranking": [
+          4,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "failures": []
+}

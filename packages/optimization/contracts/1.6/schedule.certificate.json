@@ -1,0 +1,9 @@
+{
+  "task": "decomposed_schedule",
+  "input_sha256": "d96213f4bb663d65a96e2687f3ab87c1e8d7500c76f4782ef978cd44ac6a750f",
+  "objective": 3,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 3,
+  "states": 0
+}

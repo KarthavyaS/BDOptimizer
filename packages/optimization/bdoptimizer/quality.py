@@ -22,7 +22,7 @@ from .scheduling import (
 )
 
 
-def place(p, order, penalty, minimum):
+def place(p, order, penalty, minimum, *, rates=None):
     """Serial schedule generation with a duration bias on machine alternatives."""
     calendar = {m.id: [(o.start, o.end) for o in m.outages] for m in p.machines}
     locks = {a.operation: a for a in p.frozen}
@@ -40,7 +40,10 @@ def place(p, order, penalty, minimum):
                 candidates = []
                 for c in op.choices:
                     t = first_gap(calendar[c.machine], ready, c.duration)
-                    candidates.append((t + penalty * c.duration, t + c.duration, t, c.machine))
+                    price = 1 if rates is None else rates[c.machine] / 1000
+                    candidates.append(
+                        (t + penalty * c.duration * price, t + c.duration, t, c.machine)
+                    )
                 _, end, start, machine = min(candidates)
                 if end > p.horizon:
                     return None
@@ -117,7 +120,7 @@ class QualitySchedule(Contract):
         require(check.passed, " | ".join(check.errors[:4]))
         return check.objective
 
-    def optimize(self, clock: Budget):
+    def optimize(self, clock: Budget, *, priorities=(), use_critical=False):
         p = self.problem
         size = sum(len(j.operations) for j in p.jobs)
         method = self.method if self.method != "auto" else ("exact" if size <= 120 else "hybrid")
@@ -195,6 +198,7 @@ class QualitySchedule(Contract):
                 (0, 1, 120, 8),
                 (1, 0, 220, 6),
             ]
+            seeds = [*priorities, *seeds]
             for trial in range(self.trials):
                 if clock.left() < clock.options.time_limit_seconds * 0.3 or cost == lower:
                     break
@@ -228,7 +232,15 @@ class QualitySchedule(Contract):
                 details["earlier_jobs"] = accepted
                 consider(candidate, "reinsertion")
             if best and cost != lower and self.window and clock.left():
-                candidate, peak, solved = repair(p, best, clock, self.window, self.max_operations)
+                critical = None
+                if use_critical:
+                    from .critical import critical_paths
+
+                    critical = critical_paths(p, best)
+                    details["critical_operations"] = len(critical)
+                candidate, peak, solved = repair(
+                    p, best, clock, self.window, self.max_operations, critical=critical
+                )
                 details.update(max_window_operations=peak, improved_windows=solved)
                 consider(candidate, "cp_sat")
         if best is None or cost is None:

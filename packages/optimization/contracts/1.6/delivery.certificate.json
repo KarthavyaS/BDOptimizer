@@ -1,0 +1,9 @@
+{
+  "task": "route_search",
+  "input_sha256": "18b09a96c87cda7f25dfd75a46531ef72def8728d683ec43f2a907473705aaa0",
+  "objective": 20,
+  "feasibility": "verified",
+  "optimality": "verified",
+  "exact_minimum": 20,
+  "states": 0
+}

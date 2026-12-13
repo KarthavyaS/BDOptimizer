@@ -7,9 +7,12 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .certification import certify
+from .decomposed import DecomposedResult
 from .engine import OptimizationEngine
 from .industrial import Case, IndustrialResult
 from .models_v14 import QualityResult, verify_quality
+from .models_v15 import ConvergenceResult, verify_convergence
+from .models_v16 import verify_decomposition
 
 
 def main() -> int:
@@ -20,7 +23,7 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--memory", help="Optional SQLite path for large_schedule")
     parser.add_argument(
-        "--verify", type=Path, help="Replay a saved 1.3 or 1.4 result instead of optimizing"
+        "--verify", type=Path, help="Replay a saved Planning 1.3 through 1.6 result"
     )
     parser.add_argument(
         "--states", type=int, default=100000, help="Limit on independent enumeration for --verify"
@@ -29,6 +32,14 @@ def main() -> int:
     engine = OptimizationEngine()
     try:
         p = engine.load(args.input)
+        if args.verify and p.schema_version == "1.6":
+            result16 = DecomposedResult.model_validate_json(args.verify.read_bytes())
+            print(verify_decomposition(p, result16, args.seconds).model_dump_json(indent=2))
+            return 0
+        if args.verify and p.schema_version == "1.5":
+            result15 = ConvergenceResult.model_validate_json(args.verify.read_bytes())
+            print(verify_convergence(p, result15, args.states).model_dump_json(indent=2))
+            return 0
         if args.verify and p.schema_version == "1.4":
             replay = QualityResult.model_validate_json(args.verify.read_text(encoding="utf-8-sig"))
             print(verify_quality(p, replay, args.states).model_dump_json(indent=2))
@@ -47,7 +58,7 @@ def main() -> int:
             seed=args.seed,
             memory=args.memory,
         )
-    except ArithmeticError as exc:
+    except (ArithmeticError, TimeoutError) as exc:
         print(json.dumps({"status": "VALIDATION_FAILED", "reason": str(exc)}))
         return 4
     except (ValidationError, ValueError, OSError) as exc:

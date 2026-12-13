@@ -91,7 +91,7 @@ def dispatch_large(p: Scheduling, policy: str, minimum=None):
     return Schedule.model_construct(assignments=tuple(plan))
 
 
-def repair(p: Scheduling, plan: Schedule, clock: Budget, width: int, cap: int):
+def repair(p: Scheduling, plan: Schedule, clock: Budget, width: int, cap: int, *, critical=None):
     # Intervals that cross a window boundary stay fixed. Every free interval
     # is fully contained in a single window, so adjacent repairs cannot collide.
     groups = defaultdict(list)
@@ -115,7 +115,14 @@ def repair(p: Scheduling, plan: Schedule, clock: Budget, width: int, cap: int):
         return (-job.weight * max(0, end - job.return_minutes - job.due), -k)
 
     for group in groups.values():
-        if len(group) > cap and p.objective == "weighted_tardiness":
+        if critical is not None:
+            group.sort(
+                key=lambda pair: (
+                    critical.get(pair[0].operations[pair[1]].id, len(indexed)),
+                    urgency(pair),
+                )
+            )
+        elif len(group) > cap and p.objective == "weighted_tardiness":
             group.sort(key=urgency)
         for j, k in group[:cap]:
             free.add(j.operations[k].id)
