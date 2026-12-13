@@ -40,11 +40,11 @@ def enqueue(folder: Path, request, seconds=30.0, seed=0):
 
 
 def read_claim(path):
-    # A concurrent Windows rename can hold a transient sharing lock.
+    # Concurrent workers can briefly hold a Windows sharing lock or lose the claim.
     for delay in (0.01, 0.03, 0.09):
         try:
             return path.read_bytes()
-        except PermissionError:
+        except (FileNotFoundError, PermissionError):
             sleep(delay)
     return path.read_bytes()
 
@@ -57,7 +57,11 @@ def run_one(folder: Path, pool: SolvePool, deadline=90.0):
         except FileNotFoundError:
             continue
         try:
-            job = Job.model_validate_json(read_claim(claimed))
+            claim_data = read_claim(claimed)
+        except FileNotFoundError:
+            continue
+        try:
+            job = Job.model_validate_json(claim_data)
             result = pool.submit(
                 job.request,
                 seconds=job.options.time_limit_seconds,
@@ -66,7 +70,10 @@ def run_one(folder: Path, pool: SolvePool, deadline=90.0):
             ).result()
             publish(source.with_suffix(".result.json"), result.model_dump_json())
         except Exception:
-            claimed.rename(source.with_suffix(".failed"))
+            try:
+                claimed.rename(source.with_suffix(".failed"))
+            except FileNotFoundError:
+                pass
             raise
         claimed.rename(source.with_suffix(".done"))
         return source.stem
